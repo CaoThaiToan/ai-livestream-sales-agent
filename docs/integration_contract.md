@@ -1,9 +1,9 @@
 # Hợp Đồng Tích Hợp Mô-đun AI Agent (Integration Contract)
 
-**Đồ án:** AI Agent Livestream Bán Hàng  
-**Thành viên thực hiện:** Quỳnh (AI Sales Agent) & Toản (LiveTalking / Avatar & Hạ tầng)  
-**Cập nhật:** Tuần 4  
-**Trạng thái:** Đã thống nhất (Approved)  
+**Đồ án:** AI Agent Livestream Bán Hàng
+**Thành viên thực hiện:** Quỳnh (AI Sales Agent) & Toản (LiveTalking / Avatar & Hạ tầng)
+**Cập nhật:** Tuần 6
+**Trạng thái:** Đã khóa hợp đồng (Locked & Approved)
 
 ---
 
@@ -136,18 +136,22 @@ def answer_question(session_id: str, question: str) -> dict:
 
 ## 6. Phương Án Tích Hợp Vào LiveTalking (Phía Toản)
 
-Toản có thể tích hợp mô-đun của Quỳnh vào pipeline LiveTalking theo 2 cách:
+Toản tích hợp mô-đun tư vấn của Quỳnh vào pipeline Avatar LiveTalking theo các phương thức chuẩn sau:
 
-1. **Gọi trực tiếp trong mã nguồn Python (Khuyến nghị):**
+1. **Gọi trực tiếp trong mã nguồn Python (Luồng chính thức trong `llm.py`):**
    ```python
    from agent.service import answer_question
    
    # Khi nhận được comment từ livestream:
-   result = answer_question(session_id="live-01", question=user_comment)
-   tts_text = result["answer"]
+   result = answer_question(session_id=session_id, question=user_comment)
    
-   # Đẩy vào luồng LiveTalking TTS & Avatar:
-   tts_engine.speak(tts_text)
+   # Trích xuất trường answer và gửi trực tiếp vào luồng Avatar LiveTalking:
+   tts_text = result.get("answer", "")
+   if tts_text:
+       avatar_session.put_msg_txt(tts_text, datainfo)
+
+   # Trường hợp status == 'error': dùng câu dự phòng và không văng stack trace:
+   # if result.get("status") == "error": ...
    ```
 
 2. **Chế độ chạy thử không tốn API (Mock mode):**
@@ -155,3 +159,74 @@ Toản có thể tích hợp mô-đun của Quỳnh vào pipeline LiveTalking th
    ```powershell
    python -m agent.cli --mock "Tôi cần chuột dưới 300 nghìn"
    ```
+
+---
+
+## 7. Định Dạng Sự Kiện Bình Luận Livestream (Comment Event Schema)
+
+Để đồng bộ giữa nguồn bình luận giả lập (Mock) và cổng kết nối Facebook Graph API trong các tuần tiếp theo, cấu trúc sự kiện bình luận được quy chuẩn hóa thống nhất:
+
+### 7.1. Cấu trúc JSON sự kiện bình luận
+```json
+{
+  "source": "mock",
+  "platform": "facebook",
+  "live_video_id": "mock-live-01",
+  "comment_id": "mock-comment-001",
+  "message": "Chuột Delux M618 Mini còn hàng không?",
+  "created_at": "2026-11-27T10:00:00Z"
+}
+```
+
+### 7.2. Đặc tả các trường dữ liệu
+| Trường | Kiểu dữ liệu | Bắt buộc | Mô tả | Ví dụ |
+|:---|:---|:---:|:---|:---|
+| `source` | `str` | Có | Nguồn phát sinh sự kiện (`"mock"` hoặc `"facebook"`) | `"mock"`, `"facebook"` |
+| `platform` | `str` | Có | Nền tảng livestream (`"facebook"`, `"tiktok"`, `"youtube"`) | `"facebook"` |
+| `live_video_id` | `str` | Có | ID của phiên/video livestream đang phát | `"mock-live-01"` |
+| `comment_id` | `str` | Có | Định danh duy nhất của bình luận (dùng để chống xử lý lặp) | `"mock-comment-001"`, `"fb_cmt_10203040"` |
+| `message` | `str` | Có | Nội dung văn bản bình luận của khán giả | `"Chuột Delux M618 Mini còn hàng không?"` |
+| `created_at` | `str` | Có | Dấu thời gian theo chuẩn ISO-8601 UTC | `"2026-11-27T10:00:00Z"` |
+
+---
+
+## 8. Cơ Chế Chống Xử Lý Trùng Lặp (Deduplication)
+
+- **Nguyên tắc:** Mỗi `comment_id` duy nhất chỉ được đưa vào xử lý và phát âm tối đa một lần (`1 comment_id -> 1 TTS speech`).
+- **Thực thi:** Hàng đợi bình luận (Comment Queue) ở Tuần 7–8 duy trì một tập hợp các ID đã xử lý (`processed_comment_ids = set()`). Trước khi đưa bình luận vào hàm `answer_question()`, hệ thống kiểm tra nếu `comment_id in processed_comment_ids` thì bỏ qua ngay lập tức.
+- **Bảo mật thông tin:** Tuyệt đối không lưu trữ Access Token, App Secret, tên thật hay thông tin định danh cá nhân nhạy cảm của người xem vào fixture hay repository.
+
+---
+
+## 9. Khảo Sát & Chuẩn Bị Tích Hợp Facebook Live Comments (Tuần 6 -> Tuần 8)
+
+Nhằm chuẩn bị cho giai đoạn kết nối livestream Facebook thật vào Tuần 8, Quỳnh và Toản phân định ranh giới trách nhiệm và đặc tả luồng dữ liệu như sau:
+
+### 9.1. Phân định trách nhiệm thành viên
+- **Toản (Hạ tầng, Quyền & Tài khoản Meta):**
+  - Quản trị Fanpage Facebook thử nghiệm của nhóm.
+  - Tạo Meta Developer App và xin các quyền cần thiết: `pages_read_engagement`, `pages_manage_posts`, `pages_read_user_content`.
+  - Cấu hình phát luồng livestream (RTMP/Stream Key) và cấp quyền truy cập Page Access Token (lưu trữ trong `.env` của Toản, không commit lên Git).
+- **Quỳnh (Mô-đun Phân tích, Hợp đồng & Chuẩn hóa dữ liệu):**
+  - Xây dựng schema chuyển đổi dữ liệu từ Facebook Graph API sang cấu trúc sự kiện nội bộ.
+  - Chuẩn bị fixture mock ([data/mock_comments.json](file:///C:/bell/%C4%91acn/ai-livestream-sales-agent/data/mock_comments.json)) để Toản kiểm thử hàng đợi trước khi có luồng phát thật.
+  - Xử lý làm sạch văn bản bình luận tiếng Việt trước khi gửi vào LLM Agent.
+
+### 9.2. Đặc tả kỹ thuật Facebook Graph API
+- **Endpoint đọc bình luận thời gian thực:**
+  ```http
+  GET /{live-video-id}/comments?order=reverse_chronological&fields=id,message,created_time,from&access_token={PAGE_ACCESS_TOKEN}
+  ```
+- **Bảng ánh xạ (Field Mapping) từ Facebook sang Schema nội bộ:**
+  | Trường Facebook Graph API | Trường Schema Nội Bộ | Quy tắc chuyển đổi |
+  |:---|:---|:---|
+  | `id` | `comment_id` | Sử dụng ID duy nhất từ Meta để chống trùng lặp |
+  | `message` | `message` | Trích xuất chuỗi bình luận của khách, làm sạch khoảng trắng |
+  | `created_time` | `created_at` | Giữ nguyên định dạng ISO-8601 UTC từ Facebook |
+  | `{live-video-id}` | `live_video_id` | Định danh phiên phát trực tiếp hiện hành |
+  | *(Cố định)* | `platform` | Gán giá trị `"facebook"` |
+  | *(Cố định)* | `source` | Gán giá trị `"facebook"` (đối với API thật) hoặc `"mock"` |
+
+### 9.3. Tài liệu tham chiếu chính thức từ Meta:
+- Facebook Live Video Comments API: [https://developers.facebook.com/docs/graph-api/reference/live-video/comments/](https://developers.facebook.com/docs/graph-api/reference/live-video/comments/)
+- Page Live Videos API: [https://developers.facebook.com/docs/graph-api/reference/page/live_videos/](https://developers.facebook.com/docs/graph-api/reference/page/live_videos/)
