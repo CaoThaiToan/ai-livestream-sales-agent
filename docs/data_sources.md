@@ -2,7 +2,7 @@
 
 **Đồ án:** AI Agent Livestream Bán Hàng  
 **Thực hiện:** Quỳnh  
-**Cập nhật:** Tuần 3
+**Cập nhật:** Tuần 5
 
 ---
 
@@ -20,7 +20,7 @@ Toàn bộ dữ liệu sản phẩm trong [data/products.json](file:///C:/bell/%
 
 ## 2. Phương Pháp Xây Dựng Danh Mục Sản Phẩm (products.json)
 
-Danh mục được xây dựng dựa trên khảo sát thực tế thị trường phụ kiện máy tính và thiết bị ngoại vi tại Việt Nam (tham khảo thông số từ các thương hiệu phổ biến: Logitech, Razer, DareU, Baseus, Ugreen, Sony):
+Danh mục sản phẩm được thiết lập và mô phỏng phục vụ mục đích nghiên cứu học thuật về hệ thống AI Agent trong bán hàng livestream. Toàn bộ thông số, giá cả và thuộc tính được cấu trúc hóa có chủ đích nhằm kiểm thử các năng lực tra cứu, lọc theo ngân sách và phát hiện trạng thái tồn kho của mô hình, không khẳng định là dữ liệu khảo sát thực địa chính thức do không đính kèm đường dẫn hay tài liệu kiểm chứng.
 
 - **Quy mô danh mục:** 15 sản phẩm.
 - **Các nhóm ngành hàng đại diện:**
