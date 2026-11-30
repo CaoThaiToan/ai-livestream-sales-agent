@@ -225,6 +225,10 @@ class BaseAvatar:
 
     def notify(self, eventpoint:dict):
         if eventpoint and eventpoint.get('status'):
+            eventpoint = eventpoint.copy()
+            timing = eventpoint.pop('_timing', None)
+            if timing:
+                eventpoint['request_id'] = timing['request_id']
             logger.info("notify:%s", eventpoint)
             self.send_msg(json.dumps(eventpoint))
 

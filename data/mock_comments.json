@@ -1,0 +1,58 @@
+[
+  {
+    "source": "mock",
+    "platform": "facebook",
+    "live_video_id": "mock-live-01",
+    "comment_id": "mock-comment-001",
+    "message": "Chuột Delux M618 Mini còn hàng không?",
+    "created_at": "2026-11-27T10:00:00Z"
+  },
+  {
+    "source": "mock",
+    "platform": "facebook",
+    "live_video_id": "mock-live-01",
+    "comment_id": "mock-comment-002",
+    "message": "Chuột không dây Logitech M220 giá bao nhiêu vậy shop?",
+    "created_at": "2026-11-27T10:00:15Z"
+  },
+  {
+    "source": "mock",
+    "platform": "facebook",
+    "live_video_id": "mock-live-01",
+    "comment_id": "mock-comment-003",
+    "message": "Có bàn phím nào dưới 500k bấm êm không?",
+    "created_at": "2026-11-27T10:00:30Z"
+  },
+  {
+    "source": "mock",
+    "platform": "facebook",
+    "live_video_id": "mock-live-01",
+    "comment_id": "mock-comment-004",
+    "message": "So sánh bàn phím DareU EK87 và FL-Esports GP75 khác nhau điểm nào?",
+    "created_at": "2026-11-27T10:00:45Z"
+  },
+  {
+    "source": "mock",
+    "platform": "facebook",
+    "live_video_id": "mock-live-01",
+    "comment_id": "mock-comment-005",
+    "message": "Chuột Logitech M220 có màu hồng không shop ơi?",
+    "created_at": "2026-11-27T10:01:00Z"
+  },
+  {
+    "source": "mock",
+    "platform": "facebook",
+    "live_video_id": "mock-live-01",
+    "comment_id": "mock-comment-006",
+    "message": "Shop mình có bán điện thoại iPhone 15 Pro Max không?",
+    "created_at": "2026-11-27T10:01:15Z"
+  },
+  {
+    "source": "mock",
+    "platform": "facebook",
+    "live_video_id": "mock-live-01",
+    "comment_id": "mock-comment-001",
+    "message": "Chuột Delux M618 Mini còn hàng không?",
+    "created_at": "2026-11-27T10:01:30Z"
+  }
+]

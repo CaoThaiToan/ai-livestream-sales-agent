@@ -7,6 +7,7 @@ import asyncio
 from aiohttp import web
 
 from utils.logger import logger
+from utils.request_timing import log_timing, new_timing
 
 
 # ─── 路由工具函数 ──────────────────────────────────────────────────────────
@@ -42,6 +43,7 @@ def get_session(request, sessionid: str):
 
 async def human(request):
     """文本输入（echo/chat 模式），支持 voice/emotion 参数"""
+    timing = new_timing()
     try:
         params: dict = await request.json()
 
@@ -53,7 +55,8 @@ async def human(request):
         if params.get('interrupt'):
             avatar_session.flush_talk()
 
-        datainfo = {}
+        datainfo = {'_timing': timing}
+        log_timing(datainfo, 'request_received')
         if params.get('tts'):  # tts 参数透传（voice, emotion 等）
             datainfo['tts'] = params.get('tts')
 
@@ -66,6 +69,8 @@ async def human(request):
                     None, llm_response, params['text'], avatar_session, datainfo
                 )
 
+        if params['type'] in ('echo', 'chat'):
+            return json_ok({'request_id': timing['request_id']})
         return json_ok()
     except Exception as e:
         logger.exception('human route exception:')

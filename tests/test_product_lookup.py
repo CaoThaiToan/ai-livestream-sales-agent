@@ -65,6 +65,7 @@ class ProductLookupTests(unittest.TestCase):
         self.assertNotIn('"SP002"', context)
 
 
+@patch.dict('os.environ', {'LLM_PROVIDER': 'gemini', 'GEMINI_API_KEY': 'test-only-key'}, clear=True)
 class AgentLookupIntegrationTests(unittest.TestCase):
     def test_normal_avatar_entry_point_uses_selected_context(self):
         class Avatar:

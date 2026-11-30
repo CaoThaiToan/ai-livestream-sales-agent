@@ -30,6 +30,14 @@ try:
 except ImportError:
     from catalog import default_catalog
 
+from agent.query import select_products
+
+
+def _catalog_details(product: Dict[str, Any]) -> str:
+    """Giữ các dữ kiện trong catalog để mock không bỏ sót thông số được hỏi."""
+    description = product["description"].rstrip(".!?")
+    return "; ".join([description, *product["features"]])
+
 
 def mock_answer_question(session_id: str, question: str) -> Dict[str, Any]:
     """
@@ -54,108 +62,57 @@ def mock_answer_question(session_id: str, question: str) -> Dict[str, Any]:
         }
     if any(kw in q_lower for kw in ["thời tiết", "mưa", "nắng", "nhiệt độ", "chính trị"]):
         return {
-            "answer": "Dạ em là trợ lý bán phụ kiện công nghệ của shop ạ, bạn có cần em tư vấn mẫu chuột, phím hay tai nghe nào đang khuyến mãi không nè!",
+            "answer": "Dạ em là trợ lý bán phụ kiện công nghệ của shop ạ, em có thể tư vấn các mẫu chuột, phím hoặc tai nghe trong danh mục của shop nhé!",
             "product_ids": [],
             "status": "no_data"
         }
 
+    # Dùng cùng bộ lọc với service để ngân sách không chọn nhầm loại hàng.
+    selected_products, _ = select_products(default_catalog, question)
+    if not selected_products:
+        return {
+            "answer": "Dạ hiện chưa có sản phẩm phù hợp với tên mẫu hoặc điều kiện bạn hỏi trong dữ liệu của shop; bạn kiểm tra lại mã hoặc điều chỉnh nhu cầu giúp em nhé!",
+            "product_ids": [],
+            "status": "no_data"
+        }
+    selected_ids = {product["id"] for product in selected_products}
+    matched_products = [
+        product for product in default_catalog.search_products(
+            question, limit=len(default_catalog.get_all_products())
+        )
+        if product["id"] in selected_ids
+    ]
+
     # Kịch bản 2: Thiếu dữ liệu thông số (màu sắc, gram, kháng nước IPX)
     if any(kw in q_lower for kw in ["màu gì", "màu hồng", "màu đỏ", "màu sắc", "bao nhiêu gram", "nặng bao nhiêu", "ipx", "chống nước"]):
-        matched = default_catalog.search_products(question, limit=1)
-        prod_id = [matched[0]["id"]] if matched else []
         return {
             "answer": "Dạ hiện tại hệ thống dữ liệu của em chưa cập nhật thông số chi tiết này, em xin phép ghi nhận để nhân viên kiểm tra kho và phản hồi lại bạn sau nha!",
-            "product_ids": prod_id,
+            "product_ids": [matched_products[0]["id"]] if matched_products else [],
             "status": "no_data"
         }
 
-    # Kịch bản 3: Hỏi sản phẩm hết hàng cụ thể (SP003 Delux M618, SP012 Ugreen Hub)
-    if any(kw in q_lower for kw in ["delux", "m618", "sp003"]):
-        p = default_catalog.get_product("SP003")
-        if p is None:
-            return {
-                "answer": "Dạ hiện tại hệ thống chưa có thông tin chi tiết về mẫu này, em xin phép kiểm tra lại với shop ạ!",
-                "product_ids": [],
-                "status": "no_data"
-            }
-        return {
-            "answer": f"Dạ mẫu {p['name']} giá {p['price_vnd']:,} VNĐ hiện bên em đang tạm hết hàng rồi ạ, bạn tham khảo sang mẫu Logitech M220 giúp em nhé!",
-            "product_ids": ["SP003"],
-            "status": "ok"
-        }
-    if any(kw in q_lower for kw in ["ugreen", "70411", "sp012", "6 in 1"]):
-        p = default_catalog.get_product("SP012")
-        if p is None:
-            return {
-                "answer": "Dạ hiện tại hệ thống chưa có thông tin chi tiết về mẫu này, em xin phép kiểm tra lại với shop ạ!",
-                "product_ids": [],
-                "status": "no_data"
-            }
-        return {
-            "answer": f"Dạ mẫu {p['name']} giá {p['price_vnd']:,} VNĐ hiện đã hết hàng trong kho rồi ạ, shop còn mẫu hub 4 cổng Baseus sẵn hàng bạn nhé!",
-            "product_ids": ["SP012"],
-            "status": "ok"
-        }
-
-    # Kịch bản 4: Tư vấn theo ngân sách cụ thể
-    if any(kw in q_lower for kw in ["300k", "300 nghìn", "300.000", "dưới 300"]):
-        p = default_catalog.get_product("SP001")
-        if p is None:
-            return {
-                "answer": "Dạ hiện tại hệ thống chưa có thông tin sản phẩm phù hợp với mức giá này, em xin phép kiểm tra lại với shop ạ!",
-                "product_ids": [],
-                "status": "no_data"
-            }
-        return {
-            "answer": f"Dạ với tầm giá 300k, shop gợi ý ngay mẫu {p['name']} giá chỉ {p['price_vnd']:,} VNĐ, click cực êm không gây tiếng ồn, pin dùng tới 18 tháng rất hợp cho bạn ạ!",
-            "product_ids": ["SP001"],
-            "status": "ok"
-        }
-    if any(kw in q_lower for kw in ["dưới 100", "100k", "89k", "giá rẻ"]):
-        p = default_catalog.get_product("SP014")
-        if p is None:
-            return {
-                "answer": "Dạ hiện tại hệ thống chưa có thông tin sản phẩm phù hợp với mức giá này, em xin phép kiểm tra lại với shop ạ!",
-                "product_ids": [],
-                "status": "no_data"
-            }
-        return {
-            "answer": f"Dạ dưới 100k shop có mẫu {p['name']} giá chỉ {p['price_vnd']:,} VNĐ, viền may chắc chắn và chống trượt cực tốt bạn nha!",
-            "product_ids": ["SP014"],
-            "status": "ok"
-        }
-    if any(kw in q_lower for kw in ["500k", "dưới 500", "tai nghe zoom", "học online"]):
-        p = default_catalog.get_product("SP007")
-        if p is None:
-            return {
-                "answer": "Dạ hiện tại hệ thống chưa có thông tin sản phẩm phù hợp với mức giá này, em xin phép kiểm tra lại với shop ạ!",
-                "product_ids": [],
-                "status": "no_data"
-            }
-        return {
-            "answer": f"Dạ tầm 500k bạn chọn ngay tai nghe {p['name']} giá {p['price_vnd']:,} VNĐ nhé, mic đàm thoại lọc ồn rất rõ và màng loa 53mm êm ái!",
-            "product_ids": ["SP007"],
-            "status": "ok"
-        }
-
-    # Kịch bản 5: So sánh giữa 2 sản phẩm
+    # Kịch bản 3: So sánh giữa 2 sản phẩm
     if "so sánh" in q_lower or ("và" in q_lower and any(kw in q_lower for kw in ["khác nhau", "chiếc nào", "hơn"])):
-        results = default_catalog.search_products(question, limit=2)
-        if len(results) >= 2:
-            p1, p2 = results[0], results[1]
+        if len(matched_products) >= 2:
+            p1, p2 = matched_products[:2]
             return {
-                "answer": f"Dạ so sánh nhanh: mẫu {p1['name']} giá {p1['price_vnd']:,} VNĐ nổi bật với {p1['features'][0]}; còn mẫu {p2['name']} giá {p2['price_vnd']:,} VNĐ thì có {p2['features'][0]}, bạn cân nhắc theo nhu cầu nha!",
+                "answer": (
+                    f"Dạ mẫu {p1['name']} giá {p1['price_vnd']:,} VNĐ: {_catalog_details(p1)}. "
+                    f"Còn mẫu {p2['name']} giá {p2['price_vnd']:,} VNĐ: {_catalog_details(p2)}."
+                ),
                 "product_ids": [p1["id"], p2["id"]],
                 "status": "ok"
             }
 
     # Kịch bản chung: Tìm kiếm sản phẩm phù hợp nhất trong Catalog
-    matched_products = default_catalog.search_products(question, limit=1)
     if matched_products:
         p = matched_products[0]
-        stock_text = "sẵn hàng giao ngay" if p["stock"] > 0 else "đang tạm hết hàng"
+        stock_text = "sẵn hàng giao ngay" if p["stock"] > 0 else "tạm hết hàng, bạn chưa thể đặt mua mẫu này"
         return {
-            "answer": f"Dạ shop có mẫu {p['name']} giá {p['price_vnd']:,} VNĐ, hiện đang {stock_text}, bảo hành chính hãng {p['warranty_months']} tháng bạn nhé!",
+            "answer": (
+                f"Dạ mẫu {p['name']} giá {p['price_vnd']:,} VNĐ, hiện {stock_text}, "
+                f"bảo hành {p['warranty_months']} tháng. {_catalog_details(p)}."
+            ),
             "product_ids": [p["id"]],
             "status": "ok"
         }

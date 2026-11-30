@@ -68,11 +68,15 @@ def _named_products(catalog, question):
 
     requested_models = _models(question)
     all_models = set()
+    specification_tokens = set()
     products = []
     for product in catalog.products:
         name = _normalize(product["name"])
         models = _models(name)
         all_models.update(models)
+        # Mã thông số như Ra95 hoặc chip V1 không phải mẫu sản phẩm lạ.
+        specifications = " ".join([product["description"], *product["features"]])
+        specification_tokens.update(_models(_normalize(specifications)))
         numeric_models = re.findall(r"\b\d{4,}\b", name)
         numeric_match = any(
             re.search(r"\b" + model + r"\b", question)
@@ -87,7 +91,7 @@ def _named_products(catalog, question):
         if models & requested_models or phrase_match or numeric_match:
             products.append(product)
 
-    unknown = requested_models - all_models - {"i-wok3"}
+    unknown = requested_models - all_models - specification_tokens - {"i-wok3"}
     if unknown:
         return [], "Chưa xác định được mẫu " + ", ".join(sorted(unknown)) + ". Hỏi lại tên hoặc mã, không thay bằng mẫu khác."
     return products, ""

@@ -44,6 +44,7 @@ from aiortc import (
 logging.basicConfig()
 logger = logging.getLogger(__name__)
 from utils.logger import logger as mylogger
+from utils.request_timing import log_timing
 
 
 class PlayerStreamTrack(MediaStreamTrack):
@@ -137,6 +138,8 @@ class PlayerStreamTrack(MediaStreamTrack):
         frame.pts = pts
         frame.time_base = time_base
         if eventpoint and self._player is not None:
+            if self.kind == 'audio' and eventpoint.get('status') == 'start':
+                log_timing(eventpoint, 'server_audio_start')
             self._player.notify(eventpoint)
         if frame is None:
             self.stop()

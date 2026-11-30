@@ -50,25 +50,29 @@ def _validate_response(parsed: Dict[str, Any]) -> Dict[str, Any]:
     - product_ids: list[str] (mỗi mã phải tồn tại trong products.json)
     - status: str (thuộc 4 giá trị quy ước)
     """
-    answer = str(parsed.get("answer", "")).strip()
-    if not answer:
-        answer = "Dạ bên em sẵn sàng hỗ trợ, bạn cần em tư vấn thêm gì không ạ?"
+    if not isinstance(parsed, dict):
+        raise ValueError("Agent response must be a JSON object")
+    answer = parsed.get("answer")
+    if not isinstance(answer, str) or not answer.strip():
+        raise ValueError("Agent answer must be a nonempty string")
+    answer = answer.strip()
 
-    raw_product_ids = parsed.get("product_ids", [])
+    raw_product_ids = parsed.get("product_ids")
     if not isinstance(raw_product_ids, list):
-        raw_product_ids = [str(raw_product_ids)]
+        raise ValueError("Agent product_ids must be a list")
 
-    # Lọc chỉ giữ lại các mã sản phẩm có thật trong cơ sở dữ liệu
+    # Reject invalid IDs instead of hiding them by silently dropping values.
     valid_ids: List[str] = []
     for pid in raw_product_ids:
-        pid_clean = str(pid).strip()
-        if pid_clean and default_catalog.get_product(pid_clean) is not None:
-            if pid_clean not in valid_ids:
-                valid_ids.append(pid_clean)
+        if not isinstance(pid, str) or default_catalog.get_product(pid.strip()) is None:
+            raise ValueError("Agent returned an invalid product ID")
+        pid_clean = pid.strip()
+        if pid_clean not in valid_ids:
+            valid_ids.append(pid_clean)
 
-    status = str(parsed.get("status", "ok")).strip()
-    if status not in VALID_STATUSES:
-        status = "ok"
+    status = parsed.get("status")
+    if not isinstance(status, str) or status not in VALID_STATUSES:
+        raise ValueError("Agent returned an invalid status")
 
     return {
         "answer": answer,
@@ -108,17 +112,23 @@ def answer_question(session_id: str, question: str) -> Dict[str, Any]:
         default_model = "gemini-3.5-flash-lite"
         default_base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
     else:
-        api_key = (
-            os.getenv("LLM_API_KEY")
-            or os.getenv("OPENAI_API_KEY")
-            or os.getenv("GROQ_API_KEY")
-            or os.getenv("DASHSCOPE_API_KEY")
-        )
+        provider_key = {
+            'openai': 'OPENAI_API_KEY',
+            'groq': 'GROQ_API_KEY',
+            'dashscope': 'DASHSCOPE_API_KEY',
+        }.get(provider)
+        api_key = os.getenv('LLM_API_KEY') or (os.getenv(provider_key) if provider_key else None)
         default_model = "gpt-4o-mini"
         default_base_url = None
 
     model = os.getenv("LLM_MODEL") or default_model
     base_url = os.getenv("LLM_BASE_URL") or default_base_url
+    if provider not in {'openai', 'gemini'} and not base_url:
+        return {
+            'answer': 'Dạ hệ thống tư vấn đang tạm gián đoạn, bạn vui lòng thử lại sau ạ.',
+            'product_ids': [],
+            'status': 'error',
+        }
 
     # Nếu chưa cấu hình API Key: trả về thông báo lịch sự đúng chuẩn contract
     if not api_key:

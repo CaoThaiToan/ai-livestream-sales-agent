@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from avatars.base_avatar import BaseAvatar
 
 from utils.logger import logger
+from utils.request_timing import log_timing
 
 class State(Enum):
     RUNNING = 0
@@ -33,6 +34,7 @@ class BaseTTS:
 
     def put_msg_txt(self, msg: str, datainfo: dict = {}): 
         if len(msg) > 0:
+            log_timing(datainfo, 'tts_queued')
             self.msgqueue.put((msg, datainfo))
 
     def render(self, quit_event):

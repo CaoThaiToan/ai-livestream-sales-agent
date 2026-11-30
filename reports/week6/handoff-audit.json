@@ -1,0 +1,43 @@
+{
+  "audited_on": "2026-11-30",
+  "github_repository": "https://github.com/CaoThaiToan/ai-livestream-sales-agent",
+  "quynh_branch": "feature/product-agent",
+  "quynh_commits": [
+    "3eda6c93cf60bfe1d89ec7643a77414837c24431",
+    "84b3218cf57c12f0df0e8617ecc0009a563e87c2"
+  ],
+  "toan_lookup_commit": "24cafcdafaabafbf9672ee079dfd1949ee9f48b0",
+  "week7_backup_commit": "92a9b87",
+  "catalog": {
+    "products": 15,
+    "unique_ids": 15,
+    "in_stock": 13,
+    "out_of_stock": [
+      "SP003",
+      "SP012"
+    ],
+    "data_type": "simulated",
+    "handoff_rows": 18,
+    "demo_ids": "unmapped; kept separate"
+  },
+  "comments": {
+    "events": 7,
+    "unique_keys": 6,
+    "intentional_duplicates": 1,
+    "schema": "Quynh source/platform/live_video_id/comment_id/message/created_at",
+    "collector_verified": false,
+    "dedup_runtime_verified": false
+  },
+  "questions": {
+    "cases": 20,
+    "criteria": "updated locally to check the requested facts; requires fresh benchmark"
+  },
+  "verification_scope": "offline data audit; no Gemini, Edge TTS or browser audio calls",
+  "sha256": {
+    "data/products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+    "data/store_policy.md": "1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656",
+    "data/mock_comments.json": "713375a0413beecb0483a33c2a83dd990f41b344bf9ffa447899251cbf328f99",
+    "tests/questions_week3.csv": "fb43c5b9c74b5d03e07de964da64a801198224a3714d38b95aa1a408cc4c7efd",
+    "reports/week5/catalog-handoff.csv": "0da49627f67aec87d0e34093e37e492768b3cff503f0a4ffc6db99f66744372d"
+  }
+}

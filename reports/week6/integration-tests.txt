@@ -1,0 +1,67 @@
+INFO:utils.logger:Registered tts/edgetts: EdgeTTS
+test_custom_provider_needs_explicit_endpoint (test_agent_contract.AgentContractTests.test_custom_provider_needs_explicit_endpoint) ... ok
+test_malformed_llm_responses_become_safe_errors (test_agent_contract.AgentContractTests.test_malformed_llm_responses_become_safe_errors) ... [ERROR] LLM Service encountered an error: Agent response must be a JSON object
+[ERROR] LLM Service encountered an error: Agent response must be a JSON object
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent returned an invalid status
+[ERROR] LLM Service encountered an error: Agent product_ids must be a list
+[ERROR] LLM Service encountered an error: Agent returned an invalid product ID
+[ERROR] LLM Service encountered an error: Agent returned an invalid product ID
+ok
+test_provider_does_not_borrow_another_providers_key (test_agent_contract.AgentContractTests.test_provider_does_not_borrow_another_providers_key) ... ok
+test_lazy_model_load_constructs_one_model_across_threads (test_asr_server.ASRServerConcurrencyTestCase.test_lazy_model_load_constructs_one_model_across_threads) ... ok
+test_shared_model_generate_is_serialized_across_threads (test_asr_server.ASRServerConcurrencyTestCase.test_shared_model_generate_is_serialized_across_threads) ... ok
+test_budget_recommendation_excludes_sold_out_products (test_mock_agent.MockAgentTests.test_budget_recommendation_excludes_sold_out_products) ... ok
+test_budget_recommendation_keeps_requested_product_category (test_mock_agent.MockAgentTests.test_budget_recommendation_keeps_requested_product_category) ... ok
+test_ek87_information_includes_switch_options_and_rainbow_led (test_mock_agent.MockAgentTests.test_ek87_information_includes_switch_options_and_rainbow_led) ... ok
+test_headphone_comparison_includes_wireless_anc_and_wired_microphone (test_mock_agent.MockAgentTests.test_headphone_comparison_includes_wireless_anc_and_wired_microphone) ... ok
+test_information_uses_current_catalog_features (test_mock_agent.MockAgentTests.test_information_uses_current_catalog_features) ... ok
+test_keyboard_comparison_includes_hotswap_connections_and_rainbow_led (test_mock_agent.MockAgentTests.test_keyboard_comparison_includes_hotswap_connections_and_rainbow_led) ... ok
+test_m220_information_includes_connectivity_silent_clicks_and_battery (test_mock_agent.MockAgentTests.test_m220_information_includes_connectivity_silent_clicks_and_battery) ... ok
+test_monitor_light_information_includes_power_and_glare_control (test_mock_agent.MockAgentTests.test_monitor_light_information_includes_power_and_glare_control) ... ok
+test_mouse_comparison_includes_connection_and_silent_click_difference (test_mock_agent.MockAgentTests.test_mouse_comparison_includes_connection_and_silent_click_difference) ... ok
+test_no_keyboard_fits_500k_mock_comment_budget (test_mock_agent.MockAgentTests.test_no_keyboard_fits_500k_mock_comment_budget) ... ok
+test_orico_information_includes_aluminium_and_six_height_levels (test_mock_agent.MockAgentTests.test_orico_information_includes_aluminium_and_six_height_levels) ... ok
+test_out_of_scope_reply_does_not_invent_promotions (test_mock_agent.MockAgentTests.test_out_of_scope_reply_does_not_invent_promotions) ... ok
+test_portable_keyboard_recommendation_explains_device_compatibility (test_mock_agent.MockAgentTests.test_portable_keyboard_recommendation_explains_device_compatibility) ... ok
+test_sold_out_answers_do_not_mention_unlisted_alternatives (test_mock_agent.MockAgentTests.test_sold_out_answers_do_not_mention_unlisted_alternatives) ... ok
+test_unknown_model_does_not_suggest_a_different_product (test_mock_agent.MockAgentTests.test_unknown_model_does_not_suggest_a_different_product) ... ok
+test_normal_avatar_entry_point_uses_selected_context (test_product_lookup.AgentLookupIntegrationTests.test_normal_avatar_entry_point_uses_selected_context) ... INFO:utils.logger:Sales agent status=ok product_ids=['SP003'] elapsed=0.000s
+ok
+test_response_with_unselected_product_returns_error (test_product_lookup.AgentLookupIntegrationTests.test_response_with_unselected_product_returns_error) ... [ERROR] LLM Service encountered an error: Agent returned a product outside the lookup result
+ok
+test_comparisons_keep_both_named_products (test_product_lookup.ProductLookupTests.test_comparisons_keep_both_named_products) ... ok
+test_context_keeps_full_product_and_policy_data (test_product_lookup.ProductLookupTests.test_context_keeps_full_product_and_policy_data) ... ok
+test_mouse_pad_does_not_select_mice (test_product_lookup.ProductLookupTests.test_mouse_pad_does_not_select_mice) ... ok
+test_named_product_retains_failed_budget_verdict (test_product_lookup.ProductLookupTests.test_named_product_retains_failed_budget_verdict) ... ok
+test_named_sold_out_products_remain_available_for_lookup (test_product_lookup.ProductLookupTests.test_named_sold_out_products_remain_available_for_lookup) ... ok
+test_recommendations_exclude_sold_out_products (test_product_lookup.ProductLookupTests.test_recommendations_exclude_sold_out_products) ... ok
+test_strict_and_inclusive_price_boundaries (test_product_lookup.ProductLookupTests.test_strict_and_inclusive_price_boundaries) ... ok
+test_unknown_product_does_not_select_an_alternative (test_product_lookup.ProductLookupTests.test_unknown_product_does_not_select_an_alternative) ... ok
+test_category_question_keeps_products_with_known_specification (test_query_specs.ProductSpecificationLookupTests.test_category_question_keeps_products_with_known_specification) ... ok
+test_named_products_keep_context_when_asked_about_specifications (test_query_specs.ProductSpecificationLookupTests.test_named_products_keep_context_when_asked_about_specifications) ... ok
+test_unknown_models_remain_rejected_when_specifications_are_present (test_query_specs.ProductSpecificationLookupTests.test_unknown_models_remain_rejected_when_specifications_are_present) ... ok
+test_agent_error_response_is_not_logged_as_success (test_request_timing.RequestTimingTests.test_agent_error_response_is_not_logged_as_success) ... ok
+test_audio_trace_reaches_server_track_without_claiming_browser_playback (test_request_timing.RequestTimingTests.test_audio_trace_reaches_server_track_without_claiming_browser_playback) ... ok
+test_chat_carries_the_same_id_through_executor_to_tts (test_request_timing.RequestTimingTests.test_chat_carries_the_same_id_through_executor_to_tts) ... ok
+test_client_notification_keeps_id_but_not_internal_clock (test_request_timing.RequestTimingTests.test_client_notification_keeps_id_but_not_internal_clock) ... INFO:utils.logger:notify:{'status': 'start', 'text': 'Xin chào.', 'case': 'W6', 'request_id': 'notification-test'}
+ok
+test_echo_requests_get_distinct_server_ids_and_keep_voice_metadata (test_request_timing.RequestTimingTests.test_echo_requests_get_distinct_server_ids_and_keep_voice_metadata) ... ok
+test_failed_tts_does_not_report_successful_audio (test_request_timing.RequestTimingTests.test_failed_tts_does_not_report_successful_audio) ... ok
+test_partial_synthesis_error_is_not_logged_as_completed_tts (test_request_timing.RequestTimingTests.test_partial_synthesis_error_is_not_logged_as_completed_tts) ... ok
+test_benchmark_writes_failures_and_returns_nonzero (test_week56_evaluation.EvaluationTests.test_benchmark_writes_failures_and_returns_nonzero) ... ok
+test_correct_out_of_stock_refusal_is_allowed (test_week56_evaluation.EvaluationTests.test_correct_out_of_stock_refusal_is_allowed) ... ok
+test_mandatory_question_facts_cannot_be_omitted (test_week56_evaluation.EvaluationTests.test_mandatory_question_facts_cannot_be_omitted) ... ok
+test_negated_in_stock_claim_does_not_pass (test_week56_evaluation.EvaluationTests.test_negated_in_stock_claim_does_not_pass) ... ok
+test_price_with_attached_currency_suffix_is_accepted (test_week56_evaluation.EvaluationTests.test_price_with_attached_currency_suffix_is_accepted) ... ok
+test_prices_support_grouped_digits_and_spoken_units (test_week56_evaluation.EvaluationTests.test_prices_support_grouped_digits_and_spoken_units) ... ok
+test_schema_errors_and_empty_criteria_do_not_pass (test_week56_evaluation.EvaluationTests.test_schema_errors_and_empty_criteria_do_not_pass) ... ok
+test_valid_id_does_not_hide_an_extra_wrong_id (test_week56_evaluation.EvaluationTests.test_valid_id_does_not_hide_an_extra_wrong_id) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.651s
+
+OK

@@ -7,6 +7,7 @@ import edge_tts
 from io import BytesIO
 
 from utils.logger import logger
+from utils.request_timing import log_timing
 from .base_tts import BaseTTS, State
 from registry import register
 
@@ -16,15 +17,25 @@ class EdgeTTS(BaseTTS):
         text,textevent = msg
         voice = self.opt.REF_FILE or "zh-CN-YunxiaNeural" 
         voicename = textevent.get('tts', {}).get('ref_file',voice) #self.opt.REF_FILE #"zh-CN-YunxiaNeural"
-        t = time.time()
-        asyncio.new_event_loop().run_until_complete(self.__main(voicename,text))
-        logger.info(f'-------edge tts time:{time.time()-t:.4f}s')
+        log_timing(textevent, 'tts_start')
+        t = time.perf_counter()
+        loop = asyncio.new_event_loop()
+        try:
+            completed = loop.run_until_complete(self.__main(voicename, text, textevent))
+        finally:
+            loop.close()
+        synthesis_time = time.perf_counter() - t
+        logger.info(f'-------edge tts time:{synthesis_time:.4f}s')
         if self.input_stream.getbuffer().nbytes<=0: #edgetts err
+            log_timing(textevent, 'tts_no_audio', synthesis_time)
             logger.error('edgetts err!!!!!')
             return
+        log_timing(textevent, 'tts_done' if completed else 'tts_partial', synthesis_time)
         
+        decode_start = time.perf_counter()
         self.input_stream.seek(0)
         stream = self.__create_bytes_stream(self.input_stream)
+        log_timing(textevent, 'audio_ready', time.perf_counter() - decode_start)
         streamlen = stream.shape[0]
         idx=0
         while streamlen >= self.chunk and self.state==State.RUNNING:
@@ -36,6 +47,8 @@ class EdgeTTS(BaseTTS):
                 eventpoint={'status':'end','text':text}
             eventpoint.update(**textevent) #eventpoint={'status':'end','text':text,'msgevent':textevent}
             self.parent.put_audio_frame(stream[idx:idx+self.chunk],eventpoint)
+            if idx == 0:
+                log_timing(textevent, 'first_audio_enqueued')
             idx += self.chunk
         #if streamlen>0:  #skip last frame(not 20ms)
         #    self.queue.put(stream[idx:])
@@ -58,7 +71,7 @@ class EdgeTTS(BaseTTS):
 
         return stream
     
-    async def __main(self,voicename: str, text: str):
+    async def __main(self,voicename: str, text: str, textevent: dict):
         try:
             communicate = edge_tts.Communicate(text, voicename)
 
@@ -73,5 +86,8 @@ class EdgeTTS(BaseTTS):
                     #file.write(chunk["data"])
                 elif chunk["type"] == "WordBoundary":
                     pass
+            return True
         except Exception as e:
+            log_timing(textevent, 'tts_error')
             logger.exception('edgetts')
+            return False
