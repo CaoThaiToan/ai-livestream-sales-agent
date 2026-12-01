@@ -1,0 +1,3 @@
+# Overlay for the existing livetalking environment; install inside this worktree's .venv.
+# 7.4.x detects early closes and incomplete audio; do not downgrade for comment acceptance.
+edge-tts==7.4.2

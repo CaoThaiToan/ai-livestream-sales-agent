@@ -29,7 +29,7 @@ einops
 #imageio-ffmpeg
 
 transformers #==4.46.2
-edge_tts
+edge-tts==7.4.2
 flask
 #flask_sockets
 opencv-python-headless

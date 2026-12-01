@@ -42,6 +42,7 @@ import registry
 from server.routes import setup_routes
 from server.rtc_manager import RTCManager
 from server.session_manager import session_manager
+from server.comment_queue import CommentQueueManager
 
 import argparse
 import random
@@ -106,6 +107,9 @@ async def whep(request):
     return await rtc_manager.handle_whep(request)
 
 async def on_shutdown(app):
+    comment_queue_manager = app.get("comment_queue_manager")
+    if comment_queue_manager is not None:
+        comment_queue_manager.close()
     await rtc_manager.shutdown()
 
 async def download_record(request):
@@ -173,6 +177,8 @@ def main():
     #############################################################################
     appasync = web.Application(client_max_size=1024**2*100)
     appasync["llm_response"] = llm_response
+    appasync["comment_queue_manager"] = CommentQueueManager()
+    appasync["comment_api_token"] = os.getenv("COMMENT_API_TOKEN", "").strip()
     appasync["opt"] = opt
     appasync["rtc_manager"] = rtc_manager
 

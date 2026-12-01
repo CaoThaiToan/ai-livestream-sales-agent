@@ -12,6 +12,24 @@ if TYPE_CHECKING:
 def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = {}):
     start = time.perf_counter()
     session_id = str(getattr(avatar_session, 'sessionid', 'livestream'))
+    cancel_event = datainfo.get('_cancel_event')
+
+    def is_cancelled():
+        return cancel_event is not None and cancel_event.is_set()
+
+    error_callback = datainfo.get('_on_speech_error')
+    manual_error_callback = datainfo.get('_on_manual_speech_error')
+
+    def report_error(reason, callback):
+        if callable(callback) and not is_cancelled():
+            try:
+                callback(reason)
+            except Exception:
+                logger.exception('Sales agent speech error callback failed')
+
+    if is_cancelled():
+        return
+
     try:
         log_timing(datainfo, 'agent_start')
         response = answer_question(session_id, message)
@@ -28,12 +46,27 @@ def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = {}):
             time.perf_counter() - start,
         )
 
+        if is_cancelled():
+            logger.info('Sales agent output cancelled for closed avatar session')
+            return
+        if callable(error_callback) and (status == 'error' or not answer):
+            report_error('agent error' if status == 'error' else 'empty agent answer', error_callback)
+            return
         if answer:
             avatar_session.put_msg_txt(answer, datainfo)
+        else:
+            report_error('empty agent answer', manual_error_callback)
     except Exception:
         log_timing(datainfo, 'agent_error', time.perf_counter() - start)
         logger.exception('Sales agent response failed')
-        avatar_session.put_msg_txt(
-            'Dạ hệ thống đang gặp trục trặc, bạn vui lòng thử lại sau ạ.',
-            datainfo,
-        )
+        if callable(error_callback):
+            report_error('agent exception', error_callback)
+        elif not is_cancelled():
+            try:
+                avatar_session.put_msg_txt(
+                    'Dạ hệ thống đang gặp trục trặc, bạn vui lòng thử lại sau ạ.',
+                    datainfo,
+                )
+            except Exception:
+                report_error('agent exception', manual_error_callback)
+                raise

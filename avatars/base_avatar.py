@@ -135,20 +135,26 @@ class BaseAvatar:
     def put_audio_file(self, filebyte, datainfo:dict={}): 
         input_stream = BytesIO(filebyte)
         stream = self.__create_bytes_stream(input_stream)
-        streamlen = stream.shape[0]
-        idx = 0
-        first = True
-        while streamlen >= self.chunk:
-            eventpoint = {}
-            if first:
-                eventpoint = {'status': 'start'}
-                first = False
-            if streamlen - self.chunk < self.chunk:
-                eventpoint = {'status': 'end'}
-            eventpoint.update(**datainfo) 
-            self.put_audio_frame(stream[idx:idx+self.chunk], eventpoint)
-            streamlen -= self.chunk
-            idx += self.chunk
+        if stream.shape[0] == 0:
+            callback = datainfo.get('_on_manual_speech_error')
+            if callable(callback):
+                callback('audio file contains no samples')
+            return
+        cancel_event = datainfo.get('_cancel_event')
+        for idx in range(0, stream.shape[0], self.chunk):
+            if cancel_event is not None and cancel_event.is_set():
+                return
+            eventpoint = dict(datainfo)
+            if idx + self.chunk >= stream.shape[0]:
+                eventpoint['status'] = 'end'
+                if idx == 0:
+                    eventpoint['audio_start'] = True
+            elif idx == 0:
+                eventpoint['status'] = 'start'
+            frame = stream[idx:idx+self.chunk]
+            if frame.shape[0] < self.chunk:
+                frame = np.pad(frame, (0, self.chunk - frame.shape[0]))
+            self.put_audio_frame(frame, eventpoint)
 
     def put_audio_filepath(self, filepath, datainfo:dict={}): 
         stream = self.__create_bytes_stream(filepath)
@@ -225,12 +231,51 @@ class BaseAvatar:
 
     def notify(self, eventpoint:dict):
         if eventpoint and eventpoint.get('status'):
-            eventpoint = eventpoint.copy()
-            timing = eventpoint.pop('_timing', None)
+            cancel_event = eventpoint.get('_cancel_event')
+            if cancel_event is not None and cancel_event.is_set():
+                return
+            manual_end = eventpoint.get('_on_manual_speech_end')
+            manual_request_id = eventpoint.get('_manual_request_id')
+            if eventpoint.get('status') == 'end' and callable(manual_end) and manual_request_id:
+                try:
+                    manual_end(manual_request_id)
+                except Exception:
+                    logger.exception('manual speech completion callback failed')
+            if eventpoint.get('status') == 'end' and eventpoint.get('_comment_request_id'):
+                comment_manager = getattr(self, '_comment_queue_manager', None)
+                if comment_manager is not None:
+                    try:
+                        comment_manager.mark_audio_end(
+                            self.sessionid,
+                            eventpoint.get('_comment_source', ''),
+                            eventpoint.get('_comment_live_id', ''),
+                            eventpoint.get('_comment_id', ''),
+                            eventpoint['_comment_request_id'],
+                        )
+                    except Exception:
+                        logger.exception('comment queue completion callback failed')
+            # Workers share the original frame metadata, including cancellation.
+            # Only the copy sent to the client loses internal fields/callbacks.
+            def public_metadata(value):
+                if isinstance(value, dict):
+                    return {
+                        key: public_metadata(item) for key, item in value.items()
+                        if not key.startswith('_') and not callable(item) and not isinstance(item, Event)
+                    }
+                if isinstance(value, (list, tuple)):
+                    return [public_metadata(item) for item in value
+                            if not callable(item) and not isinstance(item, Event)]
+                return value
+
+            public_event = public_metadata(eventpoint)
+            timing = eventpoint.get('_timing')
             if timing:
-                eventpoint['request_id'] = timing['request_id']
-            logger.info("notify:%s", eventpoint)
-            self.send_msg(json.dumps(eventpoint))
+                public_event['request_id'] = timing['request_id']
+            comment_id = eventpoint.get('_comment_id')
+            if comment_id:
+                public_event['comment_id'] = comment_id
+            logger.info("notify:%s", public_event)
+            self.send_msg(json.dumps(public_event))
 
     def start_recording(self):
         if self.recording:

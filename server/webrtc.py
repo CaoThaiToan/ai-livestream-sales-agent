@@ -130,15 +130,25 @@ class PlayerStreamTrack(MediaStreamTrack):
         while True:
             try:
                 frame, eventpoint = self._queue.get_nowait()
-                break
             except queue.Empty:
                 await asyncio.sleep(0.005)
-                
-        pts, time_base = await self.next_timestamp()
+                continue
+            cancel_event = eventpoint.get('_cancel_event') if eventpoint else None
+            if cancel_event is not None and cancel_event.is_set():
+                continue
+            if frame is None:
+                self.stop()
+                raise Exception
+            pts, time_base = await self.next_timestamp()
+            # A request can be cancelled while pacing this already dequeued frame.
+            if cancel_event is not None and cancel_event.is_set():
+                continue
+            break
+
         frame.pts = pts
         frame.time_base = time_base
         if eventpoint and self._player is not None:
-            if self.kind == 'audio' and eventpoint.get('status') == 'start':
+            if self.kind == 'audio' and (eventpoint.get('status') == 'start' or eventpoint.get('audio_start')):
                 log_timing(eventpoint, 'server_audio_start')
             self._player.notify(eventpoint)
         if frame is None:

@@ -91,6 +91,15 @@ class SessionManager:
         if sessionid in self.sessions:
             logger.info(f"Removing session {sessionid}")
             avatar_session = self.sessions.pop(sessionid, None)
+            ownership = getattr(avatar_session, '_speech_ownership', None)
+            if ownership is not None:
+                ownership.close()
+            try:
+                comment_queue_manager = getattr(avatar_session, '_comment_queue_manager', None)
+                if comment_queue_manager is not None:
+                    comment_queue_manager.unregister_session(sessionid)
+            except Exception:
+                logger.exception(f"session {sessionid} comment queue cleanup error")
             try:
                 if avatar_session is not None and getattr(avatar_session, 'quit_event', None) is not None:
                     avatar_session.flush_talk()
