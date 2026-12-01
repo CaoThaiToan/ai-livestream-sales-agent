@@ -1,0 +1,73 @@
+test_lazy_model_load_constructs_one_model_across_threads (test_asr_server.ASRServerConcurrencyTestCase.test_lazy_model_load_constructs_one_model_across_threads) ... ok
+test_shared_model_generate_is_serialized_across_threads (test_asr_server.ASRServerConcurrencyTestCase.test_shared_model_generate_is_serialized_across_threads) ... ok
+test_accepts_comment_and_rejects_exact_duplicate (test_comment_queue.CommentQueueTests.test_accepts_comment_and_rejects_exact_duplicate) ... INFO:utils.logger:latency request_id=e93cf6c07f30470fafe85238c4e77ec9 stage=comment_received elapsed=0.000s
+ok
+test_base_avatar_end_event_completes_comment (test_comment_queue.CommentQueueTests.test_base_avatar_end_event_completes_comment) ... INFO:utils.logger:latency request_id=e74e0d00132341099537c5c98dffe32e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e74e0d00132341099537c5c98dffe32e stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'comment_id': 'c1'}
+ok
+test_cancelled_comment_does_not_enqueue_answer_after_agent_returns (test_comment_queue.CommentQueueTests.test_cancelled_comment_does_not_enqueue_answer_after_agent_returns) ... INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+INFO:utils.logger:Sales agent output cancelled for closed avatar session
+ok
+test_cancelled_tts_does_not_enqueue_audio_for_closed_session (test_comment_queue.CommentQueueTests.test_cancelled_tts_does_not_enqueue_audio_for_closed_session) ... ok
+test_http_endpoint_accepts_comment_and_exposes_status (test_comment_queue.CommentQueueTests.test_http_endpoint_accepts_comment_and_exposes_status) ... INFO:utils.logger:latency request_id=96dcd90e5f4f4df08c7a8d6fb73554c8 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=96dcd90e5f4f4df08c7a8d6fb73554c8 stage=comment_worker_start elapsed=0.001s duration=0.001s
+ok
+test_rejects_empty_missing_and_over_limit_text (test_comment_queue.CommentQueueTests.test_rejects_empty_missing_and_over_limit_text) ... ok
+test_rejects_unexpected_fields_and_oversized_http_payloads (test_comment_queue.CommentQueueTests.test_rejects_unexpected_fields_and_oversized_http_payloads) ... ok
+test_returns_full_when_ten_items_are_waiting (test_comment_queue.CommentQueueTests.test_returns_full_when_ten_items_are_waiting) ... INFO:utils.logger:latency request_id=f707799530954b5eae875bbf4032b94d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dbe786ac11c7498ba9b6a93250e3f41a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=cddfebd35c0c40138d6e8e8c28332ea3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ffe28c1d1011438487957360b785e1e6 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=50b75df651ef48bebb9a55b8da071fe2 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=753cb5eafdfc4d35ac2cc32c1ce2f89d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0c2f23b402974de0b21cac5d094c1111 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dea2ac4c81c0431295a709e5ff6be486 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=615efcab216041c7a0f91238cafbabd6 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1d0fd8f6cb564a89a91ec75949c06174 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a8cab8c6fe1447ebb65ccd2aaaf8efb3 stage=comment_received elapsed=0.000s
+ok
+test_same_text_with_new_comment_id_is_accepted (test_comment_queue.CommentQueueTests.test_same_text_with_new_comment_id_is_accepted) ... INFO:utils.logger:latency request_id=ce4b074eb3c2490f917dd60d82fb3f6d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=10886a105d5d4caa8c5e56e9f54c649d stage=comment_received elapsed=0.000s
+ok
+test_session_removal_unregisters_comment_queue_before_avatar_cleanup (test_comment_queue.CommentQueueTests.test_session_removal_unregisters_comment_queue_before_avatar_cleanup) ... INFO:utils.logger:Removing session session-1
+ok
+test_single_chunk_tts_emits_audio_end_for_queue_completion (test_comment_queue.CommentQueueTests.test_single_chunk_tts_emits_audio_end_for_queue_completion) ... INFO:utils.logger:-------edge tts time:0.0002s
+INFO:utils.logger:[INFO]tts audio stream 16000: (320,)
+ok
+test_unregister_cancels_active_and_waiting_records_and_stops_worker (test_comment_queue.CommentQueueTests.test_unregister_cancels_active_and_waiting_records_and_stops_worker) ... INFO:utils.logger:latency request_id=edcdb0201ca8442481632facef423a47 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=edcdb0201ca8442481632facef423a47 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=b3b000e586e240479ada50e9ccb55d67 stage=comment_received elapsed=0.000s
+ok
+test_worker_processes_comments_in_fifo_order (test_comment_queue.CommentQueueTests.test_worker_processes_comments_in_fifo_order) ... INFO:utils.logger:latency request_id=4718ba2d27ac45ffa60efeb817a452e3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5e84e010d9084358b11ef9acc7cfed4a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b5e70ca4d75f4f9ea9521d98a23d58bc stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=4718ba2d27ac45ffa60efeb817a452e3 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=5e84e010d9084358b11ef9acc7cfed4a stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=b5e70ca4d75f4f9ea9521d98a23d58bc stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_normal_avatar_entry_point_uses_selected_context (test_product_lookup.AgentLookupIntegrationTests.test_normal_avatar_entry_point_uses_selected_context) ... INFO:utils.logger:Sales agent status=ok product_ids=['SP003'] elapsed=0.001s
+ok
+test_response_with_unselected_product_returns_error (test_product_lookup.AgentLookupIntegrationTests.test_response_with_unselected_product_returns_error) ... [ERROR] LLM Service encountered an error: Agent returned a product outside the lookup result
+ok
+test_comparisons_keep_both_named_products (test_product_lookup.ProductLookupTests.test_comparisons_keep_both_named_products) ... ok
+test_context_keeps_full_product_and_policy_data (test_product_lookup.ProductLookupTests.test_context_keeps_full_product_and_policy_data) ... ok
+test_mouse_pad_does_not_select_mice (test_product_lookup.ProductLookupTests.test_mouse_pad_does_not_select_mice) ... ok
+test_named_product_retains_failed_budget_verdict (test_product_lookup.ProductLookupTests.test_named_product_retains_failed_budget_verdict) ... ok
+test_named_sold_out_products_remain_available_for_lookup (test_product_lookup.ProductLookupTests.test_named_sold_out_products_remain_available_for_lookup) ... ok
+test_recommendations_exclude_sold_out_products (test_product_lookup.ProductLookupTests.test_recommendations_exclude_sold_out_products) ... ok
+test_strict_and_inclusive_price_boundaries (test_product_lookup.ProductLookupTests.test_strict_and_inclusive_price_boundaries) ... ok
+test_unknown_product_does_not_select_an_alternative (test_product_lookup.ProductLookupTests.test_unknown_product_does_not_select_an_alternative) ... ok
+test_agent_error_response_is_not_logged_as_success (test_request_timing.RequestTimingTests.test_agent_error_response_is_not_logged_as_success) ... ok
+test_audio_trace_reaches_server_track_without_claiming_browser_playback (test_request_timing.RequestTimingTests.test_audio_trace_reaches_server_track_without_claiming_browser_playback) ... ok
+test_chat_carries_the_same_id_through_executor_to_tts (test_request_timing.RequestTimingTests.test_chat_carries_the_same_id_through_executor_to_tts) ... ok
+test_client_notification_keeps_id_but_not_internal_clock (test_request_timing.RequestTimingTests.test_client_notification_keeps_id_but_not_internal_clock) ... INFO:utils.logger:notify:{'status': 'start', 'text': 'Xin chào.', 'case': 'W6', 'request_id': 'notification-test'}
+ok
+test_echo_requests_get_distinct_server_ids_and_keep_voice_metadata (test_request_timing.RequestTimingTests.test_echo_requests_get_distinct_server_ids_and_keep_voice_metadata) ... ok
+test_failed_tts_does_not_report_successful_audio (test_request_timing.RequestTimingTests.test_failed_tts_does_not_report_successful_audio) ... ok
+test_partial_synthesis_error_is_not_logged_as_completed_tts (test_request_timing.RequestTimingTests.test_partial_synthesis_error_is_not_logged_as_completed_tts) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.082s
+
+OK

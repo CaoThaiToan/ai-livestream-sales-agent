@@ -1,0 +1,9 @@
+Checked: 2026-12-01
+Repository commit: 7754274
+Python environment: livetalking
+NVIDIA GeForce RTX 5060 Laptop GPU, 595.99.02, 8151 MiB
+PyTorch: 2.9.1+cu128
+CUDA available: True
+models/wav2lip.pth: present
+data/avatars/wav2lip256_avatar1: present
+No live Gemini/Edge TTS requests or browser audio tests performed.

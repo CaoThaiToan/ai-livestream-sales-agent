@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-12-01",
+  "commit": "7754274",
+  "catalog_products": 15,
+  "in_stock": 13,
+  "out_of_stock": [
+    "SP003",
+    "SP012"
+  ],
+  "questions": 20,
+  "fixture_events": 7,
+  "fixture_unique_keys": 6,
+  "matches_handoff_hashes": true,
+  "live_api_tested": false,
+  "browser_audio_tested": false
+}
