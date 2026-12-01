@@ -1,0 +1,26 @@
+{
+  "dry_run": true,
+  "unique_case_count": 10,
+  "raw_submission_count": 11,
+  "fixture": "tests/fixtures/comments_week7_10.json",
+  "duplicate_comment_id": "mock-comment-001",
+  "selected_comment_ids": [
+    "mock-comment-001",
+    "mock-comment-002",
+    "mock-comment-003",
+    "mock-comment-004",
+    "mock-comment-005",
+    "mock-comment-006",
+    "week7-boundary-strict",
+    "week7-boundary-inclusive",
+    "week7-stock-ugreen",
+    "week7-policy-shipping",
+    "mock-comment-001"
+  ],
+  "network_forbidden_during_check": true,
+  "failed_probe_returns_nonzero": true,
+  "earlier_runtime_report_unchanged": true,
+  "earlier_runtime_report_sha256": "e86b06c32a6ac5c2f485dc43c02de0735e8519918d06884357684e6f70a62bf4",
+  "retired_marker_is_instance_scoped": true,
+  "fresh_avatar_in_unrelated_manager_allowed": true
+}

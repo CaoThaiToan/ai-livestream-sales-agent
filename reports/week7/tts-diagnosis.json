@@ -1,0 +1,806 @@
+{
+  "diagnosis_type": "standalone_edge_tts_no_audio",
+  "started_at_utc": "2026-12-01T09:09:55.632395+00:00",
+  "production_files_modified": false,
+  "llm_calls": 0,
+  "runtime": {
+    "python": "3.12.16",
+    "edge_tts": "7.3.1",
+    "aiohttp": "3.14.5",
+    "default_voice": "en-US-EmmaMultilingualNeural",
+    "proxy_environment_keys_set": []
+  },
+  "application_call": {
+    "file": "tts/edge.py",
+    "call": "edge_tts.Communicate(text, voicename)",
+    "rate": "+0%",
+    "volume": "+0%",
+    "pitch": "+0Hz",
+    "boundary": "SentenceBoundary"
+  },
+  "probe_policy": {
+    "list_voices_calls": 1,
+    "synthesis_calls": 9,
+    "standalone_short_synthesis_calls": 3,
+    "project_adapter_synthesis_calls": 1,
+    "matched_long_direct_synthesis_calls": 1,
+    "short_direct_timeouts_seconds": {
+      "connect": 5,
+      "receive": 10,
+      "outer": 20
+    },
+    "adapter_network_timeouts": "unchanged package defaults; diagnostic45s alarm",
+    "matched_long_direct_network_timeouts": "unchanged package defaults; diagnostic25s outer timeout",
+    "raw_response_headers_recorded": false,
+    "raw_response_bodies_recorded": false,
+    "llm_calls": 0,
+    "dependencies_changed": false,
+    "production_tts_files_changed": false,
+    "isolated_upgrade_project_adapter_synthesis_calls": 1,
+    "isolated_package_directory": "/tmp/kol_edge_742",
+    "final_matrix_synthesis_calls": 3,
+    "shared_environment_dependencies_changed": false,
+    "production_tts_files_changed_by_this_diagnosis": false,
+    "network_probes_finished": true
+  },
+  "probes": [
+    {
+      "kind": "synthesis",
+      "voice": "vi-VN-HoaiMyNeural",
+      "text": "Xin chào.",
+      "audio_bytes": 11232,
+      "audio_chunks": 16,
+      "metadata_chunks": 1,
+      "websocket_trace": [
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "path": "turn.start"
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "path": "response"
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "path": "audio.metadata"
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 562
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "bytes": 105
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:56 GMT",
+          "path": "turn.end"
+        }
+      ],
+      "outcome": "audio_received",
+      "elapsed_seconds": 0.842
+    },
+    {
+      "kind": "synthesis",
+      "voice": "vi-VN-NamMinhNeural",
+      "text": "Xin chào.",
+      "audio_bytes": 11232,
+      "audio_chunks": 16,
+      "metadata_chunks": 1,
+      "websocket_trace": [
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "path": "turn.start"
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "path": "response"
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "path": "audio.metadata"
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 562
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "bytes": 105
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:57 GMT",
+          "path": "turn.end"
+        }
+      ],
+      "outcome": "audio_received",
+      "elapsed_seconds": 0.819
+    },
+    {
+      "kind": "synthesis",
+      "voice": "en-US-EmmaMultilingualNeural",
+      "text": "Hello.",
+      "audio_bytes": 11232,
+      "audio_chunks": 16,
+      "metadata_chunks": 1,
+      "websocket_trace": [
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "path": "turn.start"
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "path": "response"
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "path": "audio.metadata"
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 850
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 562
+        },
+        {
+          "type": "BINARY",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "bytes": 105
+        },
+        {
+          "type": "TEXT",
+          "http_status": 101,
+          "host": "speech.platform.bing.com",
+          "server_date": "Tue, 01 Dec 2026 09:09:58 GMT",
+          "path": "turn.end"
+        }
+      ],
+      "outcome": "audio_received",
+      "elapsed_seconds": 0.718
+    }
+  ],
+  "voice_list": {
+    "outcome": "success",
+    "voice_count": 318,
+    "elapsed_seconds": 1.539,
+    "vietnamese_voices": [
+      {
+        "ShortName": "vi-VN-HoaiMyNeural",
+        "Locale": "vi-VN",
+        "Gender": "Female"
+      },
+      {
+        "ShortName": "vi-VN-NamMinhNeural",
+        "Locale": "vi-VN",
+        "Gender": "Male"
+      }
+    ],
+    "default_voice_present": true
+  },
+  "completed_at_utc": "2026-12-01T09:09:59.552199+00:00",
+  "adapter_probe": {
+    "kind": "project_EdgeTTS_adapter",
+    "voice": "vi-VN-HoaiMyNeural",
+    "text": "Dạ, chuột Delux M618 Mini hiện đang tạm hết hàng, nên shop chưa thể nhận đặt mua mẫu này. Giá niêm yết trong dữ liệu là 550.000 đồng. Bạn có thể cho shop biết thêm nhu cầu sử dụng để được tư vấn mẫu phù hợp đang còn hàng ạ.",
+    "text_source": "equivalent SP003 reply; original server log does not include answer text",
+    "llm_calls": 0,
+    "started_at_utc": "2026-12-01T09:12:31.742764+00:00",
+    "parent": "in-memory PCM frame capture; no avatar/browser/playback",
+    "default_package_network_timeouts": true,
+    "diagnostic_deadline_seconds": 45,
+    "outcome": "failed",
+    "elapsed_seconds": 3.799,
+    "frame_count": 0,
+    "sample_count": 0,
+    "pcm_seconds_at_16khz": 0.0,
+    "first_event": null,
+    "last_event": null,
+    "audio_end_count": 0,
+    "speech_error_callbacks": [
+      "tts error"
+    ],
+    "error_class": "NoAudioReceived",
+    "error_class_evidence": "livetalking.log 2026-12-01 16:12:35 local UTC+07; matched standalone diagnostic interval"
+  },
+  "original_runtime_failure": {
+    "log": "/tmp/week7-runtime-server.txt",
+    "agent_status": "ok",
+    "product_ids": [
+      "SP003"
+    ],
+    "agent_elapsed_seconds": 1.802,
+    "tts_error_class": "NoAudioReceived",
+    "full_reply_logged": false,
+    "reproduction_status": "Equivalent long SP003 reply reproduces NoAudioReceived through project adapter and direct library; exact original reply was not logged"
+  },
+  "matched_long_direct_probe": {
+    "kind": "matched_long_text_direct_library",
+    "voice": "vi-VN-HoaiMyNeural",
+    "text": "Dạ, chuột Delux M618 Mini hiện đang tạm hết hàng, nên shop chưa thể nhận đặt mua mẫu này. Giá niêm yết trong dữ liệu là 550.000 đồng. Bạn có thể cho shop biết thêm nhu cầu sử dụng để được tư vấn mẫu phù hợp đang còn hàng ạ.",
+    "audio_bytes": 0,
+    "audio_chunks": 0,
+    "metadata_chunks": 0,
+    "started_at_utc": "2026-12-01T09:15:49.729202+00:00",
+    "websocket_trace": [
+      {
+        "type": "TEXT",
+        "http_status": 101,
+        "path": "turn.start"
+      },
+      {
+        "type": "TEXT",
+        "http_status": 101,
+        "path": "response"
+      },
+      {
+        "type": "CLOSED",
+        "http_status": 101
+      }
+    ],
+    "default_package_network_timeouts": true,
+    "diagnostic_deadline_seconds": 25,
+    "outcome": "failed",
+    "error_class": "NoAudioReceived",
+    "elapsed_seconds": 3.824
+  },
+  "interpretation": {
+    "status": "upstream WebSocket closes before audio on tested long Vietnamese-voice requests; main voice not verified working for long reply",
+    "voice_name_fault": "not supported: HoaiMy listed and short synthesis succeeded both earlier and contemporaneously",
+    "continuous_network_block": "not supported: contemporaneous Emma long and HoaiMy short succeeded",
+    "isolated_742_result": "improved exception classification and bounded retry; long HoaiMy still failed all3networkattempts",
+    "failure_location": "before audio bytes/PCM; identical long text fails direct7.3.1 and actualEdgeTTS7.3.1/7.4.2",
+    "latest_matrix_result": "long NamMinh failed1006; same long Emma received93888bytes; short HoaiMy received11232bytes",
+    "candidate_alternative_voice": "en-US-EmmaMultilingualNeural; explicit labeled runtime evaluation only, not automatically selected",
+    "remaining_uncertainty": "voice/payload/service-condition interaction not fully isolated; single success is not reliability or pronunciation evidence",
+    "browser_audibility": "not tested",
+    "recommended_action": "Coordinator may run one explicitly labeled Emma alternative runtime probe; preserve failures; no further network probes by this diagnosis"
+  },
+  "diagnosis_completed_at_utc": "2026-12-01T09:25:01.178153+00:00",
+  "isolated_upgrade_probe": {
+    "kind": "isolated_package_742_project_adapter",
+    "voice": "vi-VN-HoaiMyNeural",
+    "text": "Dạ, chuột Delux M618 Mini hiện đang tạm hết hàng, nên shop chưa thể nhận đặt mua mẫu này. Giá niêm yết trong dữ liệu là 550.000 đồng. Bạn có thể cho shop biết thêm nhu cầu sử dụng để được tư vấn mẫu phù hợp đang còn hàng ạ.",
+    "text_matches_prior_failed_adapter": true,
+    "edge_tts_version": "7.4.2",
+    "edge_tts_module": "/tmp/kol_edge_742/edge_tts/__init__.py",
+    "dependency_checks": [
+      {
+        "requirement": "aiohttp<4.0.0,>=3.8.0",
+        "active": true,
+        "installed": "3.14.5",
+        "satisfied": true
+      },
+      {
+        "requirement": "certifi>=2023.11.17",
+        "active": true,
+        "installed": "2026.11.20",
+        "satisfied": true
+      },
+      {
+        "requirement": "tabulate<1.0.0,>=0.4.4",
+        "active": true,
+        "installed": "0.10.0",
+        "satisfied": true
+      },
+      {
+        "requirement": "typing-extensions<5.0.0,>=4.1.0",
+        "active": true,
+        "installed": "4.16.0",
+        "satisfied": true
+      }
+    ],
+    "llm_calls": 0,
+    "started_at_utc": "2026-12-01T09:20:42.652883+00:00",
+    "parent": "in-memory PCM frame capture; no avatar/browser/playback",
+    "default_package_network_timeouts": true,
+    "diagnostic_deadline_seconds": 60,
+    "library_retry_signature": "(text: str, voice: str = 'en-US-EmmaMultilingualNeural', *, rate: str = '+0%', volume: str = '+0%', pitch: str = '+0Hz', boundary: Literal['WordBoundary', 'SentenceBoundary'] = 'SentenceBoundary', connector: Optional[aiohttp.connector.BaseConnector] = None, proxy: Optional[str] = None, connect_timeout: Optional[int] = 10, receive_timeout: Optional[int] = 60, max_retries: int = 2, retry_delay: float = 1.0)",
+    "network_attempts": [
+      {
+        "attempt": 1,
+        "audio_bytes": 0,
+        "audio_chunks": 0,
+        "metadata_chunks": 0,
+        "outcome": "failed",
+        "error_class": "ConnectionClosedBeforeAudio",
+        "close_code": 1006,
+        "received_types": [
+          "turn.start",
+          "response"
+        ],
+        "elapsed_seconds": 3.063
+      },
+      {
+        "attempt": 2,
+        "audio_bytes": 0,
+        "audio_chunks": 0,
+        "metadata_chunks": 0,
+        "outcome": "failed",
+        "error_class": "ConnectionClosedBeforeAudio",
+        "close_code": 1006,
+        "received_types": [
+          "turn.start",
+          "response"
+        ],
+        "elapsed_seconds": 2.561
+      },
+      {
+        "attempt": 3,
+        "audio_bytes": 0,
+        "audio_chunks": 0,
+        "metadata_chunks": 0,
+        "outcome": "failed",
+        "error_class": "ConnectionClosedBeforeAudio",
+        "close_code": 1006,
+        "received_types": [
+          "turn.start",
+          "response"
+        ],
+        "elapsed_seconds": 2.828
+      }
+    ],
+    "production_files_modified": false,
+    "base_environment_modified": false,
+    "outcome": "failed",
+    "elapsed_seconds": 11.458,
+    "frame_count": 0,
+    "sample_count": 0,
+    "pcm_seconds_at_16khz": 0.0,
+    "first_event": null,
+    "last_event": null,
+    "audio_end_count": 0,
+    "speech_error_callbacks": [
+      "tts error"
+    ]
+  },
+  "final_control_matrix": {
+    "started_after_isolated_upgrade_probe": true,
+    "llm_calls": 0,
+    "edge_tts_version": "7.4.2",
+    "max_retries": 0,
+    "network_attempt_budget": 3,
+    "network_attempts_used": 3,
+    "probes": [
+      {
+        "voice": "vi-VN-NamMinhNeural",
+        "text": "Dạ, chuột Delux M618 Mini hiện đang tạm hết hàng, nên shop chưa thể nhận đặt mua mẫu này. Giá niêm yết trong dữ liệu là 550.000 đồng. Bạn có thể cho shop biết thêm nhu cầu sử dụng để được tư vấn mẫu phù hợp đang còn hàng ạ.",
+        "started_at_utc": "2026-12-01T09:22:50.514378+00:00",
+        "edge_tts_version": "7.4.2",
+        "max_retries": 0,
+        "network_attempts": 1,
+        "audio_bytes": 0,
+        "audio_chunks": 0,
+        "metadata_chunks": 0,
+        "connect_timeout_seconds": 5,
+        "receive_timeout_seconds": 10,
+        "outer_timeout_seconds": 20,
+        "outcome": "failed",
+        "error_class": "ConnectionClosedBeforeAudio",
+        "close_code": 1006,
+        "received_types": [
+          "turn.start",
+          "response"
+        ],
+        "elapsed_seconds": 3.47
+      },
+      {
+        "voice": "en-US-EmmaMultilingualNeural",
+        "text": "Dạ, chuột Delux M618 Mini hiện đang tạm hết hàng, nên shop chưa thể nhận đặt mua mẫu này. Giá niêm yết trong dữ liệu là 550.000 đồng. Bạn có thể cho shop biết thêm nhu cầu sử dụng để được tư vấn mẫu phù hợp đang còn hàng ạ.",
+        "started_at_utc": "2026-12-01T09:22:53.984779+00:00",
+        "edge_tts_version": "7.4.2",
+        "max_retries": 0,
+        "network_attempts": 1,
+        "audio_bytes": 93888,
+        "audio_chunks": 131,
+        "metadata_chunks": 3,
+        "connect_timeout_seconds": 5,
+        "receive_timeout_seconds": 10,
+        "outer_timeout_seconds": 20,
+        "outcome": "audio_received",
+        "elapsed_seconds": 10.583
+      },
+      {
+        "voice": "vi-VN-HoaiMyNeural",
+        "text": "Xin chào.",
+        "started_at_utc": "2026-12-01T09:23:04.569420+00:00",
+        "edge_tts_version": "7.4.2",
+        "max_retries": 0,
+        "network_attempts": 1,
+        "audio_bytes": 11232,
+        "audio_chunks": 16,
+        "metadata_chunks": 1,
+        "connect_timeout_seconds": 5,
+        "receive_timeout_seconds": 10,
+        "outer_timeout_seconds": 20,
+        "outcome": "audio_received",
+        "elapsed_seconds": 1.017
+      }
+    ],
+    "completed_at_utc": "2026-12-01T09:23:05.588758+00:00"
+  },
+  "source_references": [
+    {
+      "kind": "primary_upstream_pull_request",
+      "url": "https://github.com/rany2/edge-tts/pull/529",
+      "merged_date": "2026-11-29",
+      "verified_on": "2026-12-01"
+    },
+    {
+      "kind": "primary_upstream_release",
+      "url": "https://github.com/rany2/edge-tts/releases/tag/7.4.2",
+      "release_date": "2026-11-30",
+      "verified_on": "2026-12-01"
+    }
+  ],
+  "isolated_upgrade_installation": {
+    "package": "edge-tts",
+    "version": "7.4.2",
+    "target": "/tmp/kol_edge_742",
+    "no_deps": true,
+    "shared_livetalking_environment_modified_by_this_diagnosis": false,
+    "base_version_verified_after_probe": "7.3.1"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "probe": "headless_loopback_webrtc_comment_runtime",
+  "started_at": "2026-12-01T09:05:56.674967+00:00",
+  "base_url": "http://127.0.0.1:8011",
+  "intended_duration_seconds": 600,
+  "intended_case_count": 10,
+  "configured_interval_seconds": 60.0,
+  "source": "controlled simulated comments, including original Quynh fixture IDs",
+  "versions": {
+    "python": "3.12.16",
+    "aiortc": "1.16.0",
+    "aiohttp": "3.14.5"
+  },
+  "limits": {
+    "human_heard_audio": false,
+    "browser_playback_verified": false,
+    "second_device_verified": false,
+    "social_collector_connected": false,
+    "live_queue_overload_stress_performed": false,
+    "media_saved": false
+  },
+  "connection_states": [
+    {
+      "state": "connecting",
+      "elapsed_seconds": 0.266
+    },
+    {
+      "state": "connected",
+      "elapsed_seconds": 0.302
+    },
+    {
+      "state": "closed",
+      "elapsed_seconds": 6.228
+    }
+  ],
+  "invalid_bounds_probes": [
+    {
+      "case": "text_501_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "naive_timestamp_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "comment_id_129_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "unexpected_field_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "unsupported_live_source_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "body_8193_rejected",
+      "http_status": 413,
+      "expected_http_status": 413,
+      "passed": true
+    },
+    {
+      "case": "text_500_passes_validation_unknown_session",
+      "http_status": 404,
+      "expected_http_status": 404,
+      "passed": true
+    },
+    {
+      "case": "identifier_128_passes_validation_unknown_session",
+      "http_status": 404,
+      "expected_http_status": 404,
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "index": 1,
+      "comment_id": "mock-comment-001",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 37,
+      "submitted_at": "2026-12-01T09:05:57.555640+00:00",
+      "demo_offset_seconds": 0.0,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.004
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 2.025
+        },
+        {
+          "status": "failed",
+          "seconds_after_submit": 4.842
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "42675951806e4b7ca3341a4289845cc8",
+      "expected_submit_status": "accepted",
+      "terminal_status": "failed",
+      "error": "speech processing failed",
+      "received_media_delta": {
+        "audio_frames": 267,
+        "audio_nonzero_sample_values": 0,
+        "audio_frames_peak_above_128": 0,
+        "video_frames": 134,
+        "video_nonzero_frames": 134
+      },
+      "elapsed_seconds": 5.343,
+      "outcome": "failed"
+    }
+  ],
+  "media": {
+    "audio_frames": 269,
+    "audio_sample_values": 516480,
+    "audio_nonzero_sample_values": 0,
+    "audio_frames_peak_above_128": 0,
+    "audio_peak_abs": 0,
+    "video_frames": 136,
+    "video_nonzero_frames": 136,
+    "video_width": 576,
+    "video_height": 768,
+    "audio_sample_rate": 48000
+  },
+  "outcome": "stopped_on_first_case_failure",
+  "offer_http_status": 200,
+  "sessionid": "3522956b-0981-4c23-9e9b-a08448f02aee",
+  "initial_media_ready_at": "2026-12-01T09:05:57.543790+00:00",
+  "demo_started_at": "2026-12-01T09:05:57.555624+00:00",
+  "elapsed_seconds": 6.229,
+  "finished_at": "2026-12-01T09:06:02.903932+00:00",
+  "server_code_scope": {
+    "server_started_before_avatar_generation_reconnect_fix": true,
+    "queue_sha256_on_disk_before_reconnect_fix": "cd580a9a85a585f8e7995845ae7dfcca20919bba97d948fbbdfe7bb0dfd6a4aa",
+    "later_reconnect_fix_covered_by_this_runtime_probe": false
+  },
+  "server_configuration_observed": {
+    "avatar_model": "wav2lip",
+    "avatar_id": "wav2lip256_avatar1",
+    "tts": "edgetts",
+    "voice": "vi-VN-HoaiMyNeural",
+    "agent_provider": "gemini",
+    "agent_model": "gemini-3.5-flash-lite",
+    "transport": "webrtc",
+    "stun_enabled": false
+  },
+  "failure_evidence": {
+    "agent_status": "ok",
+    "agent_product_ids": [
+      "SP003"
+    ],
+    "agent_elapsed_seconds": 1.802,
+    "tts_exception_class": "edge_tts.exceptions.NoAudioReceived",
+    "tts_exception_message": "No audio was received. Please verify that your parameters are correct.",
+    "tts_error_elapsed_seconds_after_request": 4.83,
+    "public_queue_error": "speech processing failed",
+    "further_paid_comment_submissions_stopped": true,
+    "actual_controlled_comment_submission_count": 1,
+    "original_fixture_duplicate_exercised": false,
+    "ten_case_ten_minute_demo_completed": false,
+    "reason_not_completed": "Stopped immediately after first real TTS failure; no retry or subsequent controlled comment was submitted."
+  }
+}

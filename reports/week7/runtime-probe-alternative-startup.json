@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-12-01T09:25:03.220796+00:00",
+  "process_pid": 17474,
+  "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week7",
+  "command": [
+    "/home/thaitoan/projects/ai-livestream-sales-agent-week7/.venv/bin/python",
+    "app.py",
+    "--transport",
+    "webrtc",
+    "--model",
+    "wav2lip",
+    "--avatar_id",
+    "wav2lip256_avatar1",
+    "--tts",
+    "edgetts",
+    "--REF_FILE",
+    "en-US-EmmaMultilingualNeural",
+    "--stun",
+    "",
+    "--listenport",
+    "8011"
+  ],
+  "edge_tts_version": "7.4.2",
+  "explicit_alternative_voice": "en-US-EmmaMultilingualNeural",
+  "automatic_voice_fallback": false,
+  "queue_scope": "current final source includes per-avatar generation reconnect retirement and manual speech ownership integration",
+  "git_head": "8815e61912a018555335af98f4fe9b334ada2fc9",
+  "source_sha256": {
+    "app.py": "351ef95166b28778e85cb977412854d990a65f2ab4945a58efdbb910e1a41d9c",
+    "llm.py": "ab49a41e62305e7a87e114e0b58cd295ecbc4624331b889ad68abdd8d483ab6b",
+    "avatars/base_avatar.py": "4d9d550f82f2a9763a4d3bfd5c113c79e39348e7ab8f620ea35e2821b21de57b",
+    "server/routes.py": "f894f3066db9d9c6efc56f640b6f0ed73dd8ffb3cb8f38123c68d5eab5d9be95",
+    "server/session_manager.py": "9db8dba57771bb63a8466badc63559ff78c715cae75314a7d3b25015b07593af",
+    "server/webrtc.py": "a97930bcec2963b19cf97f4c18fe95fa98667b79fe71bb508f12afd3c50202dd",
+    "server/comment_queue.py": "453ffa58f54823976de2d6c92f76bb168ae7a68fcbe83863305d07d96ae02c5a",
+    "server/comment_events.py": "d87bf56739a85371887967d895807579a98e7c9572fd3e0d8c56ac7cbfd17f65",
+    "tts/edge.py": "0b2a9522f47448355e4ead981bb6ac1e4432e894c66a79258bd346c2d1db5775",
+    "scripts/probe_comment_runtime.py": "504f5de20edf44d82dd2bb0916a2acded1708db3b96903ca60e4f1a14b7578a7",
+    "tests/fixtures/comments_week7_10.json": "2b3de042fb07f52bb05ea661f46c2409066d036a0a4a48fca91be18a425fabb1"
+  },
+  "baseline_report_sha256": "e86b06c32a6ac5c2f485dc43c02de0735e8519918d06884357684e6f70a62bf4",
+  "limits": {
+    "human_heard_audio": false,
+    "second_device_verified": false,
+    "social_collector_connected": false
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "recorded_at": "2026-12-01T09:36:35.630432+00:00",
+  "base_commit": "8815e61",
+  "code_commit": "7e498d5",
+  "branch": "feature/week7-comments",
+  "week56_original_worktree": "/home/thaitoan/projects/ai-livestream-sales-agent",
+  "week7_worktree": "/home/thaitoan/projects/ai-livestream-sales-agent-week7",
+  "unit_and_integration": {
+    "passed": true,
+    "test_count": 157,
+    "log": "unittest.txt",
+    "includes_week56_baseline": 48
+  },
+  "strict_mock_benchmark": {
+    "passed": true,
+    "passed_count": 20,
+    "total_count": 20,
+    "mode": "mock",
+    "log": "mock-benchmark.txt",
+    "results": "mock-results.csv"
+  },
+  "fixture_dry_runs": {
+    "original_events": 7,
+    "original_unique_comment_ids": 6,
+    "week7_unique_cases": 10,
+    "network_used": false
+  },
+  "independent_code_review": {
+    "substantive_blockers_found": 0,
+    "full_suite_count": 157,
+    "real_service_calls": false
+  },
+  "runtime_baseline": {
+    "report": "runtime-probe.json",
+    "voice": "vi-VN-HoaiMyNeural",
+    "agent_status": "ok",
+    "tts_status": "NoAudioReceived",
+    "demo_completed": false
+  },
+  "runtime_alternative": {
+    "report": "runtime-probe-alternative-voice.json",
+    "voice": "en-US-EmmaMultilingualNeural",
+    "edge_tts_version": "7.4.2",
+    "outcome": "passed",
+    "elapsed_seconds": 600.964,
+    "demo_elapsed_seconds": 600.001,
+    "unique_accepted_request_count": 10,
+    "cases": [
+      {
+        "index": 1,
+        "comment_id": "mock-comment-001",
+        "request_id": "9ca1fbe86c52404b9fd68d869427174c",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 2,
+        "comment_id": "mock-comment-002",
+        "request_id": "5f5a8392943745f59305620166d596f0",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 3,
+        "comment_id": "mock-comment-003",
+        "request_id": "693cff4563834149ac4113d823e9be43",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 4,
+        "comment_id": "mock-comment-004",
+        "request_id": "afe044091c284af6a1dd26a625e892fb",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 5,
+        "comment_id": "mock-comment-005",
+        "request_id": "761ce759a7714c6883d1d7494a39aeda",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 6,
+        "comment_id": "mock-comment-006",
+        "request_id": "167180f0b0f74f4a811b5c4b5d2589b6",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 7,
+        "comment_id": "week7-boundary-strict",
+        "request_id": "1edd00a4767a4cf4b2728eb810cd3d69",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 8,
+        "comment_id": "week7-boundary-inclusive",
+        "request_id": "dfb613a8a7644ebebdef27fad5b2f410",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 9,
+        "comment_id": "week7-stock-ugreen",
+        "request_id": "58b9ef425cf1460c90b2bb1d03b03c47",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 10,
+        "comment_id": "week7-policy-shipping",
+        "request_id": "fdc669ae2c75466dbfc08b4b9b8b796f",
+        "submit_status": "accepted",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      },
+      {
+        "index": 11,
+        "comment_id": "mock-comment-001",
+        "request_id": "9ca1fbe86c52404b9fd68d869427174c",
+        "submit_status": "duplicate",
+        "terminal_status": "completed",
+        "outcome": "passed"
+      }
+    ],
+    "automatic_voice_fallback": false,
+    "server_startup_source_hashes_match_final_source": true,
+    "server_text_review": "runtime-content-review.csv"
+  },
+  "acceptance_limits": {
+    "human_audibility": "pending_manual",
+    "vietnamese_pronunciation": "pending_manual",
+    "second_device_LAN": "pending_manual",
+    "five_comment_live_burst_no_overlap": "pending_manual",
+    "actual_social_collector": "not_implemented",
+    "final_voice_approved": "pending_manual"
+  },
+  "week8": {
+    "plan": "docs/ke_hoach_chi_tiet_tuan_8.md",
+    "word_plan": "/home/thaitoan/Đồ án chuyên ngành/Ke_hoach_chi_tiet_tuan_8_KOL_AI_2026-12-01.docx",
+    "word_sha256": "97e6b779a5b1e828b09e04cf58efac313277b93a638add08cbc65b7882ca8af1",
+    "relative_days": "N8-N14",
+    "planned_core_cases": 30,
+    "implementation_started": false,
+    "review_gate": "awaiting_user_review"
+  },
+  "data_and_source_hashes": "source-and-data-sha256.json"
+}

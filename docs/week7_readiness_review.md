@@ -1,5 +1,7 @@
 # Kiểm tra mức sẵn sàng tuần 7 — 01/12/2026
 
+> Đây là ảnh chụp **trước** đợt hoàn thiện tuần 7 trên nền `8815e61`. Tình trạng và bằng chứng bàn giao mới nằm trong [kết quả tuần 7](week7_result.md); cách chạy nằm trong [hướng dẫn nghiệm thu](huong_dan_test_tuan_7.md). Giữ phần dưới để truy nguyên các vấn đề ban đầu.
+
 **Kết luận: tuần 7 đã có mã nháp, chưa hoàn thành và chưa tích hợp.**
 
 ## Bằng chứng kiểm tra

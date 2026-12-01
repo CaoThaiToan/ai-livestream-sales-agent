@@ -1,0 +1,57 @@
+{
+  "dry_run": true,
+  "sessionid": "dry-run-only",
+  "input_count": 7,
+  "success": true,
+  "results": [
+    {
+      "comment_id": "mock-comment-001",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-002",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-003",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-004",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-005",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-006",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-001",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    }
+  ]
+}

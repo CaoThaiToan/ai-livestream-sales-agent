@@ -1,0 +1,550 @@
+{
+  "probe": "headless_loopback_webrtc_comment_runtime",
+  "started_at": "2026-12-01T09:25:48.995244+00:00",
+  "base_url": "http://127.0.0.1:8011",
+  "intended_duration_seconds": 600,
+  "intended_case_count": 10,
+  "intended_unique_case_count": 10,
+  "intended_raw_submission_count": 11,
+  "case_fixture": "tests/fixtures/comments_week7_10.json",
+  "duplicate_fixture": "data/mock_comments.json: final original event",
+  "configured_interval_seconds": 60.0,
+  "source": "controlled simulated comments, including original Quynh fixture IDs",
+  "versions": {
+    "python": "3.12.16",
+    "aiortc": "1.16.0",
+    "aiohttp": "3.14.5"
+  },
+  "limits": {
+    "human_heard_audio": false,
+    "browser_playback_verified": false,
+    "second_device_verified": false,
+    "social_collector_connected": false,
+    "live_queue_overload_stress_performed": false,
+    "media_saved": false
+  },
+  "connection_states": [
+    {
+      "state": "connecting",
+      "elapsed_seconds": 0.265
+    },
+    {
+      "state": "connected",
+      "elapsed_seconds": 0.298
+    },
+    {
+      "state": "closed",
+      "elapsed_seconds": 600.964
+    }
+  ],
+  "invalid_bounds_probes": [
+    {
+      "case": "text_501_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "naive_timestamp_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "comment_id_129_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "unexpected_field_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "unsupported_live_source_rejected",
+      "http_status": 400,
+      "expected_http_status": 400,
+      "passed": true
+    },
+    {
+      "case": "body_8193_rejected",
+      "http_status": 413,
+      "expected_http_status": 413,
+      "passed": true
+    },
+    {
+      "case": "text_500_passes_validation_unknown_session",
+      "http_status": 404,
+      "expected_http_status": 404,
+      "passed": true
+    },
+    {
+      "case": "identifier_128_passes_validation_unknown_session",
+      "http_status": 404,
+      "expected_http_status": 404,
+      "passed": true
+    }
+  ],
+  "cases": [
+    {
+      "index": 1,
+      "comment_id": "mock-comment-001",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 37,
+      "submitted_at": "2026-12-01T09:25:49.955440+00:00",
+      "demo_offset_seconds": 0.0,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.007
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 2.019
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 25.768
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "9ca1fbe86c52404b9fd68d869427174c",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 1315,
+        "audio_nonzero_sample_values": 967619,
+        "audio_frames_peak_above_128": 483,
+        "video_frames": 659,
+        "video_nonzero_frames": 659
+      },
+      "elapsed_seconds": 26.269,
+      "outcome": "passed"
+    },
+    {
+      "index": 2,
+      "comment_id": "mock-comment-002",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 53,
+      "submitted_at": "2026-12-01T09:26:49.956531+00:00",
+      "demo_offset_seconds": 60.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.008
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 1.619
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 14.899
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "5f5a8392943745f59305620166d596f0",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 770,
+        "audio_nonzero_sample_values": 619994,
+        "audio_frames_peak_above_128": 306,
+        "video_frames": 385,
+        "video_nonzero_frames": 385
+      },
+      "elapsed_seconds": 15.4,
+      "outcome": "passed"
+    },
+    {
+      "index": 3,
+      "comment_id": "mock-comment-003",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 39,
+      "submitted_at": "2026-12-01T09:27:49.956593+00:00",
+      "demo_offset_seconds": 120.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.006
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 1.615
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 16.104
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "693cff4563834149ac4113d823e9be43",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 830,
+        "audio_nonzero_sample_values": 711659,
+        "audio_frames_peak_above_128": 348,
+        "video_frames": 416,
+        "video_nonzero_frames": 416
+      },
+      "elapsed_seconds": 16.604,
+      "outcome": "passed"
+    },
+    {
+      "index": 4,
+      "comment_id": "mock-comment-004",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 66,
+      "submitted_at": "2026-12-01T09:28:49.956189+00:00",
+      "demo_offset_seconds": 180.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.01
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 1.617
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 26.579
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "afe044091c284af6a1dd26a625e892fb",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 1354,
+        "audio_nonzero_sample_values": 1594007,
+        "audio_frames_peak_above_128": 754,
+        "video_frames": 677,
+        "video_nonzero_frames": 677
+      },
+      "elapsed_seconds": 27.08,
+      "outcome": "passed"
+    },
+    {
+      "index": 5,
+      "comment_id": "mock-comment-005",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 46,
+      "submitted_at": "2026-12-01T09:29:49.955915+00:00",
+      "demo_offset_seconds": 240.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.011
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 1.619
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 12.49
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "761ce759a7714c6883d1d7494a39aeda",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 651,
+        "audio_nonzero_sample_values": 597013,
+        "audio_frames_peak_above_128": 294,
+        "video_frames": 325,
+        "video_nonzero_frames": 325
+      },
+      "elapsed_seconds": 12.991,
+      "outcome": "passed"
+    },
+    {
+      "index": 6,
+      "comment_id": "mock-comment-006",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 52,
+      "submitted_at": "2026-12-01T09:30:49.956568+00:00",
+      "demo_offset_seconds": 300.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.006
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 1.615
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 21.325
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "167180f0b0f74f4a811b5c4b5d2589b6",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 1091,
+        "audio_nonzero_sample_values": 827631,
+        "audio_frames_peak_above_128": 403,
+        "video_frames": 546,
+        "video_nonzero_frames": 546
+      },
+      "elapsed_seconds": 21.826,
+      "outcome": "passed"
+    },
+    {
+      "index": 7,
+      "comment_id": "week7-boundary-strict",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 20,
+      "submitted_at": "2026-12-01T09:31:49.956436+00:00",
+      "demo_offset_seconds": 360.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.007
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 2.417
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 18.098
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "1edd00a4767a4cf4b2728eb810cd3d69",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 930,
+        "audio_nonzero_sample_values": 702671,
+        "audio_frames_peak_above_128": 346,
+        "video_frames": 465,
+        "video_nonzero_frames": 465
+      },
+      "elapsed_seconds": 18.598,
+      "outcome": "passed"
+    },
+    {
+      "index": 8,
+      "comment_id": "week7-boundary-inclusive",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 22,
+      "submitted_at": "2026-12-01T09:32:49.956563+00:00",
+      "demo_offset_seconds": 420.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.006
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 2.019
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 14.495
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "dfb613a8a7644ebebdef27fad5b2f410",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 750,
+        "audio_nonzero_sample_values": 737165,
+        "audio_frames_peak_above_128": 355,
+        "video_frames": 375,
+        "video_nonzero_frames": 375
+      },
+      "elapsed_seconds": 14.996,
+      "outcome": "passed"
+    },
+    {
+      "index": 9,
+      "comment_id": "week7-stock-ugreen",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 51,
+      "submitted_at": "2026-12-01T09:33:49.956129+00:00",
+      "demo_offset_seconds": 480.001,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.005
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 1.614
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 18.101
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "58b9ef425cf1460c90b2bb1d03b03c47",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 930,
+        "audio_nonzero_sample_values": 794074,
+        "audio_frames_peak_above_128": 391,
+        "video_frames": 466,
+        "video_nonzero_frames": 466
+      },
+      "elapsed_seconds": 18.602,
+      "outcome": "passed"
+    },
+    {
+      "index": 10,
+      "comment_id": "week7-policy-shipping",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 73,
+      "submitted_at": "2026-12-01T09:34:49.955755+00:00",
+      "demo_offset_seconds": 540.0,
+      "status_history": [
+        {
+          "status": "processing",
+          "seconds_after_submit": 0.006
+        },
+        {
+          "status": "enqueued",
+          "seconds_after_submit": 2.021
+        },
+        {
+          "status": "completed",
+          "seconds_after_submit": 13.276
+        }
+      ],
+      "http_status": 202,
+      "submit_status": "accepted",
+      "request_id": "fdc669ae2c75466dbfc08b4b9b8b796f",
+      "expected_submit_status": "accepted",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 688,
+        "audio_nonzero_sample_values": 563443,
+        "audio_frames_peak_above_128": 285,
+        "video_frames": 344,
+        "video_nonzero_frames": 344
+      },
+      "elapsed_seconds": 13.776,
+      "outcome": "passed"
+    },
+    {
+      "index": 11,
+      "comment_id": "mock-comment-001",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "source": "simulated",
+      "text_length": 37,
+      "submitted_at": "2026-12-01T09:35:03.734932+00:00",
+      "demo_offset_seconds": 553.78,
+      "status_history": [
+        {
+          "status": "completed",
+          "seconds_after_submit": 0.009
+        }
+      ],
+      "http_status": 200,
+      "submit_status": "duplicate",
+      "request_id": "9ca1fbe86c52404b9fd68d869427174c",
+      "expected_submit_status": "duplicate",
+      "terminal_status": "completed",
+      "received_media_delta": {
+        "audio_frames": 26,
+        "audio_nonzero_sample_values": 0,
+        "audio_frames_peak_above_128": 0,
+        "video_frames": 13,
+        "video_nonzero_frames": 13
+      },
+      "elapsed_seconds": 0.51,
+      "outcome": "passed"
+    }
+  ],
+  "media": {
+    "audio_frames": 30008,
+    "audio_sample_values": 57615360,
+    "audio_nonzero_sample_values": 8115276,
+    "audio_frames_peak_above_128": 3965,
+    "audio_peak_abs": 16003,
+    "video_frames": 15005,
+    "video_nonzero_frames": 15005,
+    "video_width": 576,
+    "video_height": 768,
+    "audio_sample_rate": 48000
+  },
+  "outcome": "passed",
+  "offer_http_status": 200,
+  "sessionid": "e773114a-a85d-4d41-803e-39cdd98150a4",
+  "initial_media_ready_at": "2026-12-01T09:25:49.863271+00:00",
+  "demo_started_at": "2026-12-01T09:25:49.955402+00:00",
+  "elapsed_seconds": 600.964,
+  "demo_elapsed_seconds": 600.001,
+  "unique_accepted_request_count": 10,
+  "finished_at": "2026-12-01T09:35:49.959637+00:00",
+  "verification_context": {
+    "explicit_alternative_voice": "en-US-EmmaMultilingualNeural",
+    "edge_tts_version": "7.4.2",
+    "voice_automatically_fell_back": false,
+    "startup_metadata_file": "reports/week7/runtime-probe-alternative-startup.json",
+    "startup_metadata_sha256": "51439157d20fd39b0cb6ded4f1db2d11c8d07f932d72afe347eea3cc88534106",
+    "source_hashes_unchanged_since_server_start": {
+      "app.py": true,
+      "llm.py": true,
+      "avatars/base_avatar.py": true,
+      "server/routes.py": true,
+      "server/session_manager.py": true,
+      "server/webrtc.py": true,
+      "server/comment_queue.py": true,
+      "server/comment_events.py": true,
+      "tts/edge.py": true,
+      "scripts/probe_comment_runtime.py": true,
+      "tests/fixtures/comments_week7_10.json": true
+    },
+    "source_commit_after_startup": "7e498d524ea2daacf44d3342ae0fb3bcd0405af8",
+    "baseline_report_preserved": true,
+    "baseline_report_sha256": "e86b06c32a6ac5c2f485dc43c02de0735e8519918d06884357684e6f70a62bf4",
+    "raw_probe_sha256_before_context_annotation": "17e02b1d4717de57e991c029221e15358bbd9b626f567c27a43fef76220af43d",
+    "cleanup_metadata_file": "reports/week7/runtime-probe-alternative-cleanup.json",
+    "scope": "headless same-machine loopback with real configured agent and explicit alternative Edge TTS voice; no human listening, browser playback, second device, or social collector claim",
+    "server_snapshot_includes_queue_reconnect_generation_fix": true,
+    "server_snapshot_includes_manual_speech_ownership_code": true,
+    "runtime_branch_limits": "The controlled run verifies comment delivery/completion/deduplication/media on the recorded source snapshot; it does not separately exercise reconnect or manual-speech ownership branches."
+  },
+  "verified_summary": {
+    "unique_completed_comments": 10,
+    "duplicate_submissions": 1,
+    "raw_submissions": 11,
+    "all_unique_comments_received_nonzero_pcm_and_video": true,
+    "duplicate_reused_original_request_id": true,
+    "duplicate_received_nonzero_audio_sample_values": 0,
+    "invalid_bounds_probes_passed": 8
+  }
+}

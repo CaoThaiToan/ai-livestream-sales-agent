@@ -1,0 +1,78 @@
+{
+  "dry_run": true,
+  "sessionid": "dry-run-only",
+  "input_count": 10,
+  "success": true,
+  "results": [
+    {
+      "comment_id": "mock-comment-001",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-002",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-003",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-004",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-005",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "mock-comment-006",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "week7-boundary-strict",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "week7-boundary-inclusive",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "week7-stock-ugreen",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "week7-policy-shipping",
+      "live_id": "[\"facebook\",\"mock-live-01\"]",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    }
+  ]
+}

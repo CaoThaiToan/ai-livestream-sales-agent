@@ -1,0 +1,32 @@
+{
+  "requested_at": "2026-12-01T09:36:58.667864+00:00",
+  "owned_server_pid": 17474,
+  "probe_outcome": "passed",
+  "cleanup_signal": "SIGINT",
+  "baseline_report_preserved": true,
+  "verified_cmdline": [
+    "/home/thaitoan/projects/ai-livestream-sales-agent-week7/.venv/bin/python",
+    "app.py",
+    "--transport",
+    "webrtc",
+    "--model",
+    "wav2lip",
+    "--avatar_id",
+    "wav2lip256_avatar1",
+    "--tts",
+    "edgetts",
+    "--REF_FILE",
+    "en-US-EmmaMultilingualNeural",
+    "--stun",
+    "",
+    "--listenport",
+    "8011"
+  ],
+  "verified_cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week7",
+  "server_stopped": true,
+  "shutdown_elapsed_seconds": 0.501,
+  "port_8011_closed": true,
+  "finished_at": "2026-12-01T09:36:59.170942+00:00",
+  "observed_server_process_exit_code": 130,
+  "exit_context": "Owned server process ended after the explicitly requested SIGINT; no SIGKILL or other process was used."
+}
