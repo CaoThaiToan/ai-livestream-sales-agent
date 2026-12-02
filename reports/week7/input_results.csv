@@ -1,0 +1,7 @@
+case_id,live_id,comment_id,response,request_id,expected,verdict,notes
+V7-01,quynh-week7-01,Q7-02,,,"Được nhận (accepted), có request_id; tiếp tục đi tới agent/avatar.",,"Chưa gửi: chờ URL endpoint tuần 7 từ Toản"
+V7-02,quynh-week7-01,Q7-02,,,"Báo trùng (duplicate) hoặc trả trạng thái cũ; không tạo lượt xử lý/phát lời thứ hai.",,"Gửi lại nguyên payload Q7-02; chờ endpoint từ Toản"
+V7-03,quynh-week7-01,V7-03-SAME-TEXT,,,"Được nhận như bình luận mới dù text giống Q7-02.",,"Chưa gửi: chờ endpoint từ Toản"
+V7-04,quynh-week7-01,V7-04-EMPTY,,,"Từ chối ở cửa nhận (text khoảng trắng), không gọi LLM/TTS; audio=not_applicable.",,"Chưa gửi: chờ endpoint từ Toản"
+V7-05,quynh-week7-01,V7-05-TOOLONG,,,"Từ chối rõ ràng khi text dài 501 ký tự (hoặc L+1 theo giới hạn đã chốt); audio=not_applicable.",,"Chưa gửi: chờ endpoint từ Toản"
+V7-06,quynh-week7-01,,,,"Từ chối rõ lý do do thiếu trường comment_id, không treo server; audio=not_applicable.",,"Payload bỏ trường comment_id; chờ endpoint từ Toản"

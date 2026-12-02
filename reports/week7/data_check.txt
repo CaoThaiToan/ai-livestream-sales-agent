@@ -1,0 +1,5 @@
+DATA CHECK OK; product count: 15
+SOLD OUT: ['SP003', 'SP012']
+products.json SHA256 e57b2143533b4cab1edcad35a2df4b1c013fef6a3af2d592b134d5c8f2751cc6
+store_policy.md SHA256 1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656
+commit HEAD 8815e61912a018555335af98f4fe9b334ada2fc9

@@ -1,0 +1,11 @@
+case_id,source,live_id,comment_id,request_id,actual_answer,actual_ids,actual_status,content_verdict,audio_result,flow_verdict,heard_first_audio_s,notes
+Q7-01,simulated,quynh-week7-01,Q7-01,,,,,not_run,not_observed,not_run,,"Ưu tiên N5 (#2); chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-02,simulated,quynh-week7-01,Q7-02,,,,,not_run,not_observed,not_run,,"Ưu tiên N5 (#1); chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-03,simulated,quynh-week7-01,Q7-03,,,,,not_run,not_observed,not_run,,"Ưu tiên N5 (#3); chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-04,simulated,quynh-week7-01,Q7-04,,,,,not_run,not_observed,not_run,,"Ưu tiên N5 (#4); chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-05,simulated,quynh-week7-01,Q7-05,,,,,not_run,not_observed,not_run,,"Chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-06,simulated,quynh-week7-01,Q7-06,,,,,not_run,not_observed,not_run,,"Chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-07,simulated,quynh-week7-01,Q7-07,,,,,not_run,not_observed,not_run,,"Chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-08,simulated,quynh-week7-01,Q7-08,,,,,not_run,not_observed,not_run,,"Ưu tiên N5 (#5); chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-09,simulated,quynh-week7-01,Q7-09,,,,,not_run,not_observed,not_run,,"Chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
+Q7-10,simulated,quynh-week7-01,Q7-10,,,,,not_run,not_observed,not_run,,"Chưa chạy vì chờ endpoint /api/comments và phiên LiveTalking từ Toản"
