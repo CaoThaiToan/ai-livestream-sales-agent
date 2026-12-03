@@ -33,6 +33,9 @@ class CommentRecord:
     created_at: str
     status: str = "waiting"
     error: str = ""
+    answer: Optional[str] = None
+    product_ids: list[str] = field(default_factory=list)
+    agent_status: Optional[str] = None
     started_at: float = field(default_factory=time.perf_counter, repr=False)
     cancel_event: threading.Event = field(default_factory=threading.Event, repr=False)
     done: threading.Event = field(default_factory=threading.Event, repr=False)
@@ -42,7 +45,7 @@ class CommentRecord:
         return self.source, self.live_id, self.comment_id
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        item = {
             "request_id": self.request_id,
             "sessionid": self.sessionid,
             "source": self.source,
@@ -53,6 +56,13 @@ class CommentRecord:
             "status": self.status,
             **({"error": self.error} if self.error else {}),
         }
+        if self.agent_status is not None:
+            item.update(
+                answer=self.answer or "",
+                product_ids=list(self.product_ids),
+                agent_status=self.agent_status,
+            )
+        return item
 
 
 @dataclass
@@ -265,6 +275,12 @@ class CommentQueueManager:
             }
             if record.error:
                 item["error"] = record.error
+            if record.agent_status is not None:
+                item.update(
+                    answer=record.answer or "",
+                    product_ids=list(record.product_ids),
+                    agent_status=record.agent_status,
+                )
             return item
 
         with self._condition:
@@ -408,12 +424,34 @@ class CommentQueueManager:
             # Provider exception text is never exposed through status records.
             self._fail_record(state, record, "speech processing failed")
 
+        def capture_agent_response(answer: str, product_ids: list[str], agent_status: str) -> None:
+            if not isinstance(answer, str) or not isinstance(agent_status, str):
+                return
+            if not isinstance(product_ids, (list, tuple)):
+                product_ids = []
+            safe_product_ids = [
+                item[:128] for item in product_ids
+                if isinstance(item, str) and item
+            ][:20]
+            with self._condition:
+                if (
+                    state.stop.is_set()
+                    or state.active is not record
+                    or record.cancel_event.is_set()
+                    or record.status not in {"processing", "enqueued"}
+                ):
+                    return
+                record.answer = answer[:2000]
+                record.product_ids = safe_product_ids
+                record.agent_status = agent_status[:32]
+
         datainfo = {
             "_timing": {"request_id": record.request_id, "started_at": record.started_at},
             "_comment_id": record.comment_id,
             "_comment_source": record.source,
             "_comment_live_id": record.live_id,
             "_comment_request_id": record.request_id,
+            "_on_agent_response": capture_agent_response,
             "_cancel_event": record.cancel_event,
             "_on_speech_error": speech_failed,
         }

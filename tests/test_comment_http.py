@@ -14,7 +14,10 @@ from aiohttp import FormData, web
 from aiohttp.test_utils import TestClient, TestServer
 
 from server.comment_queue import CommentQueueManager
-from server.routes import api_comment, api_comment_status, human, humanaudio, interrupt_talk, set_audiotype
+from server.routes import (
+    api_comment, api_comment_status, api_comment_queue, api_comment_control,
+    human, humanaudio, interrupt_talk, set_audiotype,
+)
 from avatars.base_avatar import BaseAvatar
 from llm import llm_response
 from scripts.replay_comments import main as replay_comments
@@ -42,6 +45,8 @@ class CommentHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.app['comment_api_token'] = ''
         self.app.router.add_post('/api/comments', api_comment)
         self.app.router.add_get('/api/comments/{request_id}', api_comment_status)
+        self.app.router.add_get('/api/comment-queue', api_comment_queue)
+        self.app.router.add_post('/api/comment-controls', api_comment_control)
         self.app.router.add_post('/human', human)
         self.app.router.add_post('/humanaudio', humanaudio)
         self.app.router.add_post('/interrupt_talk', interrupt_talk)
@@ -74,6 +79,168 @@ class CommentHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['status'], 'completed')
         self.assertNotIn('text', result)
         self.assertEqual(len(self.received), 1)
+
+    async def test_queue_snapshot_is_bounded_public_and_authenticates_before_session_lookup(self):
+        response = await self.client.post('/api/comments', json=event())
+        self.assertEqual(response.status, 202)
+
+        self.app['comment_api_token'] = 'local-test-token'
+        with patch('server.routes.get_session', side_effect=AssertionError('session lookup must follow auth')):
+            denied = await self.client.get('/api/comment-queue', params={'sessionid': 'http-session'})
+        self.assertEqual(denied.status, 401)
+        self.assertNotIn('local-test-token', await denied.text())
+
+        response = await self.client.get(
+            '/api/comment-queue', params={'sessionid': 'http-session'},
+            headers={'Authorization': 'Bearer local-test-token'},
+        )
+        self.assertEqual(response.status, 200)
+        data = (await response.json())['data']
+        self.assertEqual(data['sessionid'], 'http-session')
+        self.assertEqual(data['queue_limit'], 10)
+        self.assertLessEqual(len(data['recent']), 20)
+        self.assertNotIn('local-test-token', repr(data))
+        for record in data['recent'] + data['waiting'] + ([data['active']] if data['active'] else []):
+            self.assertFalse({'avatar', 'cancel_event', 'done', 'started_at', 'exception'} & record.keys())
+
+    async def test_queue_snapshot_creates_empty_queue_only_for_live_session(self):
+        response = await self.client.get('/api/comment-queue', params={'sessionid': 'http-session'})
+        self.assertEqual(response.status, 200)
+        data = (await response.json())['data']
+        self.assertIsNone(data['active'])
+        self.assertEqual(data['waiting'], [])
+        self.assertEqual(data['recent'], [])
+
+        response = await self.client.get('/api/comment-queue', params={'sessionid': 'missing'})
+        self.assertEqual(response.status, 404)
+
+    async def test_control_authenticates_before_reading_body_and_enforces_exact_schema(self):
+        self.app['comment_api_token'] = 'local-test-token'
+        denied = await self.client.post(
+            '/api/comment-controls', data=b'not-json',
+            headers={'Authorization': 'Bearer incorrect'},
+        )
+        self.assertEqual(denied.status, 401)
+        self.assertNotIn('local-test-token', await denied.text())
+
+        extra = await self.client.post(
+            '/api/comment-controls', json={
+                'sessionid': 'http-session', 'action': 'pause_intake', 'extra': True,
+            }, headers={'Authorization': 'Bearer local-test-token'},
+        )
+        self.assertEqual(extra.status, 400)
+
+        malformed = await self.client.post(
+            '/api/comment-controls', data=b'{',
+            headers={'Authorization': 'Bearer local-test-token'},
+        )
+        self.assertEqual(malformed.status, 400)
+
+        oversized = await self.client.post(
+            '/api/comment-controls', data=b'x' * 8193,
+            headers={'Authorization': 'Bearer local-test-token'},
+        )
+        self.assertEqual(oversized.status, 413)
+
+        missing_id = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'http-session', 'action': 'cancel_waiting',
+        }, headers={'Authorization': 'Bearer local-test-token'})
+        self.assertEqual(missing_id.status, 400)
+
+        invalid_action = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'http-session', 'action': 'flush_all',
+        }, headers={'Authorization': 'Bearer local-test-token'})
+        self.assertEqual(invalid_action.status, 400)
+
+    async def test_control_pause_preserves_duplicates_and_returns_stable_conflicts(self):
+        self.app['comment_api_token'] = 'local-test-token'
+        auth = {'Authorization': 'Bearer local-test-token'}
+        first = await self.client.post('/api/comments', json=event(), headers=auth)
+        first_id = (await first.json())['data']['request_id']
+        paused = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'http-session', 'action': 'pause_intake',
+        }, headers=auth)
+        self.assertEqual(paused.status, 200)
+        self.assertEqual((await paused.json())['data']['status'], 'paused')
+
+        duplicate = await self.client.post('/api/comments', json=event(), headers=auth)
+        self.assertEqual(duplicate.status, 200)
+        self.assertEqual((await duplicate.json())['data']['request_id'], first_id)
+        new_comment = await self.client.post('/api/comments', json=event('new'), headers=auth)
+        self.assertEqual(new_comment.status, 409)
+
+        stale = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'http-session', 'action': 'cancel_waiting', 'request_id': 'stale',
+        }, headers=auth)
+        self.assertEqual(stale.status, 404)
+        unknown = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'missing', 'action': 'resume_intake',
+        }, headers=auth)
+        self.assertEqual(unknown.status, 404)
+
+    async def test_control_cancels_exact_waiter_and_stops_active_record(self):
+        self.app['comment_api_token'] = 'local-test-token'
+        auth = {'Authorization': 'Bearer local-test-token'}
+        flushed = threading.Event()
+        self.avatar.flush_talk = lambda: flushed.set()
+        first = await self.client.post('/api/comments', json=event('active'), headers=auth)
+        active_id = (await first.json())['data']['request_id']
+        second = await self.client.post('/api/comments', json=event('waiting'), headers=auth)
+        waiting_id = (await second.json())['data']['request_id']
+
+        cancelled = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'http-session', 'action': 'cancel_waiting', 'request_id': waiting_id,
+        }, headers=auth)
+        self.assertEqual(cancelled.status, 200)
+        self.assertEqual((await cancelled.json())['data']['status'], 'cancelled')
+        not_waiting = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'http-session', 'action': 'cancel_waiting', 'request_id': active_id,
+        }, headers=auth)
+        self.assertEqual(not_waiting.status, 409)
+
+        stopped = await self.client.post('/api/comment-controls', json={
+            'sessionid': 'http-session', 'action': 'stop_speaking', 'request_id': active_id,
+        }, headers=auth)
+        self.assertEqual(stopped.status, 200)
+        self.assertEqual((await stopped.json())['data']['status'], 'stopping')
+        self.assertTrue(await asyncio.to_thread(flushed.wait, 1))
+
+    async def test_answer_evidence_is_attached_to_matching_comment_request(self):
+        self.manager.close()
+        delivered = threading.Event()
+        self.avatar.put_msg_txt = lambda *_: delivered.set()
+        self.manager = CommentQueueManager(processor=llm_response, audio_timeout=5)
+        self.app['comment_queue_manager'] = self.manager
+        self.app['comment_api_token'] = 'local-test-token'
+        self.avatar.flush_talk = lambda: None
+        self.avatar.is_speaking = lambda: False
+        auth = {'Authorization': 'Bearer local-test-token'}
+
+        with patch('llm.answer_question', return_value={
+            'status': 'ok', 'answer': 'Chuột M220 giá 299.000 đồng.', 'product_ids': ['M220'],
+        }):
+            response = await self.client.post('/api/comments', json=event('answer'), headers=auth)
+            self.assertEqual(response.status, 202)
+            request_id = (await response.json())['data']['request_id']
+            self.assertTrue(await asyncio.to_thread(delivered.wait, 1))
+
+        auth = {'Authorization': 'Bearer local-test-token'}
+        status = await self.client.get(
+            f'/api/comments/{request_id}', params={'sessionid': 'http-session'}, headers=auth,
+        )
+        data = (await status.json())['data']
+        self.assertEqual(data['status'], 'enqueued')
+        self.assertEqual(data.get('answer'), 'Chuột M220 giá 299.000 đồng.')
+        self.assertEqual(data.get('product_ids'), ['M220'])
+        self.assertEqual(data.get('agent_status'), 'ok')
+        self.assertNotIn('text', data)
+
+        snapshot = await self.client.get(
+            '/api/comment-queue', params={'sessionid': 'http-session'}, headers=auth,
+        )
+        recent = (await snapshot.json())['data']['recent']
+        evidence = next(item for item in recent if item['request_id'] == request_id)
+        self.assertEqual(evidence['answer'], 'Chuột M220 giá 299.000 đồng.')
 
     async def test_quynh_cli_reaches_real_http_queue_with_six_unique_answers(self):
         """Real urllib/aiohttp transport; speech is deliberately simulated."""

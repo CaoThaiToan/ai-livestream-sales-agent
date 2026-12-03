@@ -19,6 +19,7 @@ def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = {}):
 
     error_callback = datainfo.get('_on_speech_error')
     manual_error_callback = datainfo.get('_on_manual_speech_error')
+    agent_response_callback = datainfo.get('_on_agent_response')
 
     def report_error(reason, callback):
         if callable(callback) and not is_cancelled():
@@ -49,6 +50,10 @@ def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = {}):
         if is_cancelled():
             logger.info('Sales agent output cancelled for closed avatar session')
             return
+        if callable(agent_response_callback):
+            agent_response_callback(answer, product_ids, status)
+            if is_cancelled():
+                return
         if callable(error_callback) and (status == 'error' or not answer):
             report_error('agent error' if status == 'error' else 'empty agent answer', error_callback)
             return

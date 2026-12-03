@@ -257,6 +257,47 @@ class CommentControlTests(unittest.TestCase):
         self.assertEqual(stale, {"status": "error", "error": "request_not_found"})
         self.assertEqual(not_active, {"status": "error", "error": "request_not_active"})
 
+    def test_late_agent_result_cannot_update_cancelled_or_successor_comment(self):
+        first_started = threading.Event()
+        release_first = threading.Event()
+        second_completed = threading.Event()
+
+        def process(text, _avatar, info):
+            if text == "first question":
+                first_started.set()
+                release_first.wait(1)
+                info["_on_agent_response"]("late first answer", ["FIRST"], "ok")
+                return
+            info["_on_agent_response"]("second answer", ["SECOND"], "ok")
+            self.manager.mark_audio_end(
+                "session-1", "simulated", "live-1", "second",
+                info["_comment_request_id"],
+            )
+            second_completed.set()
+
+        avatar = SimpleNamespace(sessionid="session-1", flush_talk=lambda: None)
+        self.manager.close()
+        self.manager = CommentQueueManager(processor=process, audio_timeout=2)
+        self.manager.register_session("session-1", avatar)
+        first = self.manager.submit(payload("first", "first question"))
+        self.assertTrue(first_started.wait(1))
+        second = self.manager.submit(payload("second", "second question"))
+
+        stopped = self.manager.apply_control(
+            "session-1", "stop_speaking", first["request_id"]
+        )
+        self.assertEqual(stopped["status"], "stopping")
+        release_first.set()
+        self.assertTrue(second_completed.wait(1))
+
+        first_record = self.manager.get_by_request_id("session-1", first["request_id"])
+        second_record = self.manager.get_by_request_id("session-1", second["request_id"])
+        self.assertEqual(first_record["status"], "cancelled")
+        self.assertNotIn("answer", first_record)
+        self.assertEqual(second_record["answer"], "second answer")
+        self.assertEqual(second_record["product_ids"], ["SECOND"])
+        self.assertEqual(second_record["agent_status"], "ok")
+
     def test_failed_flush_remains_blocked_and_snapshot_hides_provider_exception(self):
         started = threading.Event()
         release_processor = threading.Event()

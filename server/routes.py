@@ -38,6 +38,16 @@ def json_error(msg: str, code: int = -1):
 from server.session_manager import session_manager
 from server.avatar_routes import setup_avatar_routes
 
+
+COMMENT_CONTROL_ACTIONS = {
+    "pause_intake",
+    "resume_intake",
+    "pause_processing",
+    "resume_processing",
+    "cancel_waiting",
+    "stop_speaking",
+}
+
 def get_session(request, sessionid: str):
     """从 app 中获取 session 实例"""
     return session_manager.get_session(sessionid)
@@ -196,6 +206,7 @@ async def api_comment(request):
         "duplicate": 200,
         "full": 429,
         "invalid": 400,
+        "paused": 409,
     }.get(status, 500)
     data = {"status": status}
     for field in ("request_id",):
@@ -233,7 +244,96 @@ async def api_comment_status(request):
     data = {"request_id": request_id, "comment_id": record["comment_id"], "status": record["status"]}
     if "error" in record:
         data["error"] = record["error"]
+    for field in ("answer", "product_ids", "agent_status"):
+        if field in record:
+            data[field] = record[field]
     return web.json_response({"code": 0, "msg": "ok", "data": data})
+
+
+async def api_comment_queue(request):
+    """Return a bounded snapshot for one live avatar session."""
+    access_error = _comment_access_error(request)
+    if access_error is not None:
+        return access_error
+    sessionid = request.query.get("sessionid", "").strip()
+    if not sessionid:
+        return web.json_response({"code": 400, "msg": "sessionid is required"}, status=400)
+    if len(sessionid) > 128:
+        return web.json_response({"code": 400, "msg": "sessionid is too long"}, status=400)
+    avatar_session = get_session(request, sessionid)
+    if avatar_session is None:
+        return web.json_response({"code": 404, "msg": "session not found"}, status=404)
+    manager = request.app.get("comment_queue_manager")
+    if manager is None:
+        return web.json_response({"code": 503, "msg": "comment queue unavailable"}, status=503)
+    if not manager.register_session(sessionid, avatar_session):
+        return _comment_error(503, "comment queue unavailable", "unavailable")
+    snapshot = manager.snapshot(sessionid)
+    if snapshot is None:
+        return web.json_response({"code": 404, "msg": "comment queue not found"}, status=404)
+    return web.json_response({"code": 0, "msg": "ok", "data": snapshot})
+
+
+async def api_comment_control(request):
+    """Apply one authenticated control to an active comment queue."""
+    access_error = _comment_access_error(request)
+    if access_error is not None:
+        return access_error
+    if request.content_length is not None and request.content_length > 8192:
+        return _comment_error(413, "comment control payload must be at most 8192 bytes")
+    try:
+        raw = bytearray()
+        async for chunk in request.content.iter_chunked(4096):
+            raw.extend(chunk)
+            if len(raw) > 8192:
+                return _comment_error(413, "comment control payload must be at most 8192 bytes")
+        payload = json.loads(raw)
+    except (ValueError, UnicodeError, ConnectionError, RecursionError):
+        return _comment_error(400, "valid JSON object required")
+    if not isinstance(payload, dict):
+        return _comment_error(400, "JSON object required")
+    if set(payload) not in ({"sessionid", "action"}, {"sessionid", "action", "request_id"}):
+        return _comment_error(400, "control payload has invalid fields")
+    sessionid = payload.get("sessionid")
+    action = payload.get("action")
+    request_id = payload.get("request_id")
+    if not isinstance(sessionid, str) or not isinstance(action, str):
+        return _comment_error(400, "sessionid and action must be strings")
+    sessionid = sessionid.strip()
+    action = action.strip()
+    if not sessionid or len(sessionid) > 128:
+        return _comment_error(400, "sessionid is invalid")
+    if action not in COMMENT_CONTROL_ACTIONS:
+        return _comment_error(400, "invalid_action")
+    if "request_id" in payload:
+        if not isinstance(request_id, str) or not request_id.strip() or len(request_id) > 128:
+            return _comment_error(400, "request_id is invalid")
+        request_id = request_id.strip()
+
+    avatar_session = get_session(request, sessionid)
+    if avatar_session is None:
+        return web.json_response({"code": 404, "msg": "session not found"}, status=404)
+    manager = request.app.get("comment_queue_manager")
+    if manager is None:
+        return web.json_response({"code": 503, "msg": "comment queue unavailable"}, status=503)
+    if not manager.register_session(sessionid, avatar_session):
+        return _comment_error(503, "comment queue unavailable", "unavailable")
+
+    result = manager.apply_control(sessionid, action, request_id)
+    if result.get("status") != "error":
+        return web.json_response({"code": 0, "msg": "ok", "data": result})
+    error = result.get("error", "control_failed")
+    http_status = {
+        "invalid_action": 400,
+        "request_id_required": 400,
+        "session_not_found": 404,
+        "request_not_found": 404,
+        "request_not_waiting": 409,
+        "request_not_active": 409,
+    }.get(error, 400)
+    return web.json_response(
+        {"code": http_status, "msg": error, "data": result}, status=http_status
+    )
 
 
 async def interrupt_talk(request):
@@ -427,6 +527,8 @@ def setup_routes(app):
     app.router.add_post("/human", human)
     app.router.add_post("/api/comments", api_comment)
     app.router.add_get("/api/comments/{request_id}", api_comment_status)
+    app.router.add_get("/api/comment-queue", api_comment_queue)
+    app.router.add_post("/api/comment-controls", api_comment_control)
     app.router.add_post("/humanaudio", humanaudio)
     app.router.add_post("/set_audiotype", set_audiotype)
     app.router.add_post("/record", record)
