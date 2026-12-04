@@ -1,0 +1,48 @@
+{
+  "code_commit": "5f3dbadd1eb3f338501b2e4eaec2042854f1009d",
+  "branch": "feature/week8-operator",
+  "quynh_commits": [
+    "ffcc0d4c78850670b3ad7dc5ec9b26ae5f400473",
+    "9bb79fe"
+  ],
+  "input_sha256": {
+    "data/products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+    "data/store_policy.md": "1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656",
+    "tests/week7/comments_week7.json": "3603da33c5e2ac96281c9da0557e9befe4ca0d913fa23560fa40092917b34dd5",
+    "tests/week7/expected_answers.csv": "ef703a3487ff8eedf6051a6506e60b8cd2a57163007abf91ae4204cc325e3350",
+    "tests/week8/acceptance_cases.csv": "0a2dd565707e2fb59fb7dde0ab33d03b232618826ab650fdf7f928d237f700a7",
+    "config.yaml": "92291180c49a9484523c21062d91bf795c931b06ed6d09340de785714814f07a",
+    "requirements-week7.txt": "f3bfcd3eda73f52512619fdc35618328f54939f00262519ffb5b4aca8aac3eed"
+  },
+  "intended_runtime": {
+    "model": "wav2lip",
+    "avatar_id": "wav2lip256_avatar1",
+    "tts": "vietteltts",
+    "voice": "hn-leyen",
+    "transport": "webrtc",
+    "queue_waiting_limit": 10,
+    "audio_timeout_s": 120
+  },
+  "full_suite": {
+    "passed": 219,
+    "log": "unit-tests.txt"
+  },
+  "legacy_mock": {
+    "passed": 20,
+    "total": 20,
+    "log": "mock-results.csv"
+  },
+  "quynh_week7_input": {
+    "passed": 6,
+    "mode": "local HTTP/test processor, not service or audible acceptance"
+  },
+  "runtime_acceptance": {
+    "phone_sent": false,
+    "human_audio_observed_this_run": false,
+    "thirty_cases_run": false,
+    "two_long_sessions_run": false,
+    "audible_rollback_verified": false,
+    "n14_complete": false
+  },
+  "review": "independent integration review found no actionable functional/security findings"
+}

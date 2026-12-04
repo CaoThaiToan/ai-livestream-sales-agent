@@ -1,0 +1,7 @@
+case_id,http_status,status,request_id,offline_http_verdict,audio_result,mode
+V7-01,202,accepted,85f2068f66b1414eadd95dbf33868454,passed,not_observed,real local HTTP; processor/avatar test doubles
+V7-02,200,duplicate,85f2068f66b1414eadd95dbf33868454,passed,not_observed,real local HTTP; processor/avatar test doubles
+V7-03,202,accepted,afdd249fc36e4df7a2782b932cfe63fe,passed,not_observed,real local HTTP; processor/avatar test doubles
+V7-04,400,invalid,,passed,not_applicable,real local HTTP; processor/avatar test doubles
+V7-05,400,invalid,,passed,not_applicable,real local HTTP; processor/avatar test doubles
+V7-06,400,invalid,,passed,not_applicable,real local HTTP; processor/avatar test doubles

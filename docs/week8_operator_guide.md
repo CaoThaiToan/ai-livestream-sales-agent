@@ -111,6 +111,10 @@ là thao tác, phải làm theo `manual_actions.md`. Đọc đáp án tại
 `tests/week8/acceptance_cases.csv` và ghi câu trả lời thực, request ID,
 âm thanh, thời gian, lỗi, commit vào `results.csv` mới.
 
+Lệnh tạo hồ sơ cần Git checkout để ghi đúng commit; chạy trong bản clone/
+worktree, không chạy từ thư mục ZIP đã bỏ `.git`. Bản archive chỉ là bản sao
+mã; muốn kiểm tra quay lui toàn bộ công cụ, dùng clone/checkout riêng.
+
 Quỳnh có thể nhập từng câu trên trang, chờ nói hết rồi gửi câu kế. Nếu cần
 dùng CLI cho 21 câu, token phải được export trong terminal CLI; chạy
 `--dry-run` trước rồi mới chủ động bỏ cờ đó. Lệnh thật dùng quota LLM/TTS.

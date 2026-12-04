@@ -1,0 +1,3 @@
+/tmp/week78_http_check.py:10: DeprecationWarning: Changing state of started or joined application is deprecated
+  headers={'Authorization':'Bearer offline-fixture-token'};t.app['comment_api_token']='offline-fixture-token'
+6/6 Quynh input cases passed through real local HTTP, paused fake pipeline; no LLM/TTS/audio.

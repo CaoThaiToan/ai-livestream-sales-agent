@@ -1,0 +1,11 @@
+{
+  "source_commit": "5f3dbadd1eb3f338501b2e4eaec2042854f1009d",
+  "method": "local git clone --no-hardlinks then detached checkout in new temporary directory; no network; original worktrees unchanged",
+  "result": "passed",
+  "exit_code": 0,
+  "services_called": false,
+  "phone_verified": false,
+  "audio_verified": false,
+  "n14_complete": false,
+  "prior_attempt": "rollback-offline-summary.json: archive lacks Git metadata, acceptance-preparation tests fail closed"
+}

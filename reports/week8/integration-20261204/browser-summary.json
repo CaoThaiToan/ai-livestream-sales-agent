@@ -1,0 +1,16 @@
+{
+  "result": "passed",
+  "mode": "headless Chrome; intercepted API; no media/services",
+  "viewport_widths": [
+    320,
+    390,
+    1280
+  ],
+  "xss_text_only": true,
+  "same_payload_replay": true,
+  "all_six_controls": true,
+  "native_no_js_token_excluded": true,
+  "page_errors": [],
+  "physical_phone_tested": false,
+  "audio_heard": false
+}

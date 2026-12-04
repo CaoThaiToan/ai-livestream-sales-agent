@@ -1,0 +1,155 @@
+{
+  "dry_run": true,
+  "sessionid": "validation-only",
+  "input_count": 21,
+  "success": true,
+  "results": [
+    {
+      "comment_id": "P01",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "P02",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "P03",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "P04",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "P05",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "P06",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "B01",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "B02",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "B03",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "B04",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "B05",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "I01",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "I02",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "I03",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "I04",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "M01",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "M02",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "M03",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "M04",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "A01",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    },
+    {
+      "comment_id": "A02",
+      "live_id": "acceptance-5cf841231b2d4a0494155b71de36ec86",
+      "http_status": null,
+      "status": "dry_run",
+      "request_id": null
+    }
+  ]
+}

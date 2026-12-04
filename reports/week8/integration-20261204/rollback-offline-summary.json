@@ -1,0 +1,10 @@
+{
+  "source_commit": "5f3dbadd1eb3f338501b2e4eaec2042854f1009d",
+  "method": "git archive extracted to fresh temporary directory; original worktrees unchanged",
+  "result": "failed",
+  "exit_code": 1,
+  "services_called": false,
+  "phone_verified": false,
+  "audio_verified": false,
+  "n14_complete": false
+}
