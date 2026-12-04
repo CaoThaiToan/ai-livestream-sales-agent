@@ -1,5 +1,10 @@
 # Báo Cáo Kết Quả Tuần 7 — Quỳnh (Dữ liệu, Bình luận mẫu & Kiểm thử luồng nói)
 
+> Cập nhật tích hợp 04/12/2026: hồ sơ này đã gộp cùng backend và trang vận hành
+> vào nhánh `feature/week8-operator`. Các kết quả dưới đây giữ nguyên thời điểm
+> Quỳnh bàn giao; phiếu chưa chạy vẫn chưa đạt. Theo [trạng thái chung](week78_integration_status.md)
+> và [hướng dẫn bản tích hợp](week8_operator_guide.md) để nghiệm thu tiếp.
+
 - **Trạng thái bàn giao:** `partial` (đã hoàn thành toàn bộ phần chuẩn bị dữ liệu, đáp án chuẩn, fixtures và bộ khung kiểm thử phía Quỳnh; phần gửi HTTP thực tế, nghe âm thanh avatar và thử hàng đợi 10 phút đang chờ Toản ghép backend `/api/comments` và mở phiên LiveTalking).
 - **Nhánh làm việc:** `feature/quynh-week7-tests` (tách từ `origin/feature/week6-integration`)
 - **Commit nền kiểm chứng:** `8815e61912a018555335af98f4fe9b334ada2fc9`

@@ -8,6 +8,7 @@ import sys
 import unittest
 
 from server.comment_events import normalize_fixture_event
+from server import comment_events
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,13 +125,69 @@ class FixtureEventTests(unittest.TestCase):
 
     def test_adapter_import_does_not_load_llm_or_queue_dependencies(self):
         code = (
-            "import sys; from server.comment_events import normalize_fixture_event; "
+            "import sys; from server.comment_events import normalize_fixture_event, normalize_replay_event; "
             "assert 'llm' not in sys.modules; "
             "assert 'server.comment_queue' not in sys.modules"
         )
         result = subprocess.run([sys.executable, "-c", code], cwd=ROOT,
                                 text=True, capture_output=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class ReplayEventTests(unittest.TestCase):
+    def event(self, **changes):
+        return {"source": "simulated", "live_id": "quynh-week7-01",
+                "comment_id": "Q7-01", "text": "Chuột còn hàng không?",
+                "created_at": "2026-12-02T21:15:00+07:00", **changes}
+
+    def test_preserves_canonical_values_without_mutation_and_uses_operator_session(self):
+        for source in ("simulated", "replay"):
+            event = self.event(source=source)
+            before = copy.deepcopy(event)
+            actual = comment_events.normalize_replay_event(event, "operator-session")
+            self.assertEqual(actual, {**before, "sessionid": "operator-session"})
+            self.assertEqual(event, before)
+
+    def test_rejects_live_sources_nonobjects_missing_extra_and_embedded_session(self):
+        missing = self.event()
+        del missing["comment_id"]
+        for event in (None, [], missing, self.event(sessionid="untrusted"),
+                      self.event(access_token="secret"),
+                      *(self.event(source=source) for source in
+                        ("mock", "live", "facebook", "tiktok", "youtube", "Simulated"))):
+            with self.subTest(event=event), self.assertRaises(ValueError):
+                comment_events.normalize_replay_event(event, "operator-session")
+
+    def test_requires_nonempty_strings_for_every_field(self):
+        for field in self.event():
+            for value in (None, 5, True, [], {}, "", " \n\t"):
+                with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                    comment_events.normalize_replay_event(self.event(**{field: value}), "s")
+        for session in (None, True, "", " ", "s" * 129):
+            with self.subTest(session=session), self.assertRaises(ValueError):
+                comment_events.normalize_replay_event(self.event(), session)
+
+    def test_enforces_identifier_text_and_timestamp_limits(self):
+        accepted = comment_events.normalize_replay_event(
+            self.event(live_id="l" * 128, comment_id="c" * 128, text="ệ" * 500),
+            "s" * 128,
+        )
+        self.assertEqual(len(accepted["text"]), 500)
+        for changes in ({"live_id": "l" * 129}, {"comment_id": "c" * 129},
+                        {"text": "ệ" * 501}, {"created_at": "x" * 65}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                comment_events.normalize_replay_event(self.event(**changes), "s")
+
+    def test_requires_valid_datetime_with_timezone_and_preserves_representation(self):
+        for stamp in ("2026-11-27T10:00:00Z", "2026-11-27T17:00:00+07:00",
+                      "2026-11-27T06:30:00.125-03:30"):
+            with self.subTest(stamp=stamp):
+                actual = comment_events.normalize_replay_event(self.event(created_at=stamp), "s")
+                self.assertEqual(actual["created_at"], stamp)
+        for stamp in ("yesterday", "2026-02-30T10:00:00Z", "2026-11-27",
+                      "2026-11-27T10:00:00", "2026-11-27T10:00:00+25:00"):
+            with self.subTest(stamp=stamp), self.assertRaises(ValueError):
+                comment_events.normalize_replay_event(self.event(created_at=stamp), "s")
 
 
 if __name__ == "__main__":

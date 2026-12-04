@@ -40,6 +40,35 @@ class CommentReplayTests(unittest.TestCase):
                 exit_code = exc.code
         return exit_code, stdout.getvalue(), stderr.getvalue()
 
+    def test_week7_canonical_fixture_dry_run_never_opens_network(self):
+        code, stdout, stderr = self.invoke(
+            ["--input", str(ROOT / "tests/week7/comments_week7.json"), "--dry-run"],
+            transport=lambda *args, **kwargs: self.fail("dry-run opened network"),
+        )
+        self.assertEqual(code, 0, stderr)
+        report = json.loads(stdout)
+        self.assertEqual(report["input_count"], 10)
+        self.assertEqual(report["results"][0]["comment_id"], "Q7-01")
+        self.assertEqual(report["results"][-1]["comment_id"], "Q7-10")
+
+    def test_canonical_sources_preserve_payload_and_attach_operator_session(self):
+        for source in ("simulated", "replay"):
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as tmp:
+                event = {"source": source, "live_id": "quynh-week7-01",
+                         "comment_id": "Q7-01", "text": "Chuột còn hàng không?",
+                         "created_at": "2026-12-02T21:15:00+07:00"}
+                fixture = Path(tmp) / "canonical.json"
+                fixture.write_text(json.dumps([event]), encoding="utf-8")
+                sent = []
+
+                def transport(request, timeout):
+                    sent.append(json.loads(request.data))
+                    return Response(202, {"data": {"status": "accepted", "request_id": "r1"}})
+
+                code, _, stderr = self.invoke(["--input", str(fixture)], transport=transport)
+                self.assertEqual(code, 0, stderr)
+                self.assertEqual(sent, [{**event, "sessionid": "session-1"}])
+
     def test_posts_all_seven_original_ids_and_treats_duplicate_as_success(self):
         requests = []
 
@@ -138,6 +167,20 @@ class CommentReplayTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("event 7", stderr)
 
+    def test_canonical_invalid_tail_and_embedded_session_are_rejected_before_post(self):
+        events = json.loads((ROOT / "tests/week7/comments_week7.json").read_text(encoding="utf-8"))
+        for changes in ({"source": "facebook"}, {"sessionid": "embedded-session"},
+                        {"text": 123}, {"live_id": "l" * 129}, {"text": "x" * 501},
+                        {"created_at": "2026-12-02T21:15:00"}):
+            with self.subTest(changes=changes), tempfile.TemporaryDirectory() as tmp:
+                invalid = [*events[:-1], {**events[-1], **changes}]
+                fixture = Path(tmp) / "invalid.json"
+                fixture.write_text(json.dumps(invalid), encoding="utf-8")
+                code, _, stderr = self.invoke(["--input", str(fixture)],
+                    transport=lambda *args, **kwargs: self.fail("invalid fixture was sent"))
+                self.assertEqual(code, 2)
+                self.assertIn("event 10", stderr)
+
     def test_invalid_json_nonarray_and_missing_files_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.json"
@@ -179,7 +222,8 @@ class CommentReplayTests(unittest.TestCase):
         self.assertEqual(json.loads(stdout)["results"][0]["status"], "invalid")
 
     def test_route_errors_keep_their_reported_status(self):
-        for http_status, status in ((409, "busy"), (503, "unavailable"), (409, "unsupported")):
+        for http_status, status in ((409, "busy"), (503, "unavailable"),
+                                    (409, "unsupported"), (409, "paused")):
             with self.subTest(status=status):
                 def transport(request, timeout):
                     body = json.dumps({"code": http_status, "msg": status,

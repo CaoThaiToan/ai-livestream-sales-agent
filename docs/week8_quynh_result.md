@@ -1,5 +1,11 @@
 # Kết quả tuần 8 của Quỳnh
 
+> Cập nhật tích hợp 04/12/2026: đã gộp cả hai nhánh Quỳnh vào backend tuần 8.
+> Báo cáo bên dưới là ảnh chụp ngày 02/12, không phải kết quả chạy trên bản mới.
+> Xem [trạng thái chung](week78_integration_status.md) và [hướng dẫn vận hành](week8_operator_guide.md).
+> Mô phỏng là chế độ kiểm thử/dự phòng; mục tiêu cuối vẫn là bình luận thật
+> và Knowledge Graph/RAG theo chỉ đạo mới của Toản.
+
 - **Trạng thái hiện tại:** `partial` — **Chưa đủ điều kiện chốt N14** (đã hoàn tất bộ 30 ca chuẩn, bảng ghi nhận, nhật ký lỗi, hướng dẫn vận hành và khung khóa phiên bản; chưa thể thực chạy nghiệm thu hai thiết bị, đo độ trễ và phiên 20–30 phút vì nhánh tích hợp chưa có backend `/api/comments` và UI LAN từ Toản).
 - **Nhánh làm việc:** `feature/quynh-week8-evaluation` (tách từ `feature/quynh-week7-tests` `ffcc0d4c78850670b3ad7dc5ec9b26ae5f400473` trên nền `origin/feature/week6-integration` `8815e61`)
 - **Ngày cập nhật:** `2026-12-02`

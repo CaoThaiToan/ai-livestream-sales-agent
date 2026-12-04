@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Điều phối bình luận mô phỏng</title>
+  <style>
+    :root { color-scheme: light; --ink:#173b40; --muted:#475569; --paper:#fff; --base:#edf5f5; --line:#bdcfd1; --teal:#126b70; --danger:#a52828; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--base); color:var(--ink); font:16px/1.55 "Segoe UI",Tahoma,sans-serif; }
+    main { max-width:1000px; padding:24px 16px 48px; margin:auto; }
+    header { padding:12px 0 24px; border-bottom:3px solid var(--teal); }
+    h1 { font-size:clamp(1.7rem,5vw,2.5rem); line-height:1.2; margin:8px 0 12px; letter-spacing:-.025em; }
+    h2 { margin:0 0 16px; font-size:1.3rem; }
+    h3 { font-size:1.1rem; margin:22px 0 8px; }
+    p { margin:8px 0; max-width:75ch; overflow-wrap:anywhere; }
+    .badge { display:inline-block; padding:4px 10px; border:1px solid var(--teal); color:var(--teal); font-weight:700; font-size:.85rem; }
+    .intro, .help { color:var(--muted); }
+    section { padding:24px 0; border-bottom:1px solid var(--line); min-width:0; }
+    label { display:block; margin:12px 0 6px; font-weight:600; }
+    input, textarea, button { font:inherit; }
+    input, textarea { width:100%; border:1px solid #6b8589; border-radius:4px; padding:10px 12px; min-height:46px; background:var(--paper); color:var(--ink); }
+    textarea { resize:vertical; min-height:116px; }
+    button { min-height:44px; padding:10px 16px; border:1px solid var(--teal); border-radius:4px; background:var(--teal); color:white; font-weight:600; cursor:pointer; white-space:normal; }
+    button:hover:enabled { background:#0a5358; }
+    button.secondary { background:var(--paper); color:var(--teal); }
+    button.secondary:hover:enabled { background:#dfeded; }
+    button.danger { color:var(--danger); background:var(--paper); border-color:var(--danger); }
+    button.danger:hover:enabled { background:#fff0f0; }
+    button:disabled { opacity:.55; cursor:default; }
+    :focus-visible { outline:3px solid #925400; outline-offset:3px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    .feedback { min-height:1.6em; margin-top:12px; }
+    .columns { display:grid; grid-template-columns:1fr; gap:0 32px; }
+    .record { border-left:3px solid var(--line); background:var(--paper); padding:12px; margin:12px 0; overflow-wrap:anywhere; }
+    .record p { white-space:pre-wrap; }
+    .record-status { font-weight:700; color:var(--teal); }
+    .identifier { color:var(--muted); font-size:.875rem; }
+    .record button { margin-top:8px; }
+    #queue-status { padding:12px; background:#dcecee; border-left:3px solid var(--teal); }
+    @media(min-width:760px) { .columns { grid-template-columns:1fr 1fr; } .connection-fields { display:grid; grid-template-columns:1fr 1fr; gap:20px; } }
+    @media(max-width:380px) { main { padding-inline:12px; } .actions button { flex:1 1 100%; } }
+  </style>
+  <script src="comments.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge">MÔ PHỎNG</span>
+    <h1>Điều phối bình luận</h1>
+    <p class="intro">Gửi câu hỏi thử, theo dõi câu trả lời và điều khiển hàng đợi của một phiên avatar.</p>
+    <p class="help">Chỉ dùng trên LAN tin cậy. Bình luận ở đây là dữ liệu mô phỏng.</p>
+  </header>
+  <section aria-labelledby="connection-heading">
+    <h2 id="connection-heading">Kết nối phiên</h2>
+    <form id="connection-form" autocomplete="off">
+      <div class="connection-fields">
+        <div><label for="sessionid">SID đang hoạt động</label><input id="sessionid" name="sessionid" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="sid-help"><p id="sid-help" class="help">Lấy SID từ phiên avatar đang mở trên máy chính.</p></div>
+        <div><label for="token">Token truy cập</label><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="token-help"><p id="token-help" class="help">Nhập COMMENT_API_TOKEN do người vận hành cung cấp. Token chỉ giữ trong trang và được xóa khi rời trang. LAN dùng HTTP không mã hóa.</p></div>
+      </div>
+      <div class="actions"><button type="submit">Kết nối SID</button><button id="disconnect" type="button" class="secondary" disabled>Ngắt kết nối, xóa token</button></div>
+    </form>
+    <p id="connection-status" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="composer-heading">
+    <h2 id="composer-heading">Gửi bình luận thử</h2>
+    <form id="comment-form">
+      <label for="comment">Nội dung bình luận</label>
+      <textarea id="comment" name="comment" maxlength="500" required aria-describedby="comment-help"></textarea>
+      <p id="comment-help" class="help">Tối đa 500 ký tự. “Gửi mới” tạo ID mới. Nếu mất mạng, kiểm tra hàng đợi rồi dùng “Gửi lại cùng bình luận” để giữ nguyên nội dung và ID của lần gửi gần nhất, kể cả khi đã sửa ô nhập.</p>
+      <div class="actions"><button id="send" type="submit" disabled>Gửi mới · mô phỏng</button><button id="replay" type="button" class="secondary" disabled>Gửi lại cùng bình luận</button></div>
+    </form>
+    <p id="send-status" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="queue-heading">
+    <h2 id="queue-heading">Hàng đợi phiên</h2>
+    <p id="queue-status" role="status" aria-live="polite"></p>
+    <div class="actions"><button id="pause-intake" type="button" class="secondary" disabled>Tạm ngừng nhận</button><button id="pause-processing" type="button" class="secondary" disabled>Tạm ngừng xử lý</button></div>
+    <p class="help">Tạm ngừng xử lý để lượt hiện tại kết thúc và giữ các mục chờ. Dừng một lượt bằng nút ngay trong lượt đó. Trang cập nhật mỗi 2 giây khi đang hiển thị.</p>
+    <div class="columns">
+      <div><h3>Đang chạy</h3><div id="active"></div></div>
+      <div><h3>Đang chờ · theo thứ tự nhận</h3><div id="waiting"></div></div>
+    </div>
+    <h3>Lượt gần đây · tối đa 20</h3>
+    <p class="help">Server kết thúc audio chưa chứng minh người nghe đã nghe thấy. Ghi nhận nghe thực tế ở phiếu kiểm thử riêng.</p>
+    <div id="recent"></div>
+  </section>
+  <noscript><p>Trang vận hành cần JavaScript để gửi bình luận và xem hàng đợi.</p></noscript>
+</main>
+</body>
+</html>

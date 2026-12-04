@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay Quynh's mock fixture through POST /api/comments using only stdlib.
+"""Replay mock or canonical simulated/replay fixtures through POST /api/comments.
 
 An active avatar session is required for a real replay. Dry runs validate the
 entire fixture without opening a connection. Replay preserves each original
@@ -28,13 +28,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from server.comment_events import MAX_IDENTIFIER_LENGTH, normalize_fixture_event
+from server.comment_events import (
+    FIXTURE_FIELDS, MAX_IDENTIFIER_LENGTH, normalize_fixture_event, normalize_replay_event,
+)
 
 
 DEFAULT_INPUT = PROJECT_ROOT / "data/mock_comments.json"
 RESPONSE_LIMIT = 65536
 SUCCESS_STATUSES = frozenset({"accepted", "duplicate"})
-API_STATUSES = SUCCESS_STATUSES | {"invalid", "full", "busy", "unavailable", "unsupported"}
+API_STATUSES = SUCCESS_STATUSES | {"invalid", "full", "busy", "unavailable", "unsupported", "paused"}
 
 
 class _NoRedirects(urllib.request.HTTPRedirectHandler):
@@ -93,7 +95,10 @@ def _load_fixture(path: Path, sessionid: str) -> list[dict[str, str]]:
     payloads = []
     for index, event in enumerate(events, start=1):
         try:
-            payloads.append(normalize_fixture_event(event, sessionid))
+            normalizer = (normalize_fixture_event
+                          if isinstance(event, dict) and set(event) == FIXTURE_FIELDS
+                          else normalize_replay_event)
+            payloads.append(normalizer(event, sessionid))
         except ValueError as exc:
             raise ValueError(f"event {index}: {exc}") from exc
     return payloads

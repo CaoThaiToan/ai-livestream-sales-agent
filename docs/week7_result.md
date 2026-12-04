@@ -1,5 +1,10 @@
 # Kết quả hoàn thiện tuần 7 — 01/12/2026
 
+> Đây là báo cáo lịch sử 01/12. Bản tích hợp Toản/Quỳnh ngày 04/12 có backend
+> và UI tuần 8, plugin Lê Yến và bộ ca Quỳnh. Xem [trạng thái mới](week78_integration_status.md)
+> và [xác nhận nghe của Toản ngày 03/12](week8_review_gate.md); các phiếu chưa
+> nghe riêng vẫn giữ pending, không tự đổi kết quả lịch sử.
+
 **Phần mã tuần 7 đã hoàn thiện trên nền tuần 5–6 đã xuất bản. Nghiệm thu người nghe/LAN và quyết định giọng cuối vẫn chờ xác nhận.** Nhánh `feature/week7-comments`, commit mã `7e498d5`, thư mục `~/projects/ai-livestream-sales-agent-week7`. Nhánh tuần 5–6 tại thư mục cũ vẫn giữ `8815e61`.
 
 ## Đã thực hiện

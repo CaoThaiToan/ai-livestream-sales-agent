@@ -1,5 +1,10 @@
 # Hướng Dẫn Vận Hành Demo Hai Thiết Bị (Demo Operator Guide)
 
+> **Cập nhật tích hợp 04/12/2026:** trang `/comments.html` và backend đã có
+> trong nhánh `feature/week8-operator`. Dùng [hướng dẫn bản tích hợp](week8_operator_guide.md)
+> để chạy và ghi kết quả. Nội dung bên dưới giữ bản bàn giao Quỳnh ngày 02/12;
+> không dùng route admin để lấy SID hoặc coi các chỗ “chờ” là hiện trạng mã mới.
+
 > **Lưu ý hiện trạng:** Giao diện gửi bình luận LAN tuần 7–8 của Toản hiện chưa ghép lên nhánh tích hợp. Các thông số `[CHỜ TOẢN CUNG CẤP]` bên dưới sẽ được điền đúng theo giao diện thực tế khi Toản bàn giao (không tự đặt tên nút hoặc URL chưa tồn tại).
 
 ---

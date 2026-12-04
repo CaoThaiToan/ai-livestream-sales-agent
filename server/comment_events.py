@@ -1,4 +1,4 @@
-"""Adapt Quynh's mock fixture records to the simulated comment queue contract.
+"""Validate mock and canonical simulated/replay fixtures without runtime imports.
 
 This module deliberately has no avatar, model, network, or queue imports. A
 fixture is simulated input even when its platform field names a real service;
@@ -21,6 +21,50 @@ FIXTURE_FIELDS = frozenset({
     "source", "platform", "live_video_id", "comment_id", "message", "created_at"
 })
 FIXTURE_PLATFORMS = frozenset({"facebook", "tiktok", "youtube"})
+REPLAY_FIELDS = frozenset({"source", "live_id", "comment_id", "text", "created_at"})
+
+
+def normalize_replay_event(event: Any, sessionid: str) -> dict[str, str]:
+    """Validate the exact canonical fixture schema and attach the operator SID.
+
+    Embedded session IDs and other extra fields are rejected. Only simulated
+    and replay sources are allowed; values retain their original representation.
+    """
+    if not isinstance(sessionid, str) or not sessionid.strip():
+        raise ValueError("sessionid must be a nonempty string")
+    sessionid = sessionid.strip()
+    if len(sessionid) > MAX_IDENTIFIER_LENGTH:
+        raise ValueError("sessionid must be at most 128 characters")
+    if not isinstance(event, dict) or set(event) != REPLAY_FIELDS:
+        raise ValueError("event must contain only the five documented replay fields")
+    if any(not isinstance(event[field], str) for field in REPLAY_FIELDS):
+        raise ValueError("replay fields must be strings")
+    if any(not event[field].strip() for field in REPLAY_FIELDS):
+        raise ValueError("replay fields must not be empty")
+    if event["source"] not in {"simulated", "replay"}:
+        raise ValueError("replay source must be simulated or replay; live collectors are unsupported")
+    for field in ("live_id", "comment_id"):
+        if len(event[field]) > MAX_IDENTIFIER_LENGTH:
+            raise ValueError(f"{field} must be at most 128 characters")
+    if len(event["text"]) > MAX_COMMENT_LENGTH:
+        raise ValueError("text must contain 1-500 characters")
+    _validate_timestamp(event["created_at"])
+    return {**event, "sessionid": sessionid}
+
+
+def _validate_timestamp(created_at: str) -> None:
+    if len(created_at) > MAX_TIMESTAMP_LENGTH:
+        raise ValueError("created_at must be at most 64 characters")
+    try:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}T", created_at):
+            raise ValueError
+        parsed_time = datetime.fromisoformat(
+            created_at[:-1] + "+00:00" if created_at.endswith("Z") else created_at
+        )
+        if parsed_time.tzinfo is None or parsed_time.utcoffset() is None:
+            raise ValueError
+    except ValueError as exc:
+        raise ValueError("created_at must be an ISO-8601 datetime with timezone") from exc
 
 
 def normalize_fixture_event(event: Any, sessionid: str) -> dict[str, str]:
@@ -60,18 +104,7 @@ def normalize_fixture_event(event: Any, sessionid: str) -> dict[str, str]:
         raise ValueError("encoded live_id must be at most 128 characters")
 
     created_at = event["created_at"]
-    if len(created_at) > MAX_TIMESTAMP_LENGTH:
-        raise ValueError("created_at must be at most 64 characters")
-    try:
-        if not re.match(r"^\d{4}-\d{2}-\d{2}T", created_at):
-            raise ValueError
-        parsed_time = datetime.fromisoformat(
-            created_at[:-1] + "+00:00" if created_at.endswith("Z") else created_at
-        )
-        if parsed_time.tzinfo is None or parsed_time.utcoffset() is None:
-            raise ValueError
-    except ValueError as exc:
-        raise ValueError("created_at must be an ISO-8601 datetime with timezone") from exc
+    _validate_timestamp(created_at)
 
     return {
         "sessionid": sessionid,
