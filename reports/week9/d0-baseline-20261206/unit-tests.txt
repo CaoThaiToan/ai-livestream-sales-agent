@@ -1,0 +1,464 @@
+INFO:utils.logger:Registered tts/vietteltts: ViettelTTS
+.[ERROR] LLM Service encountered an error: Agent response must be a JSON object
+[ERROR] LLM Service encountered an error: Agent response must be a JSON object
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent answer must be a nonempty string
+[ERROR] LLM Service encountered an error: Agent returned an invalid status
+[ERROR] LLM Service encountered an error: Agent product_ids must be a list
+[ERROR] LLM Service encountered an error: Agent returned an invalid product ID
+[ERROR] LLM Service encountered an error: Agent returned an invalid product ID
+....INFO:utils.logger:latency request_id=f0740ca59591462da1c60033c3ab140b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=578ba3de08a74aadad1f678927726c19 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=83b6751e1f9b4d3c8bd632cbec7e699d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b182d1364c404fc9b0a0b8523df5c589 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=83dbef65a5604729a768c844a8f5ca30 stage=comment_received elapsed=0.000s
+..INFO:utils.logger:latency request_id=9f049ddb54de44f6a134161c9bf500d2 stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=a74380d5f31a4053bbcfc2104afbf266 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a74380d5f31a4053bbcfc2104afbf266 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=31d00bfa1ad44ca883f47c01060ee2ef stage=comment_received elapsed=0.000s
+ERROR:utils.logger:comment queue audio flush failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/server/comment_queue.py", line 517, in _flush
+    flush()
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_controls.py", line 315, in fail_flush
+    raise RuntimeError("sensitive raw provider detail")
+RuntimeError: sensitive raw provider detail
+.INFO:utils.logger:latency request_id=b9ca27efba794fcf8bfa5af3fc5ee476 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a665dd1d0f9b464a88c217c97038925a stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=e3455698ef2d41d3aaa7012a667962cf stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e3455698ef2d41d3aaa7012a667962cf stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=fb80b11312b14deabae893063da108be stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fb80b11312b14deabae893063da108be stage=comment_worker_start elapsed=0.000s duration=0.000s
+.INFO:utils.logger:latency request_id=3df6123f48ca4ebdb927a99f5103e23e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3df6123f48ca4ebdb927a99f5103e23e stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=7e65a98565ef4aaa96c53d0f191e2f70 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7e65a98565ef4aaa96c53d0f191e2f70 stage=comment_worker_start elapsed=0.056s duration=0.056s
+.INFO:utils.logger:latency request_id=2449f509aa3e4f9cb3948fc448da49f3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3ba8b02a876343329f260cf3273d31a1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=f3c13dbb02664c92932dd87086413acb stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=814dc3da85d64cbaa1371f757771cb9d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=814dc3da85d64cbaa1371f757771cb9d stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=2483fbab8f78408b957ae0d8e01d5062 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2483fbab8f78408b957ae0d8e01d5062 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=68ae860f34e540a19a51e59278760a46 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=68ae860f34e540a19a51e59278760a46 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=fb59b9a24ff64d26babe8ea7f14c7ea1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fb59b9a24ff64d26babe8ea7f14c7ea1 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=dde65992aa07450e83a4af0210382388 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dde65992aa07450e83a4af0210382388 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=464aaa492b0b4290976485e08c88733f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=464aaa492b0b4290976485e08c88733f stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=16ade3a3e6f94573b0e271cffe4b052c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=16ade3a3e6f94573b0e271cffe4b052c stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=7006de6daa394d1ebbdc9ab66ed6ccbc stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7006de6daa394d1ebbdc9ab66ed6ccbc stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=0f96d57fd49446009a95e49e8f31604a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0f96d57fd49446009a95e49e8f31604a stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=81af0685a4324466bc4403c7ab2549e3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=81af0685a4324466bc4403c7ab2549e3 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=d0a60eb53c3b455c96721cdb607b2311 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=d0a60eb53c3b455c96721cdb607b2311 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=fe70647514c946bf9c9fc9339939d983 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fe70647514c946bf9c9fc9339939d983 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=1887aa2583ed4b16be6e51cea56f5146 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1887aa2583ed4b16be6e51cea56f5146 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=f5fe7933aefc46e5a8eca8454deb65cb stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=f5fe7933aefc46e5a8eca8454deb65cb stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=d8402dee92ab40bba575b189e612f987 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=d8402dee92ab40bba575b189e612f987 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=74173eb6e92b440698e9de2383aee82a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=74173eb6e92b440698e9de2383aee82a stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=fa0ec601e3f8468baf51e68b5bfec849 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fa0ec601e3f8468baf51e68b5bfec849 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=f8caa595963b410aa4fe5e030dfe5f4f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=f8caa595963b410aa4fe5e030dfe5f4f stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=4c75875d0ffb4606946bf3a1424dc00a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=4c75875d0ffb4606946bf3a1424dc00a stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=b1c6aeaee5ea41caa1b0e772cdbb54f8 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b1c6aeaee5ea41caa1b0e772cdbb54f8 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=66cafaea76fe43079ef5def5a4bbef75 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=66cafaea76fe43079ef5def5a4bbef75 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=ad821494983540d29e8456988f122c1b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ad821494983540d29e8456988f122c1b stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=6b1c9746327349f9a44eb432299a8da6 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6b1c9746327349f9a44eb432299a8da6 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=7470d94b15134af6830aa170e08ccdc9 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7470d94b15134af6830aa170e08ccdc9 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=6359811828214e358f27a521e52001c4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6359811828214e358f27a521e52001c4 stage=comment_worker_start elapsed=0.000s duration=0.000s
+.INFO:utils.logger:latency request_id=e82cf7ef462241f59383e3978dca5ef5 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e82cf7ef462241f59383e3978dca5ef5 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=328494616b2e4829bb3f4a18a10fd062 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=328494616b2e4829bb3f4a18a10fd062 stage=comment_worker_start elapsed=0.051s duration=0.051s
+.INFO:utils.logger:latency request_id=5e84752c341640aca7f33bc507451712 stage=comment_received elapsed=0.000s
+................./home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:44: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:45: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = ''
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:228: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:228: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:229: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:229: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=0f6b415c7cda4ce98b2566dd9a438244 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0f6b415c7cda4ce98b2566dd9a438244 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=0f6b415c7cda4ce98b2566dd9a438244 stage=agent_start elapsed=0.001s
+INFO:utils.logger:latency request_id=0f6b415c7cda4ce98b2566dd9a438244 stage=agent_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:Sales agent status=ok product_ids=['M220'] elapsed=0.000s
+../home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:432: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['opt'] = SimpleNamespace(transport=transport)
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:432: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['opt'] = SimpleNamespace(transport=transport)
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:436: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['opt'] = SimpleNamespace(transport='rtcpush')
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:436: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['opt'] = SimpleNamespace(transport='rtcpush')
+INFO:utils.logger:latency request_id=5c90c8d7c1314cd4ab7986de18c542e5 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5c90c8d7c1314cd4ab7986de18c542e5 stage=comment_worker_start elapsed=0.000s duration=0.000s
+./home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:315: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:315: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=dd3c31edde144ecb85537286105bbab2 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dd3c31edde144ecb85537286105bbab2 stage=comment_worker_start elapsed=0.000s duration=0.000s
+./home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:118: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:118: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+./home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:197: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:197: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=ce82f846de894852a19b5e92085dbaf5 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ce82f846de894852a19b5e92085dbaf5 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=2670f40b9e504763b219dfc5cb9b745c stage=comment_received elapsed=0.000s
+./home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:171: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:171: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=0e41505cd5b34532a9ac8caba44f2693 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0e41505cd5b34532a9ac8caba44f2693 stage=comment_worker_start elapsed=0.000s duration=0.000s
+.INFO:utils.logger:latency request_id=c239d75e8a3e461e98b4e9be4e35ee59 stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=db49e69ce6184a34945be6da4ee868ff stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=db49e69ce6184a34945be6da4ee868ff stage=comment_worker_start elapsed=0.000s duration=0.000s
+..INFO:utils.logger:latency request_id=f28771864e0c4fcba382f6568911f53e stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b59e95f33e0b413e848a659f68123de7 stage=request_received elapsed=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'b59e95f33e0b413e848a659f68123de7'}
+INFO:utils.logger:latency request_id=861698af873c49e48e8ebb500da8c41f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=861698af873c49e48e8ebb500da8c41f stage=comment_worker_start elapsed=0.000s duration=0.000s
+.../home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:408: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['llm_response'] = llm_response
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:408: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['llm_response'] = llm_response
+INFO:utils.logger:latency request_id=7db0e8b4ba6845818287e3bf93d171e1 stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7db0e8b4ba6845818287e3bf93d171e1 stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=7db0e8b4ba6845818287e3bf93d171e1 stage=agent_error elapsed=0.000s duration=0.000s
+INFO:utils.logger:Sales agent status=error product_ids=[] elapsed=0.000s
+.INFO:utils.logger:latency request_id=21184b0b38ba426b9bc8830c9a5e664d stage=request_received elapsed=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '21184b0b38ba426b9bc8830c9a5e664d'}
+INFO:utils.logger:latency request_id=c7338810d6884a95a5d9034e28124fdd stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=c7338810d6884a95a5d9034e28124fdd stage=comment_worker_start elapsed=0.000s duration=0.000s
+.INFO:utils.logger:latency request_id=a8bbc2803c434fdf95bd48ba19c67d1a stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b0e71a1f634e4a0696d2e8986f51e46d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b0e71a1f634e4a0696d2e8986f51e46d stage=comment_worker_start elapsed=0.000s duration=0.000s
+.INFO:utils.logger:latency request_id=69f521c39e90466a87bb1c44655455b2 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=69f521c39e90466a87bb1c44655455b2 stage=comment_worker_start elapsed=0.000s duration=0.000s
+./home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:374: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['llm_response'] = llm_response
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:374: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['llm_response'] = llm_response
+INFO:utils.logger:latency request_id=0e57067bee79415dbea3d261d7a80dd0 stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0e57067bee79415dbea3d261d7a80dd0 stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=0e57067bee79415dbea3d261d7a80dd0 stage=agent_done elapsed=0.002s duration=0.002s
+INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.002s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '0e57067bee79415dbea3d261d7a80dd0'}
+INFO:utils.logger:latency request_id=d0608e12cd7945f8b912b9e21753fd7e stage=comment_received elapsed=0.000s
+...INFO:utils.logger:latency request_id=467ef490cf444bceba02ddd1affc001c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=467ef490cf444bceba02ddd1affc001c stage=comment_worker_start elapsed=0.000s duration=0.000s
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:87: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:87: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+.INFO:utils.logger:latency request_id=3a06e1fc42574e8d9079ca2a2b178166 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3a06e1fc42574e8d9079ca2a2b178166 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '3a06e1fc42574e8d9079ca2a2b178166', 'comment_id': 'mock-comment-001'}
+INFO:utils.logger:latency request_id=690457c033644f87ab668180a85582ec stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=690457c033644f87ab668180a85582ec stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '690457c033644f87ab668180a85582ec', 'comment_id': 'mock-comment-002'}
+INFO:utils.logger:latency request_id=1ace8de558064c1e9263756e35b7fff5 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1ace8de558064c1e9263756e35b7fff5 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '1ace8de558064c1e9263756e35b7fff5', 'comment_id': 'mock-comment-003'}
+INFO:utils.logger:latency request_id=1b1e25b33f2645fda4ed03e005420f51 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1b1e25b33f2645fda4ed03e005420f51 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '1b1e25b33f2645fda4ed03e005420f51', 'comment_id': 'mock-comment-004'}
+INFO:utils.logger:latency request_id=dbe5cbc367974785a5761e5f350210b8 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dbe5cbc367974785a5761e5f350210b8 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'dbe5cbc367974785a5761e5f350210b8', 'comment_id': 'mock-comment-005'}
+INFO:utils.logger:latency request_id=207e9449ef8344fd8c8d3666940f96b9 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=207e9449ef8344fd8c8d3666940f96b9 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '207e9449ef8344fd8c8d3666940f96b9', 'comment_id': 'mock-comment-006'}
+.INFO:utils.logger:latency request_id=65be4bc2feba476f9908a87ac45dc487 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=65be4bc2feba476f9908a87ac45dc487 stage=comment_worker_start elapsed=0.000s duration=0.000s
+.INFO:utils.logger:latency request_id=f16a2500ea834970956ea02d67db79ae stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=f16a2500ea834970956ea02d67db79ae stage=comment_worker_start elapsed=0.001s duration=0.001s
+./home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:490: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['llm_response'] = lambda *_: (_ for _ in ()).throw(RuntimeError('manual executor failed'))
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:490: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['llm_response'] = lambda *_: (_ for _ in ()).throw(RuntimeError('manual executor failed'))
+INFO:utils.logger:latency request_id=b7cabc7ba72b4adb82bc325e07c4eea5 stage=request_received elapsed=0.000s
+ERROR:utils.logger:manual executor failed request_id=b7cabc7ba72b4adb82bc325e07c4eea5
+INFO:utils.logger:latency request_id=275ca637927d41f0a70c4b56d35468d8 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=275ca637927d41f0a70c4b56d35468d8 stage=comment_worker_start elapsed=0.001s duration=0.001s
+..INFO:utils.logger:notify:{'status': 'end'}
+INFO:utils.logger:latency request_id=dba522cf5f8843b3b0a5935d960d0398 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dba522cf5f8843b3b0a5935d960d0398 stage=comment_worker_start elapsed=0.000s duration=0.000s
+.INFO:utils.logger:latency request_id=44bf248f935d4724a8f417623794bb95 stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=6c8768a7fd424ecea549c93e886089b9 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6c8768a7fd424ecea549c93e886089b9 stage=comment_worker_start elapsed=0.000s duration=0.000s
+..INFO:utils.logger:latency request_id=c39a46800b62456eaa5cc051abba2912 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=497a87ff2d5849a29195c7bce6f41fb3 stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=cdeedb95a2a34fa6a156bdfb022efbcd stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0601c37a1b9a4eca86572e310b6d5088 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=cdeedb95a2a34fa6a156bdfb022efbcd stage=comment_worker_start elapsed=0.001s duration=0.001s
+ERROR:utils.logger:comment queue audio flush failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/server/comment_queue.py", line 517, in _flush
+    flush()
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_lifecycle.py", line 317, in flush_talk
+    raise RuntimeError("private flush error")
+RuntimeError: private flush error
+.INFO:utils.logger:latency request_id=7f61f4f0756a4f16bf52b68f8fe4716f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7f61f4f0756a4f16bf52b68f8fe4716f stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=fa5abbeaed5c433497a939fd11288b57 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fa5abbeaed5c433497a939fd11288b57 stage=comment_worker_start elapsed=0.051s duration=0.051s
+.INFO:utils.logger:latency request_id=8758818a10b54f81bc7e211daf77ad98 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=8758818a10b54f81bc7e211daf77ad98 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=1827c40eab9640c2ae1b31678f8cd8c9 stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=1809f915c3764316b23016af7f1b1db3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1809f915c3764316b23016af7f1b1db3 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=6f9aa828b94441c88d19b4f2f283d821 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6f9aa828b94441c88d19b4f2f283d821 stage=comment_worker_start elapsed=0.001s duration=0.001s
+.INFO:utils.logger:latency request_id=2f75ddcf122f440cbf3eec36f60b9d0b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e8241dcadc414762b42550ed3e9faa21 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2f75ddcf122f440cbf3eec36f60b9d0b stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=e8241dcadc414762b42550ed3e9faa21 stage=comment_worker_start elapsed=0.061s duration=0.061s
+.INFO:utils.logger:latency request_id=b44a6b50f9304dbaa5363d7a84c4cf51 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=d4c6317b93bb46b4987a9b77b2db0265 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b44a6b50f9304dbaa5363d7a84c4cf51 stage=comment_worker_start elapsed=0.001s duration=0.001s
+ERROR:utils.logger:comment queue processing failed request_id=b44a6b50f9304dbaa5363d7a84c4cf51
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/server/comment_queue.py", line 463, in process
+    self.processor(record.text, state.avatar, datainfo)
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_lifecycle.py", line 174, in process
+    raise RuntimeError("private API credential detail")
+RuntimeError: private API credential detail
+INFO:utils.logger:latency request_id=d4c6317b93bb46b4987a9b77b2db0265 stage=comment_worker_start elapsed=0.002s duration=0.002s
+.INFO:utils.logger:latency request_id=d918b420490c44988b5d9cd51aac4ddc stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=913c14f38c64470e959cc4731fe5f8c0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=d918b420490c44988b5d9cd51aac4ddc stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=913c14f38c64470e959cc4731fe5f8c0 stage=comment_worker_start elapsed=0.001s duration=0.001s
+.INFO:utils.logger:latency request_id=476c7f42228946529251d54ca729339e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=476c7f42228946529251d54ca729339e stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=536ebaf8c7b84516bc4876920decd796 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=536ebaf8c7b84516bc4876920decd796 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=407016477fff45e6ac69005402e36bb1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=407016477fff45e6ac69005402e36bb1 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=7135347180b64321b896b1192a4a9944 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7135347180b64321b896b1192a4a9944 stage=comment_worker_start elapsed=0.001s duration=0.001s
+.INFO:utils.logger:latency request_id=fc062f014ec5465bb925cc2ff8819c26 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ee0b8c74cbdf40588ef1097273f9442a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fc062f014ec5465bb925cc2ff8819c26 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=ee0b8c74cbdf40588ef1097273f9442a stage=comment_worker_start elapsed=0.051s duration=0.051s
+.INFO:utils.logger:latency request_id=c58685855beb4365943dba33c188c4cd stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=6661cb9428034f6fb9d74be41a24908c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6661cb9428034f6fb9d74be41a24908c stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'comment_id': 'c1'}
+.INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+INFO:utils.logger:Sales agent output cancelled for closed avatar session
+..INFO:utils.logger:latency request_id=ebc2171323244a9ab67ec0f9edf65ba3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ebc2171323244a9ab67ec0f9edf65ba3 stage=comment_worker_start elapsed=0.001s duration=0.000s
+...INFO:utils.logger:latency request_id=0e646c36eb68415faa45fd56b5ccafd1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=23231c4008994bd68bb6ae4575cb1bc0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=60041c488520407bb4471efdc4e6fd65 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=8f5792c93e0745a6a49d151189e595b3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1f0a4955556c4ab588be4cf85c5c322c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=8bd5febbbb4c4fc68b7114605f19d879 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e6ec4f021f1246deb32c9e6e35f254dc stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=9aa147a746de4c7b945dec00d9be3c54 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e151a92c1bf54d3296fd91176b270ae2 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5d9c4436c6304e1c8f45c0948037a3ac stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0801d78f40c646ab9f7270179dad6500 stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=5150e8905df145ddb3169451f3b5c70b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=92f5c019df814da9859baa09a7a1518e stage=comment_received elapsed=0.000s
+.INFO:utils.logger:Removing session session-1
+.INFO:utils.logger:-------edge tts time:0.0003s
+INFO:utils.logger:[INFO]tts audio stream 16000: (320,)
+.INFO:utils.logger:latency request_id=40e6c20356804d53b0e0fd10a7750cc6 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=40e6c20356804d53b0e0fd10a7750cc6 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=71bafce8b5b24ae5af31421cf10dfb19 stage=comment_received elapsed=0.000s
+.INFO:utils.logger:latency request_id=501df2d12fea460989f397950ce6e3b0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=aa610e2290c54c1ea4a3ff98c401a76c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3a7e4291add74570995737b53e02eb7f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=501df2d12fea460989f397950ce6e3b0 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=aa610e2290c54c1ea4a3ff98c401a76c stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=3a7e4291add74570995737b53e02eb7f stage=comment_worker_start elapsed=0.001s duration=0.001s
+...................INFO:utils.logger:latency request_id=858f6db3582049ec9bf6733be2eb9312 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=45ea549d79ae407ba758367aece27b33 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=858f6db3582049ec9bf6733be2eb9312 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=858f6db3582049ec9bf6733be2eb9312 stage=agent_start elapsed=0.001s
+INFO:utils.logger:latency request_id=858f6db3582049ec9bf6733be2eb9312 stage=agent_error elapsed=0.001s duration=0.000s
+INFO:utils.logger:Sales agent status=error product_ids=[] elapsed=0.000s
+INFO:utils.logger:latency request_id=45ea549d79ae407ba758367aece27b33 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=45ea549d79ae407ba758367aece27b33 stage=agent_start elapsed=0.001s
+INFO:utils.logger:latency request_id=45ea549d79ae407ba758367aece27b33 stage=agent_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+..INFO:utils.logger:Sales agent status=error product_ids=[] elapsed=0.000s
+.ERROR:utils.logger:Sales agent response failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/llm.py", line 36, in llm_response
+    response = answer_question(session_id, message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: offline
+.INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+.ERROR:utils.logger:Sales agent response failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/llm.py", line 36, in llm_response
+    response = answer_question(session_id, message)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: offline
+..INFO:utils.logger:notify:{'status': 'end', 'request_id': 'request', 'comment_id': 'comment'}
+.INFO:utils.logger:notify:{'status': 'end', 'comment_id': 'c'}
+.INFO:utils.logger:notify:{'status': 'start', 'tts': {'voice': 'vi'}}
+..INFO:utils.logger:Removing session s
+.INFO:utils.logger:-------edge tts time:0.0002s
+.INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (1280,)
+..INFO:utils.logger:-------edge tts time:0.0002s
+ERROR:utils.logger:edgetts audio processing failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 69, in txt_to_audio
+    stream = self.__create_bytes_stream(self.input_stream)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 105, in __create_bytes_stream
+    stream, sample_rate = sf.read(byte_stream) # [T*sample_rate,] float64
+                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/site-packages/soundfile.py", line 285, in read
+    with SoundFile(file, 'r', samplerate, channels,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/site-packages/soundfile.py", line 658, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/site-packages/soundfile.py", line 1216, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening <_io.BytesIO object at 0x7ae4d933b8d0>: Format not recognised.
+INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (320,)
+.INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (0,)
+.INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (641,)
+.INFO:utils.logger:-------edge tts time:0.0001s
+ERROR:utils.logger:edgetts returned no audio
+.INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (320,)
+.ERROR:utils.logger:edgetts
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 126, in __main
+    async for chunk in communicate.stream():
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_speech.py", line 42, in stream
+    raise error
+RuntimeError: partial
+INFO:utils.logger:-------edge tts time:0.0002s
+.INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (117,)
+.ERROR:utils.logger:edgetts
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 126, in __main
+    async for chunk in communicate.stream():
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_speech.py", line 42, in stream
+    raise error
+RuntimeError: offline
+INFO:utils.logger:-------edge tts time:0.0002s
+ERROR:utils.logger:edgetts returned no audio
+.INFO:utils.logger:latency request_id=43c5932cbba44f40871efa1d95310df3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=185900d248a340bc878be88e96da9f4f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=43c5932cbba44f40871efa1d95310df3 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=43c5932cbba44f40871efa1d95310df3 stage=tts_start elapsed=0.000s
+INFO:utils.logger:-------edge tts time:0.0002s
+INFO:utils.logger:latency request_id=43c5932cbba44f40871efa1d95310df3 stage=tts_no_audio elapsed=0.001s duration=0.000s
+ERROR:utils.logger:edgetts returned no audio
+INFO:utils.logger:latency request_id=185900d248a340bc878be88e96da9f4f stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=185900d248a340bc878be88e96da9f4f stage=tts_start elapsed=0.001s
+INFO:utils.logger:-------edge tts time:0.0002s
+INFO:utils.logger:latency request_id=185900d248a340bc878be88e96da9f4f stage=tts_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:[INFO]tts audio stream 16000: (117,)
+INFO:utils.logger:latency request_id=185900d248a340bc878be88e96da9f4f stage=audio_ready elapsed=0.002s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'text': 'second', 'audio_start': True, 'request_id': '185900d248a340bc878be88e96da9f4f', 'comment_id': 'second'}
+INFO:utils.logger:latency request_id=185900d248a340bc878be88e96da9f4f stage=first_audio_enqueued elapsed=0.002s
+.INFO:utils.logger:audio start:1796497085.057069
+....................INFO:utils.logger:Sales agent status=ok product_ids=['SP003'] elapsed=0.000s
+.[ERROR] LLM Service encountered an error: Agent returned a product outside the lookup result
+...............INFO:utils.logger:notify:{'status': 'start', 'text': 'Xin chào.', 'case': 'W6', 'request_id': 'notification-test'}
+....INFO:utils.logger:notify:{'status': 'end'}
+.INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+.INFO:utils.logger:notify:{'status': 'end', 'text': 'Hello', 'audio_start': True}
+..INFO:utils.logger:[INFO]put audio stream 16000: (0,)
+.INFO:utils.logger:[INFO]put audio stream 16000: (117,)
+INFO:utils.logger:notify:{'status': 'end', 'audio_start': True}
+...INFO:utils.logger:Removing session s
+..........................ERROR:utils.logger:Viettel TTS returned empty or oversized audio
+ERROR:utils.logger:Viettel TTS HTTP 401
+...ERROR:utils.logger:Viettel TTS returned empty or oversized audio
+...INFO:utils.logger:latency request_id=dd99788c3b4c4a449d401f63dd38d1cf stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=f46561fcfb5d425ab65df688b346b7a0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dd99788c3b4c4a449d401f63dd38d1cf stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=dd99788c3b4c4a449d401f63dd38d1cf stage=tts_start elapsed=0.000s
+ERROR:utils.logger:Viettel TTS HTTP 401
+INFO:utils.logger:latency request_id=dd99788c3b4c4a449d401f63dd38d1cf stage=tts_error elapsed=0.001s
+INFO:utils.logger:latency request_id=f46561fcfb5d425ab65df688b346b7a0 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=f46561fcfb5d425ab65df688b346b7a0 stage=tts_start elapsed=0.001s
+INFO:utils.logger:latency request_id=f46561fcfb5d425ab65df688b346b7a0 stage=tts_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:latency request_id=f46561fcfb5d425ab65df688b346b7a0 stage=audio_ready elapsed=0.001s
+INFO:utils.logger:notify:{'status': 'end', 'text': 'second', 'audio_start': True, 'request_id': 'f46561fcfb5d425ab65df688b346b7a0', 'comment_id': 'second'}
+INFO:utils.logger:latency request_id=f46561fcfb5d425ab65df688b346b7a0 stage=first_audio_enqueued elapsed=0.001s
+..............
+----------------------------------------------------------------------
+Ran 220 tests in 3.187s
+
+OK
+Prepared /tmp/tmpwcwqn37b/run: 30 unrun cases, 21 questions, 9 manual actions; no services called.

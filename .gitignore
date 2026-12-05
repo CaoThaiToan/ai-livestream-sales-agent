@@ -39,3 +39,9 @@ venv/
 
 # Local outputs
 reports/week3/environment.txt
+
+# Week9 local environments and private live capture
+.superpowers/
+.venv-collector/
+.week9-private/
+.week9-build/
