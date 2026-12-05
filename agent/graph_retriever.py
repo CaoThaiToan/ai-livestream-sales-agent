@@ -52,6 +52,26 @@ def _contains(text, phrase):
     return re.search(r'(?<!\w)' + re.escape(phrase) + r'(?!\w)', text) is not None
 
 
+def _product_requirements(text):
+    """Parse supported requirement families separately from product/category scope."""
+    requested_features = [(term, options) for term, options in _FEATURES if _contains(text, term)]
+    dpi = re.search(r'\b(\d+)\s*dpi\b', text)
+    if dpi:
+        requested_features.append((dpi[0], (dpi[0],)))
+    requested_uses = [(term, options) for term, options in _USE_CASES if _contains(text, term)]
+    unsupported = []
+    for term in ('chống nước', 'chống bụi', 'sạc không dây', 'wifi'):
+        if _contains(text, term):
+            unsupported.append('feature:' + term)
+    if re.search(r'\bmàu\b|\b(?:đen|trắng|hồng|đỏ|xanh)\b', text):
+        unsupported.append('color')
+        if re.search(r'\b(?:kho|còn|bao nhiêu)\b', text):
+            unsupported.append('color_stock')
+    if 'tương thích' in text or re.search(r'\bps[45]\b', text):
+        unsupported.append('compatibility')
+    return dict(features=tuple(requested_features), uses=tuple(requested_uses), unsupported=tuple(unsupported))
+
+
 def _policy_context(text, supplied):
     context = {}
     # Only unambiguous shipping phrases are extracted. In particular a city
@@ -61,10 +81,14 @@ def _policy_context(text, supplied):
     negated_delivery = bool(re.search(r'\b(?:không|chưa)\s+(?:giao\s+)?(?:tiêu chuẩn|giao thường|hỏa tốc)\b', text))
     if standard != express and not negated_delivery:
         context['delivery_type'] = 'standard' if standard else 'express'
-    if re.search(r'nội thành\s+(?:hà nội|hn|hcm|tp\.?\s*hcm|hồ chí minh)\b', text):
-        context['destination_zone'] = 'inner_hn_hcm'
-    elif re.search(r'\b(?:ngoại thành|tỉnh khác)\b', text):
-        context['destination_zone'] = 'outer_or_other'
+    inner = re.search(r'nội thành\s+(?:hà nội|hn|hcm|tp\.?\s*hcm|hồ chí minh)\b', text)
+    other = re.search(r'\b(?:ngoại thành|tỉnh khác)\b', text)
+    destinations = [match for match in (inner, other) if match is not None]
+    # Prose only establishes one affirmative zone. Any preceding negation is
+    # conservatively unknown; opposing zone mentions never imply precedence.
+    negated_zone = destinations and re.search(r'\b(?:không|chưa)\b', text[:min(m.start() for m in destinations)])
+    if bool(inner) != bool(other) and not negated_zone:
+        context['destination_zone'] = 'inner_hn_hcm' if inner else 'outer_or_other'
     amounts = list(re.finditer(r'\bđơn(?: hàng)?(?: đúng)?\s+(\d+(?:[.,]\d+)*)\s*(triệu|nghìn|ngàn|vnđ|vnd|đồng|tr|k|đ)?(?!\w)', text))
     if len(amounts) == 1:
         parsed = _read_budget('tối đa ' + amounts[0][1] + (amounts[0][2] or ''))
@@ -189,6 +213,7 @@ class GraphRetriever:
                 if budgets:
                     previous = 0
                     inherited = ''
+                    inherited_requirements = {}
                     for index, match in enumerate(budgets):
                         end = budgets[index+1].start() if index+1 < len(budgets) else len(text)
                         prefix = text[previous:match.start()]
@@ -196,9 +221,20 @@ class GraphRetriever:
                         # Scope after a budget (e.g. "dưới 600k cho văn phòng") belongs to this subquery.
                         suffix = re.split(r'\s+(?:so với|còn|và)\s+|;', text[match.end():end])[0]
                         local += suffix
-                        scope = local if self._has_scope(local) else inherited
+                        local_requirements = _product_requirements(local)
+                        if self._has_scope(local):
+                            scope = local
+                            requirements = local_requirements
+                        else:
+                            scope = inherited
+                            # A new explicit requirement replaces its own family;
+                            # omitted families retain the shared comparison constraint.
+                            requirements = {key: value or inherited_requirements.get(key, ())
+                                            for key, value in local_requirements.items()}
                         inherited = scope
-                        subqueries.append(self._products(local, scope or local, _read_budget(match[0])))
+                        inherited_requirements = requirements
+                        subqueries.append(self._products(local, scope or local, _read_budget(match[0]),
+                                                         requirements=requirements))
                         previous = match.end()
                 else:
                     subqueries.append(self._products(query, text, None))
@@ -274,7 +310,7 @@ class GraphRetriever:
             return (), 'no_data'
         return tuple(sorted(found)), ''
 
-    def _products(self, query, scope, budget):
+    def _products(self, query, scope, budget, *, requirements=None):
         ev = _Evidence(self.graph)
         text = normalize_alias(query)
         named, resolution = self._resolve(scope)
@@ -311,21 +347,10 @@ class GraphRetriever:
         recommendation = not named or bool(re.search(r'\b(?:gợi ý|tư vấn|nên mua|đề xuất)\b', text))
         if recommendation:
             constraints.append(freeze(dict(field='stock', op='gt', value=0)))
-        requested_features = [(term, options) for term, options in _FEATURES if _contains(text, term)]
-        dpi = re.search(r'\b(\d+)\s*dpi\b', text)
-        if dpi:
-            requested_features.append((dpi[0], (dpi[0],)))
-        requested_uses = [(term, options) for term, options in _USE_CASES if _contains(text, term)]
-        unsupported = []
-        for term in ('chống nước', 'chống bụi', 'sạc không dây', 'wifi'):
-            if _contains(text, term):
-                unsupported.append('feature:' + term)
-        if re.search(r'\bmàu\b|\b(?:đen|trắng|hồng|đỏ|xanh)\b', text):
-            unsupported.append('color')
-            if re.search(r'\b(?:kho|còn|bao nhiêu)\b', text):
-                unsupported.append('color_stock')
-        if 'tương thích' in text or re.search(r'\bps[45]\b', text):
-            unsupported.append('compatibility')
+        requirements = requirements if requirements is not None else _product_requirements(text)
+        requested_features = requirements['features']
+        requested_uses = requirements['uses']
+        unsupported = requirements['unsupported']
         final = []
         for pid in sorted(candidates):
             values = {field: ev.literal(pid, field) for field in ('name', 'description', 'price_vnd', 'stock', 'warranty_months')}

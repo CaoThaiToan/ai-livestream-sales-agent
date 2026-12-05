@@ -294,6 +294,59 @@ class GraphRetrieverTests(unittest.TestCase):
         self.assertNotIn('evidence', context['subqueries'][0])
         self.assertEqual(set(context['subqueries'][0]['evidence_ids']), {e['fact_id'] for e in context['evidence']})
 
+    def test_comparison_inherits_feature_use_case_and_unknown_attributes(self):
+        for query, field in [
+            ('Chuột không dây dưới 600k so với tối đa 600k', 'HAS_FEATURE'),
+            ('Chuột cho văn phòng dưới 600k so với tối đa 600k', 'SUITABLE_FOR'),
+        ]:
+            with self.subTest(query=query):
+                result = self.retrieve(query)
+                self.assertEqual([sub.final_ids for sub in result.subqueries], [('SP001',), ('SP001',)])
+                for sub in result.subqueries:
+                    checks = [c for c in sub.checks if c['field'] == field and c['subject_id'] == 'SP001']
+                    self.assertEqual(len(checks), 1)
+                    self.assertEqual(checks[0]['outcome'], 'pass')
+                    self.assertTrue(checks[0]['evidence_ids'])
+        result = self.retrieve('Chuột màu hồng dưới 600k so với tối đa 600k')
+        for sub in result.subqueries:
+            self.assertEqual(sub.outcome, 'missing_facts')
+            self.assertFalse(sub.final_ids)
+            self.assertIn('SP001:color', sub.missing_facts)
+
+    def test_comparison_explicit_category_or_requirement_overrides_inheritance(self):
+        for query, expected in [
+            ('Chuột không dây cho văn phòng dưới 600k so với bàn phím có dây tối đa 650k', ('SP004',)),
+            ('Chuột không dây dưới 600k so với có dây tối đa 600k', ('SP002',)),
+            ('Chuột cho văn phòng dưới 600k so với chơi game tối đa 600k', ('SP002',)),
+        ]:
+            with self.subTest(query=query):
+                result = self.retrieve(query)
+                self.assertEqual(result.subqueries[1].final_ids, expected)
+                self.assertTrue(any(c['outcome'] == 'pass' and c['evidence_ids']
+                                    for c in result.subqueries[1].checks
+                                    if c['field'] in ('HAS_FEATURE', 'SUITABLE_FOR')))
+
+    def test_negated_or_alternative_destination_remains_unknown(self):
+        for query in (
+            'Đơn 299k giao tiêu chuẩn không ở nội thành Hà Nội phí ship?',
+            'Đơn 299k giao tiêu chuẩn nội thành Hà Nội hay tỉnh khác phí ship?',
+        ):
+            with self.subTest(query=query):
+                result = self.retrieve(query)
+                self.assertEqual(result.outcome, 'need_clarification')
+                evaluations = result.subqueries[0].policy_evaluations
+                self.assertFalse(any(p['outcome'] == 'applicable' for p in evaluations))
+                inner = next(p for p in evaluations if p['kind'] == 'standard_shipping_inner')
+                self.assertEqual(inner['outcome'], 'need_more_context')
+                self.assertIsNone(inner['context'].get('destination_zone'))
+                self.assertIn('destination_zone', inner['missing_fields'])
+                self.assertEqual(inner['rule']['then']['shipping_fee_vnd'], 20000)
+                self.assertEqual(len(inner['rule']['when']['all']), 3)
+        positive = self.retrieve('Đơn 299k giao tiêu chuẩn nội thành Hà Nội phí ship?')
+        self.assertEqual(positive.outcome, 'matched')
+        self.assertEqual([p['kind'] for p in positive.subqueries[0].policy_evaluations
+                          if p['outcome'] == 'applicable'], ['standard_shipping_inner'])
+
 
 if __name__ == '__main__':
     unittest.main()
