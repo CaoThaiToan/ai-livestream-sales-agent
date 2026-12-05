@@ -1,0 +1,4 @@
+# Isolated Python 3.12 collector only. Do not install into the media environment.
+# Native API/import smoke checked; G1 live acceptance requires an operator's target.
+TikTokLive==7.0.1
+TikTokLiveProto==0.2.2
