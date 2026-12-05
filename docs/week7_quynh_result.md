@@ -1,5 +1,9 @@
 # Báo Cáo Kết Quả Tuần 7 — Quỳnh (Dữ liệu, Bình luận mẫu & Kiểm thử luồng nói)
 
+> Cập nhật 06/12: phần dưới là hồ sơ lịch sử. Công việc đã gộp và chốt nền
+> theo test mã + xác nhận Toản; [kết luận cuối](../reports/week8/final-review-20261206/user-confirmation.md).
+> Không tự bổ sung chữ ký riêng Quỳnh hoặc số đo chưa có vào hồ sơ cũ.
+
 > Cập nhật tích hợp 04/12/2026: hồ sơ này đã gộp cùng backend và trang vận hành
 > vào nhánh `feature/week8-operator`. Các kết quả dưới đây giữ nguyên thời điểm
 > Quỳnh bàn giao; phiếu chưa chạy vẫn chưa đạt. Theo [trạng thái chung](week78_integration_status.md)

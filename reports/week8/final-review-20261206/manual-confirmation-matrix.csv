@@ -1,0 +1,31 @@
+case_id,verification_basis,result,variant,request_id,actual_answer,measured_seconds,recording_ref,confirmation_ref,notes
+P01,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+P02,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+P03,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+P04,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+P05,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+P06,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+B01,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+B02,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+B03,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+B04,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+B05,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+I01,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+I02,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+I03,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+I04,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+M01,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+M02,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+M03,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+M04,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+F01,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+F02,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+F03,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+F04,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+F05,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+E01,"user confirmation in conversation, 2026-12-06",user_reported_pass_documented_variant,missing_api_key; restart/new-SID recovery,,,,,user-confirmation.md,"No per-attempt ID, answer transcript, duration or recording supplied. Original one-shot LLM/empty-WAV hooks are not claimed."
+E02,"user confirmation in conversation, 2026-12-06",user_reported_pass_documented_variant,tts_auth_failure_no_audio; restart/new-SID recovery,,,,,user-confirmation.md,"No per-attempt ID, answer transcript, duration or recording supplied. Original one-shot LLM/empty-WAV hooks are not claimed."
+E03,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+E04,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+A01,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.
+A02,"user confirmation in conversation, 2026-12-06",user_reported_pass,guided criteria,,,,,user-confirmation.md,Scoped to guided procedure; no fabricated per-attempt evidence.

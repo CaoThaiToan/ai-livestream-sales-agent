@@ -1,5 +1,10 @@
 # Khóa phiên bản cuối N14
 
+> Cập nhật 06/12: đây là manifest chuẩn bị lịch sử 02/12. Trạng thái nền
+> hiện tại theo [manifest mới](final-review-20261206/manifest.json) và
+> [kết luận/giới hạn](final-review-20261206/user-confirmation.md).
+> Không sửa số liệu lịch sử thành kết quả đo chưa được cung cấp.
+
 > **Trạng thái hiện tại:** `CHƯA ĐỦ ĐIỀU KIỆN CHỐT N14` (đã khóa xong phần dữ liệu, nguồn dự kiến và bộ 30 ca chuẩn phía Quỳnh; phần chạy tích hợp hai thiết bị, 30 ca thực tế và phiên 20–30 phút đang chờ Toản bàn giao backend tuần 7–8).
 
 - **Ngày/giờ khóa và người xác nhận:** Chưa chốt cuối (bản chuẩn bị hồ sơ ngày `2026-12-02` bởi Quỳnh; cần Toản đối chiếu và chốt lại sau khi chạy đủ 30 ca + phiên 20–30 phút).

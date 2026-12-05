@@ -1,0 +1,7 @@
+case_id,http_status,status,request_id,result,mode
+V7-01,202,accepted,7f2857557d514bd7af4c25ed09c6a327,passed,local HTTP; fake paused avatar/processor; no LLM/TTS/audio
+V7-02,200,duplicate,7f2857557d514bd7af4c25ed09c6a327,passed,local HTTP; fake paused avatar/processor; no LLM/TTS/audio
+V7-03,202,accepted,e846f2cf6f5646f68e6daa64444e309f,passed,local HTTP; fake paused avatar/processor; no LLM/TTS/audio
+V7-04,400,invalid,,passed,local HTTP; fake paused avatar/processor; no LLM/TTS/audio
+V7-05,400,invalid,,passed,local HTTP; fake paused avatar/processor; no LLM/TTS/audio
+V7-06,400,invalid,,passed,local HTTP; fake paused avatar/processor; no LLM/TTS/audio

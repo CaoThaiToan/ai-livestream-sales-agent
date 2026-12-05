@@ -1,0 +1,31 @@
+case_id,confirmation,scope,evidence_ref,missing_evidence
+P01,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+P02,pending,Requires remaining manual test; no pass claim.,,
+P03,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+P04,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+P05,pending,Requires remaining manual test; no pass claim.,,
+P06,pending,Requires remaining manual test; no pass claim.,,
+B01,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+B02,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+B03,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+B04,pending,Requires remaining manual test; no pass claim.,,
+B05,pending,Requires remaining manual test; no pass claim.,,
+I01,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+I02,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+I03,pending,Requires remaining manual test; no pass claim.,,
+I04,pending,Requires remaining manual test; no pass claim.,,
+M01,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+M02,pending,Requires remaining manual test; no pass claim.,,
+M03,user_reported_pass,Content/audio criteria in previous guidance; wording may follow equivalent week7 question.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+M04,pending,Requires remaining manual test; no pass claim.,,
+F01,user_reported_pass,Queue/audio flow criteria in previous guidance.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+F02,user_reported_pass,Queue/audio flow criteria in previous guidance.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+F03,user_reported_pass,Queue/audio flow criteria in previous guidance.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+F04,pending,Requires remaining manual test; no pass claim.,,
+F05,user_reported_pass,Queue/audio flow criteria in previous guidance.,../manual-confirmations-20261205.md,"Per-attempt request ID, verbatim answer, timing and recording were not supplied."
+E01,pending,Requires remaining manual test; no pass claim.,,
+E02,pending,Requires remaining manual test; no pass claim.,,
+E03,pending,Requires remaining manual test; no pass claim.,,
+E04,pending,Requires remaining manual test; no pass claim.,,
+A01,pending,Requires remaining manual test; no pass claim.,,
+A02,pending,Requires remaining manual test; no pass claim.,,

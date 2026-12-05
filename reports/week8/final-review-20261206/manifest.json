@@ -1,0 +1,63 @@
+{
+  "date_context": "2026-12-06",
+  "scope": "week7-8 simulated LAN/operator baseline",
+  "decision": "accepted_with_documented_evidence_limits",
+  "implementation_commit": "edb78076ac215a7a96ceaf20995c3e7506444375",
+  "prior_runtime_commit": "5f3dbad",
+  "manual_runtime_commit_exact": "not supplied; working week8 baseline before invalid-payload validation fix",
+  "final_fix_scope": "Reject request_id on non-targeted pause/resume controls only; valid UI/audio behavior unchanged",
+  "manual_basis": "user_reported; see user-confirmation.md and matrix",
+  "functional_scope_accepted": true,
+  "formal_per_attempt_evidence_archive_complete": false,
+  "quynh_independent_signoff": "not supplied; combined work reviewed and accepted by Toan as operator",
+  "literal_original_fault_hooks_verified": false,
+  "runtime_hard_crash_cleanup_guaranteed": false,
+  "real_social_collection_complete": false,
+  "knowledge_graph_rag_complete": false,
+  "unit_tests": {
+    "count": 220,
+    "failed": 0,
+    "basis": "fresh offline suite after fix"
+  },
+  "mock_tests": {
+    "passed": 20,
+    "total": 20,
+    "services": false
+  },
+  "week7_input_http": {
+    "passed": 6,
+    "total": 6,
+    "audio": false
+  },
+  "dry_runs": [
+    {
+      "name": "data-check.txt",
+      "exit_code": 0
+    },
+    {
+      "name": "quynh-week7-dry-run.json",
+      "exit_code": 0
+    },
+    {
+      "name": "week8-21-cases-dry-run.json",
+      "exit_code": 0
+    }
+  ],
+  "merged_ancestors": {
+    "87f5986": true,
+    "ffcc0d4": true,
+    "9bb79fe": true
+  },
+  "python_version": "3.12.16",
+  "hashes": {
+    "data/products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+    "data/store_policy.md": "1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656",
+    "tests/week7/expected_answers.csv": "ef703a3487ff8eedf6051a6506e60b8cd2a57163007abf91ae4204cc325e3350",
+    "tests/week8/acceptance_cases.csv": "0a2dd565707e2fb59fb7dde0ab33d03b232618826ab650fdf7f928d237f700a7",
+    "config.yaml": "92291180c49a9484523c21062d91bf795c931b06ed6d09340de785714814f07a"
+  },
+  "voice": "Viettel hn-leyen; user selected",
+  "avatar": "wav2lip256_avatar1; assets external/ignored",
+  "dedupe": "bounded in-memory per SID; no cross-restart guarantee",
+  "source_state": "simulated/replay only"
+}

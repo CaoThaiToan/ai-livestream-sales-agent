@@ -1,0 +1,48 @@
+test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) ... /home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py:44: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py:45: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = ''
+
+  test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='pause_intake') ... FAIL
+  test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='resume_intake') ... FAIL
+  test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='pause_processing') ... FAIL
+  test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='resume_processing') ... FAIL
+
+======================================================================
+FAIL: test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='pause_intake')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py", line 162, in test_pause_resume_rejects_request_id_without_changing_queue_flags
+    self.assertEqual(response.status, 400)
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='resume_intake')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py", line 162, in test_pause_resume_rejects_request_id_without_changing_queue_flags
+    self.assertEqual(response.status, 400)
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='pause_processing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py", line 162, in test_pause_resume_rejects_request_id_without_changing_queue_flags
+    self.assertEqual(response.status, 400)
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) (action='resume_processing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py", line 162, in test_pause_resume_rejects_request_id_without_changing_queue_flags
+    self.assertEqual(response.status, 400)
+AssertionError: 200 != 400
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=4)

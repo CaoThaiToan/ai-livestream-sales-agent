@@ -1,5 +1,11 @@
 # Kết quả tuần 8 của Quỳnh
 
+> Cập nhật 06/12: chốt nền tích hợp theo test mã + Toản xác nhận toàn bộ
+> hướng dẫn đạt, với E01/E02 là biến thể cấu hình. Xem
+> [kết luận cuối](../reports/week8/final-review-20261206/user-confirmation.md).
+> Chưa có số đo/clip từng lượt hoặc xác nhận riêng Quỳnh; giữ hồ sơ lịch
+> sử bên dưới, không đổi preparation thành kết quả tự quan sát.
+
 > Cập nhật tích hợp 04/12/2026: đã gộp cả hai nhánh Quỳnh vào backend tuần 8.
 > Báo cáo bên dưới là ảnh chụp ngày 02/12, không phải kết quả chạy trên bản mới.
 > Xem [trạng thái chung](week78_integration_status.md) và [hướng dẫn vận hành](week8_operator_guide.md).

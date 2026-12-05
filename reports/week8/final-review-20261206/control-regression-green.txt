@@ -1,0 +1,12 @@
+test_pause_resume_rejects_request_id_without_changing_queue_flags (tests.test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) ... /home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py:44: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week8/tests/test_comment_http.py:45: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = ''
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK

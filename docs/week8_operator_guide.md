@@ -10,6 +10,34 @@ mục tiêu cuối vẫn theo [yêu cầu đã làm rõ](output_requirements_cla
 
 ## 1. Toản mở server và avatar
 
+### Kiểm tra model/avatar trước khi khởi động
+
+Git không mang theo model/avatar đã tải. Worktree tuần 8 mới có thể chỉ có
+file giữ chỗ dù thư mục `models/` và `data/avatars/` tồn tại. Trên máy Toản,
+model/avatar thật đang ở `~/projects/ai-livestream-sales-agent`; tuần 7 và
+tuần 8 có thể cùng đọc bộ tài nguyên này qua liên kết, không cần tải lại.
+
+Kiểm tra:
+
+```bash
+cd ~/projects/ai-livestream-sales-agent-week8
+test -r models/wav2lip.pth && echo 'Model OK'
+test -r data/avatars/wav2lip256_avatar1/coords.pkl && echo 'Avatar OK'
+```
+
+Nếu chưa có liên kết và bản gốc vẫn còn đầy đủ, tạo một lần (không ghi đè
+đích có sẵn):
+
+```bash
+ln -s ~/projects/ai-livestream-sales-agent/models/wav2lip.pth models/wav2lip.pth
+ln -s ~/projects/ai-livestream-sales-agent/data/avatars/wav2lip256_avatar1 data/avatars/wav2lip256_avatar1
+```
+
+Liên kết này chỉ dùng trên máy có bộ model/avatar gốc. Máy khác cần tải hoặc
+chép tài nguyên theo hướng dẫn LiveTalking; không đưa model vào Git.
+
+### Nhập token và mở server
+
 Trong terminal trên máy Toản:
 
 ```bash
@@ -83,6 +111,10 @@ Token chỉ giữ trong trang hiện tại, bị xóa khi rời trang/ngắt k�
   tiếp để ép phát. Ghi lỗi và tạo lại phiên avatar theo mục 5.
 
 ## 4. Bộ câu hỏi của Quỳnh và ghi kết quả
+
+Lượt hướng dẫn tiếp ngày 05/12 sau các xác nhận của Toản:
+[11 câu nội dung còn thiếu, đầy queue, lỗi/khôi phục và chạy dài](../reports/week8/manual-20261205-01/manual-guide.md).
+Hồ sơ này ghi riêng xác nhận hội thoại với kết quả có mã lượt/log.
 
 Chạy các kiểm tra không gọi dịch vụ trước:
 
