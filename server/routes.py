@@ -305,6 +305,8 @@ async def api_comment_control(request):
         return _comment_error(400, "sessionid is invalid")
     if action not in COMMENT_CONTROL_ACTIONS:
         return _comment_error(400, "invalid_action")
+    if "request_id" in payload and action not in {"cancel_waiting", "stop_speaking"}:
+        return _comment_error(400, "request_id is only valid for targeted controls")
     if "request_id" in payload:
         if not isinstance(request_id, str) or not request_id.strip() or len(request_id) > 128:
             return _comment_error(400, "request_id is invalid")

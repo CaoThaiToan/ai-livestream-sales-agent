@@ -51,7 +51,7 @@ Phản hồi thành công có `code=0`, `data.status`, `data.request_id`, `data.
 
 ## GET /api/comments/{request_id}?sessionid=SID
 
-Trả `request_id`, `comment_id`, `status` và `error` chung nếu có; không trả lại text bình luận, câu trả lời LLM hoặc callback nội bộ. Không tìm thấy bản ghi/SID trả404. Áp dụng cùng quyền truy cập như POST. Kết quả theo phiên, có thể mất khi đóng phiên hoặc bị tỉa lịch sử.
+Trả `request_id`, `comment_id`, `status` và `error` chung nếu có. Từ bản tích hợp tuần 8, kết quả có thêm `answer`, `product_ids`, `agent_status` khi đã nhận phản hồi agent để người vận hành đối chiếu. Không trả lại text bình luận hoặc callback nội bộ qua endpoint này. Không tìm thấy bản ghi/SID trả404. Áp dụng cùng quyền truy cập như POST. Kết quả theo phiên, có thể mất khi đóng phiên hoặc bị tỉa lịch sử; lời đáp được lưu không chứng minh đã nghe đủ audio.
 
 `completed` là mốc server, không thay việc người nghe xác nhận nghe đủ. Thời điểm `server_audio_start` cũng không phải thời điểm tiếng đầu tới loa trình duyệt.
 

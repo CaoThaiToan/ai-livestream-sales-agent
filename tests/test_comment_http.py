@@ -152,6 +152,21 @@ class CommentHTTPTests(unittest.IsolatedAsyncioTestCase):
         }, headers={'Authorization': 'Bearer local-test-token'})
         self.assertEqual(invalid_action.status, 400)
 
+    async def test_pause_resume_rejects_request_id_without_changing_queue_flags(self):
+        for action in ('pause_intake', 'resume_intake', 'pause_processing', 'resume_processing'):
+            with self.subTest(action=action):
+                response = await self.client.post('/api/comment-controls', json={
+                    'sessionid': 'http-session', 'action': action,
+                    'request_id': 'unrelated-request',
+                })
+                self.assertEqual(response.status, 400)
+        response = await self.client.get('/api/comment-queue', params={
+            'sessionid': 'http-session',
+        })
+        data = (await response.json())['data']
+        self.assertFalse(data['intake_paused'])
+        self.assertFalse(data['processing_paused'])
+
     async def test_control_pause_preserves_duplicates_and_returns_stable_conflicts(self):
         self.app['comment_api_token'] = 'local-test-token'
         auth = {'Authorization': 'Bearer local-test-token'}
