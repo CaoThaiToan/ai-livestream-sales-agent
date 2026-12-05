@@ -29,6 +29,31 @@ def event(cid='http-1'):
 
 
 class CommentHTTPTests(unittest.IsolatedAsyncioTestCase):
+    async def test_native_source_auth_sid_and_duplicate_contract(self):
+        self.app['comment_api_token'] = 'local-test-token'
+        native = event() | {'source': 'tiktok'}
+        with patch('server.routes.get_session', side_effect=AssertionError('auth first')):
+            for headers in ({}, {'Authorization': 'Bearer wrong'}):
+                denied = await self.client.post('/api/comments', json=native, headers=headers)
+                self.assertEqual(denied.status, 401)
+        auth = {'Authorization': 'Bearer local-test-token'}
+        missing = await self.client.post('/api/comments', json=native | {'sessionid': 'missing'}, headers=auth)
+        self.assertEqual(missing.status, 404)
+        first = await self.client.post('/api/comments', json=native, headers=auth)
+        self.assertEqual(first.status, 202)
+        first_data = (await first.json())['data']
+        self.assertEqual(first_data['status'], 'accepted')
+        duplicate = await self.client.post('/api/comments', json=native, headers=auth)
+        self.assertEqual(duplicate.status, 200)
+        duplicate_data = (await duplicate.json())['data']
+        self.assertEqual(duplicate_data['status'], 'duplicate')
+        self.assertEqual(duplicate_data['request_id'], first_data['request_id'])
+        self.assertTrue(await asyncio.to_thread(self.called.wait, 1))
+        self.assertEqual(len(self.received), 1)
+        self.assertEqual(self.received[0]['_comment_source'], 'tiktok')
+        invalid = await self.client.post('/api/comments', json=native | {'source': 'facebook'}, headers=auth)
+        self.assertEqual(invalid.status, 400)
+
     async def asyncSetUp(self):
         self.received = []
         self.called = threading.Event()

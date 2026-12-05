@@ -18,8 +18,8 @@ from utils.request_timing import log_timing
 MAX_COMMENT_LENGTH = 500
 MAX_IDENTIFIER_LENGTH = 128
 QUEUE_SIZE = 10
-# No TikTok collector is connected yet; never label manually supplied data as live.
-ALLOWED_SOURCES = {"simulated", "replay"}
+# TikTok has a tested native adapter; the source label alone proves no live run.
+ALLOWED_SOURCES = {"simulated", "replay", "tiktok"}
 
 
 @dataclass

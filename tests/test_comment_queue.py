@@ -10,6 +10,8 @@ import numpy as np
 import soundfile as sf
 
 from avatars.base_avatar import BaseAvatar
+from collectors.contracts import CaptureEvent
+from collectors.normalize import canonicalize
 from llm import llm_response
 from server.comment_queue import CommentQueueManager
 from server.routes import api_comment, api_comment_status
@@ -33,6 +35,38 @@ class FakeAvatar:
 
 
 class CommentQueueTests(unittest.TestCase):
+    def test_native_source_is_isolated_by_sid_room_and_source_with_same_duplicate_contract(self):
+        manager = CommentQueueManager(processor=lambda *args: None)
+        self.addCleanup(manager.close)
+        manager.register_session("session-1", FakeAvatar(), start_worker=False)
+        manager.register_session("session-2", FakeAvatar(), start_worker=False)
+        native = canonicalize(CaptureEvent(
+            capture_id="capture-1", platform="tiktok", native_live_id="live-1",
+            native_comment_id="c1", raw_text=" Xin tư vấn chuột ",
+            received_at="2026-12-06T09:00:00+07:00", platform_created_at=None,
+            collector_version="tiktok-capture/1;TikTokLive/7.0.1"), "session-1")
+        first = manager.submit(native)
+        self.assertEqual(first["status"], "accepted")
+        duplicate = manager.submit(native)
+        self.assertEqual(duplicate["status"], "duplicate")
+        self.assertEqual(duplicate["request_id"], first["request_id"])
+        for change in ({"sessionid": "session-2"}, {"live_id": "other-room"},
+                       {"source": "simulated"}, {"source": "replay"}, {"comment_id": "new"}):
+            with self.subTest(change=change):
+                self.assertEqual(manager.submit({**native, **change})["status"], "accepted")
+        for change in ({"sessionid": "missing"}, {"source": "facebook"},
+                       {"source": "youtube"}, {"text": "x" * 501}, {"raw_text": "private"}):
+            with self.subTest(change=change):
+                self.assertEqual(manager.submit({**native, **change})["status"], "invalid")
+
+    def test_native_source_preserves_ten_waiter_limit(self):
+        manager = CommentQueueManager(processor=lambda *args: None)
+        self.addCleanup(manager.close)
+        manager.register_session("session-1", FakeAvatar(), start_worker=False)
+        for index in range(10):
+            self.assertEqual(manager.submit({**payload(str(index)), "source": "tiktok"})["status"], "accepted")
+        self.assertEqual(manager.submit({**payload("full"), "source": "tiktok"})["status"], "full")
+
     def test_accepts_comment_and_rejects_exact_duplicate(self):
         calls = []
         manager = CommentQueueManager(processor=lambda text, avatar, info: calls.append(text))

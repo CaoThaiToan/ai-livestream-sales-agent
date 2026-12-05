@@ -1,6 +1,6 @@
 # Hợp đồng bình luận tuần 7
 
-Ngày cập nhật: 01/12/2026. Phạm vi: nguồn mô phỏng có kiểm soát, avatar WebRTC/RTCPush, agent và dữ liệu tuần 5–6 hiện có. Không thay hợp đồng `answer/product_ids/status` của `answer_question()`.
+Ngày cập nhật: 06/12/2026 (bổ sung chuẩn hóa TikTok tuần 9). Phạm vi: nguồn mô phỏng có kiểm soát và adapter TikTok đã kiểm thử cục bộ, avatar WebRTC/RTCPush, agent và dữ liệu tuần 5–6 hiện có. Chưa xác minh nguồn TikTok đang LIVE/G1 hoặc nghiệm thu của Quỳnh. Không thay hợp đồng `answer/product_ids/status` của `answer_question()`.
 
 ## POST /api/comments
 
@@ -19,7 +19,7 @@ Hai dạng JSON được nhận:
 
 Hoặc wrapper **chỉ** có `sessionid` và `event`, trong đó `event` là một bản ghi nguyên gốc từ `data/mock_comments.json`. Adapter chỉ nhận `source=mock`, giữ `comment_id`, chuyển `message` thành `text`, đặt `source=simulated`, ghép `live_id` thành JSON compact `[platform,live_video_id]`. Ví dụ `['facebook','mock-live-01']` được mã hóa bằng JSON với dấu nháy kép, không phải chuỗi nối bằng dấu phân cách có thể va chạm.
 
-- Canonical có đúng sáu trường chuỗi, không nhận trường dư; các trường không được rỗng sau trim. `source` chỉ là `simulated` hoặc `replay`.
+- Canonical có đúng sáu trường chuỗi, không nhận trường dư; các trường không được rỗng sau trim. Runtime nhận `source=simulated`, `replay`, hoặc `tiktok`; chưa nhận nguồn `facebook`/`youtube`. Nhãn `tiktok` riêng lẻ không chứng minh dữ liệu LIVE.
 - `sessionid`, `live_id`, `comment_id` tối đa 128 ký tự sau chuẩn hóa; text 1–500 ký tự; timestamp tối đa 64 ký tự và phải có múi giờ ISO-8601.
 - Body tối đa 8192 byte, kể cả khi gửi theo chunk mà chưa biết Content-Length. JSON hỏng/quá sâu bị từ chối.
 - SID phải thuộc avatar đang hoạt động. Không tạo avatar/phiên mới bằng cách gửi bình luận.
@@ -38,6 +38,19 @@ Hoặc wrapper **chỉ** có `sessionid` và `event`, trong đó `event` là m�
 | 503 | Không có manager hoặc manager/phiên đã đóng; `unavailable` ở lỗi đăng ký |
 
 Phản hồi thành công có `code=0`, `data.status`, `data.request_id`, `data.comment_id`, `data.record_status`. Không suy `completed` từ HTTP202. Lỗi nhà cung cấp được chuyển thành lý do chung, không trả raw exception hoặc khóa cho người gửi.
+
+## Chuẩn hóa capture TikTok (tuần 9)
+
+`collectors.normalize.canonicalize(capture: CaptureEvent, sessionid: str) -> dict[str, str]` là hàm thuần, không POST và không sửa capture. Kết quả chỉ có `sessionid`, `source`, `live_id`, `comment_id`, `text`, `created_at`. `source` cố định `tiktok`; SID do operator cung cấp vẫn phải thuộc avatar đang hoạt động ở server. Capture riêng giữ `capture_id`, native IDs, `raw_text`, `received_at`, `platform_created_at`, `collector_version`, `timestamp_basis`, `platform_timestamp_raw`; không đưa các trường này qua API công khai.
+
+- Text chỉ NFC và trim đầu/cuối: giữ dấu, phủ định, hoa/thường, model, `299k` và khoảng trắng bên trong; áp dụng giới hạn 1–500 sau bước này. SID cũng NFC/trim, tối đa128 ký tự; không hash SID.
+- Native room/comment ID là chuỗi opaque: từ chối rỗng hoặc khoảng trắng đầu/cuối, không NFC/trim làm nhập hai identity. Chuỗi không quá128 ký tự được giữ nguyên, trừ namespace dành riêng `tiktok:v1:sha256:`. ID quá dài hoặc bắt đầu namespace đó được ánh xạ thành `tiktok:v1:sha256:<kind>:<hex>`, trong đó kind là `live` hoặc `comment`; hex là SHA256 của JSON compact UTF-8 `["tiktok","v1",kind,native_id]` (`ensure_ascii=False`). Không cắt cụt ID. Phân tách kind và xử lý namespace dành riêng tránh nhập ID thật với ID được hash.
+- `live_id` bắt nguồn từ native room, không phải handle/capture ID/thời điểm kết nối. Reconnect hoặc đổi collector version không đổi khóa. Cùng text với comment ID mới là lượt mới; cùng comment ID ở phòng khác là identity khác.
+- Dùng `platform_created_at` khi có, yêu cầu ISO-8601 có múi giờ; khi thiếu (`None`) dùng nguyên biểu diễn `received_at` có múi giờ sau trim. `timestamp_basis` trong capture phải khớp trường được chọn; không tự bịa provider time hoặc âm thầm thay timestamp provider không hợp lệ. Timestamp raw vẫn riêng trong capture.
+- `IdentityRegistry(max_entries=2000).observe(capture)` trả `new`, `duplicate`, hoặc `conflict` theo source/native-room/native-comment và fingerprint text NFC/trim. Không dùng capture ID/SID/version/thời gian nhận làm khóa, không xem thay đổi thời gian fallback khi reconnect là xung đột. Cùng identity khác text trả `conflict`, giữ fingerprint đầu tiên. Registry có lock và bộ nhớ hữu hạn; identity mới khi đầy ném `IdentityRegistryFull`, không tự xóa khóa cũ. Registry dùng riêng mỗi run và không chứng minh đã giao hàng.
+- Caller chuẩn hóa, observe và ghi kết quả vào evidence riêng **trước submit**; không submit conflict, dừng nhận identity mới khi registry đầy. Hàm thuần/registry không tự ghi file hoặc gọi mạng; dispatcher sẽ nối các bước này sau. Runtime vẫn giữ hợp đồng duplicate hiện có theo khóa, không so sánh lại text; pre-submit registry là nơi phát hiện conflict cho collector. Registry này tách biệt lịch sử queue theo SID, vốn vẫn hữu hạn và được tỉa như mô tả dưới đây.
+
+Wrapper fixture Quỳnh vẫn chỉ nhận `source=mock` và phát `simulated`. `scripts/replay_comments.py` và adapter replay canonical vẫn chỉ nhận `simulated`/`replay`; không đổi nhãn fixture thành `tiktok` để hợp thức hóa nguồn thật. Kiểm thử adapter/runtime cục bộ không thay thế đối chiếu native ID/text từ phòng thật hoặc nghiệm thu G1/Quỳnh.
 
 ## FIFO, chống trùng và vòng đời
 
@@ -59,4 +72,4 @@ Trả `request_id`, `comment_id`, `status` và `error` chung nếu có. Từ b�
 
 Ghim `edge-tts==7.4.2` trong môi trường riêng của tuần 7 để nhận biết kết nối đóng sớm và audio chưa hoàn chỉnh, kèm retry hữu hạn trước khi có audio. Thay đổi này bám theo sửa gốc #529 của dự án edge-tts, không phải cam kết chữa được dịch vụ bên ngoài. Nguồn: `https://github.com/rany2/edge-tts/pull/529` và release `https://github.com/rany2/edge-tts/releases/tag/7.4.2`, đã đối chiếu ngày01/12/2026.
 
-Giữ cấu hình giọng đã chọn; những lượt thử giọng thay thế phải ghi rõ giọng, phiên bản và kết quả riêng. Không tự đổi giọng hoặc phát lại toàn bộ comment khi TTS lỗi. Chưa có collector social, trang comment/operator, nút pause/cancel/stop hay nghiệm thu nghe tiếng trên hai thiết bị trong hợp đồng này; phần giao diện/điều khiển thuộc kế hoạch tuần 8 đã gửi trước triển khai.
+Giữ cấu hình giọng đã chọn; những lượt thử giọng thay thế phải ghi rõ giọng, phiên bản và kết quả riêng. Không tự đổi giọng hoặc phát lại toàn bộ comment khi TTS lỗi. Bản gốc tuần 7 chưa có collector social, trang comment/operator hay nút pause/cancel/stop; phần giao diện/điều khiển tuần 8 có hợp đồng riêng tại `docs/week8_operator_contract.md`. Bổ sung tuần 9 ở trên chỉ chứng minh chuẩn hóa/queue qua kiểm thử cục bộ; chưa chứng minh collector thu phòng thật, nghe tiếng trên hai thiết bị hoặc nghiệm thu Quỳnh.
