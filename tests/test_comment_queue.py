@@ -206,15 +206,15 @@ class CommentQueueTests(unittest.TestCase):
         finish_answer = threading.Event()
         delivered = []
 
-        def delayed_answer(*_):
+        def delayed_answer(*_, **kwargs):
             answer_started.set()
             finish_answer.wait(1)
-            return {"answer": "Câu trả lời", "product_ids": [], "status": "ok"}
+            return {"answer": "Câu trả lời", "product_ids": [], "status": "ok"}, {}
 
         avatar = FakeAvatar()
         avatar.put_msg_txt = lambda *args: delivered.append(args)
         cancellation = threading.Event()
-        with patch("llm.answer_question", side_effect=delayed_answer):
+        with patch('llm.answer_question_with_trace', side_effect=delayed_answer):
             thread = threading.Thread(
                 target=llm_response,
                 args=("Câu hỏi", avatar, {"_cancel_event": cancellation}),

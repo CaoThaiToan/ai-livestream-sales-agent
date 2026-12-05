@@ -256,9 +256,9 @@ class CommentHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.avatar.is_speaking = lambda: False
         auth = {'Authorization': 'Bearer local-test-token'}
 
-        with patch('llm.answer_question', return_value={
+        with patch('llm.answer_question_with_trace', return_value=({
             'status': 'ok', 'answer': 'Chuột M220 giá 299.000 đồng.', 'product_ids': ['M220'],
-        }):
+        }, {})):
             response = await self.client.post('/api/comments', json=event('answer'), headers=auth)
             self.assertEqual(response.status, 202)
             request_id = (await response.json())['data']['request_id']
@@ -387,17 +387,17 @@ class CommentHTTPTests(unittest.IsolatedAsyncioTestCase):
         started, release, delivered = (threading.Event() for _ in range(3))
         self.addCleanup(release.set)
         manual = []
-        def answer(*_):
+        def answer(*_, **kwargs):
             started.set()
             release.wait(2)
-            return {'status':'ok', 'answer':'Manual answer', 'product_ids':[]}
+            return {'status':'ok', 'answer':'Manual answer', 'product_ids':[]}, {}
         def put_msg(*args):
             manual.append(args)
             delivered.set()
         self.avatar.put_msg_txt = put_msg
         self.avatar.send_msg = lambda _: None
         self.app['llm_response'] = llm_response
-        with patch('llm.answer_question', side_effect=answer):
+        with patch('llm.answer_question_with_trace', side_effect=answer):
             response = await self.client.post('/human', json={
                 'sessionid':'http-session', 'type':'chat', 'text':'Manual question',
             })
@@ -431,9 +431,9 @@ class CommentHTTPTests(unittest.IsolatedAsyncioTestCase):
         manual, delivered = [], threading.Event()
         self.avatar.put_msg_txt = lambda *args: (manual.append(args), delivered.set())
         self.app['llm_response'] = llm_response
-        with patch('llm.answer_question', return_value={
+        with patch('llm.answer_question_with_trace', return_value=({
             'status':'error', 'answer':'Vui lòng thử lại.', 'product_ids':[],
-        }):
+        }, {})):
             response = await self.client.post('/human', json={
                 'sessionid':'http-session', 'type':'chat', 'text':'Manual question',
             })

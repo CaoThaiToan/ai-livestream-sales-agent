@@ -1,15 +1,16 @@
 import time
 from typing import TYPE_CHECKING
 
-from agent.service import answer_question
+from agent.service import answer_question_with_trace
 from utils.logger import logger
-from utils.request_timing import log_timing
+from utils.request_timing import log_timing, new_timing
 
 if TYPE_CHECKING:
     from avatars.base_avatar import BaseAvatar
 
 
-def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = {}):
+def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = None):
+    datainfo = datainfo if datainfo is not None else {}
     start = time.perf_counter()
     session_id = str(getattr(avatar_session, 'sessionid', 'livestream'))
     cancel_event = datainfo.get('_cancel_event')
@@ -26,14 +27,22 @@ def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = {}):
             try:
                 callback(reason)
             except Exception:
-                logger.exception('Sales agent speech error callback failed')
+                logger.warning('Sales agent speech error callback failed')
 
     if is_cancelled():
         return
 
     try:
         log_timing(datainfo, 'agent_start')
-        response = answer_question(session_id, message)
+        timing = datainfo.get('_timing') or new_timing()
+        origin_reference = {key: datainfo[source] for key, source in (
+            ('source', '_comment_source'), ('comment_id', '_comment_id'),
+            ('live_id', '_comment_live_id'), ('capture_reference', '_capture_reference'))
+            if isinstance(datainfo.get(source), str)}
+        response, _trace = answer_question_with_trace(
+            session_id, message, request_id=timing['request_id'],
+            origin_reference=origin_reference or None,
+        )
         answer = response.get('answer', '').strip()
         status = response.get('status', 'error')
         product_ids = response.get('product_ids', [])
@@ -63,7 +72,7 @@ def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = {}):
             report_error('empty agent answer', manual_error_callback)
     except Exception:
         log_timing(datainfo, 'agent_error', time.perf_counter() - start)
-        logger.exception('Sales agent response failed')
+        logger.error('Sales agent response failed')
         if callable(error_callback):
             report_error('agent exception', error_callback)
         elif not is_cancelled():

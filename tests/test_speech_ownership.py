@@ -76,7 +76,7 @@ class ManualSpeechBoundaryTests(unittest.TestCase):
         self.metadata = self.owner.begin('manual')
 
     def test_manual_empty_agent_answer_releases_ownership(self):
-        with patch('llm.answer_question', return_value={'status':'ok','answer':'  '}):
+        with patch('llm.answer_question_with_trace', return_value=({'status':'ok','answer':'  '}, {})):
             llm_response('question', SimpleNamespace(sessionid='s'), self.metadata)
         self.assertEqual(self.owner.pending_reason(), '')
         self.assertTrue(self.metadata['_cancel_event'].is_set())
@@ -85,7 +85,7 @@ class ManualSpeechBoundaryTests(unittest.TestCase):
         messages = []
         avatar = SimpleNamespace(sessionid='s', put_msg_txt=lambda *args:messages.append(args),
                                  send_msg=lambda _:None)
-        with patch('llm.answer_question', side_effect=RuntimeError('unavailable')):
+        with patch('llm.answer_question_with_trace', side_effect=RuntimeError('unavailable')):
             with self.assertLogs('utils.logger', level='ERROR'):
                 llm_response('question', avatar, self.metadata)
         self.assertEqual(len(messages), 1)

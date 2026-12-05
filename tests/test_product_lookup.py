@@ -89,8 +89,9 @@ class AgentLookupIntegrationTests(unittest.TestCase):
             llm_response("Delux M618 Mini còn hàng không?", avatar, {"case": "W5"})
 
         prompt = completion.call_args.kwargs["messages"][1]["content"]
-        self.assertIn('"SP003"', prompt)
-        self.assertNotIn('"SP001"', prompt)
+        context, _ = json.JSONDecoder().raw_decode(prompt.split('\n', 1)[1])
+        self.assertIn('"SP003"', context['baseline_context'])
+        self.assertNotIn('"SP001"', context['baseline_context'])
         self.assertEqual(avatar.messages, [(expected_answer, {"case": "W5"})])
 
     def test_response_with_unselected_product_returns_error(self):

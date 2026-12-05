@@ -49,9 +49,9 @@ class AgentSpeechTests(unittest.TestCase):
         delivered, failures = [], []
         avatar = SimpleNamespace(sessionid="s", put_msg_txt=lambda *a: delivered.append(a))
         metadata = {"_on_speech_error": failures.append}
-        with patch("llm.answer_question", return_value={
+        with patch('llm.answer_question_with_trace', return_value=({
             "status": "error", "answer": "Vui lòng thử lại.", "product_ids": [],
-        }):
+        }, {})):
             llm_response("question", avatar, metadata)
         self.assertEqual(delivered, [])
         self.assertEqual(len(failures), 1)
@@ -59,7 +59,7 @@ class AgentSpeechTests(unittest.TestCase):
     def test_comment_agent_exception_reports_failure_without_speaking_fallback(self):
         delivered, failures = [], []
         avatar = SimpleNamespace(sessionid="s", put_msg_txt=lambda *a: delivered.append(a))
-        with patch("llm.answer_question", side_effect=RuntimeError("offline")):
+        with patch('llm.answer_question_with_trace', side_effect=RuntimeError("offline")):
             llm_response("question", avatar, {"_on_speech_error": failures.append})
         self.assertEqual(delivered, [])
         self.assertEqual(len(failures), 1)
@@ -67,7 +67,7 @@ class AgentSpeechTests(unittest.TestCase):
     def test_comment_empty_answer_reports_failure(self):
         failures = []
         avatar = SimpleNamespace(sessionid="s", put_msg_txt=lambda *_: self.fail("empty speech"))
-        with patch("llm.answer_question", return_value={"status": "ok", "answer": "  "}):
+        with patch('llm.answer_question_with_trace', return_value=({"status": "ok", "answer": "  "}, {})):
             llm_response("question", avatar, {"_on_speech_error": failures.append})
         self.assertEqual(len(failures), 1)
 
@@ -75,14 +75,14 @@ class AgentSpeechTests(unittest.TestCase):
         cancellation = threading.Event()
         cancellation.set()
         started = []
-        with patch("llm.answer_question", side_effect=lambda *_: started.append(True)):
+        with patch('llm.answer_question_with_trace', side_effect=lambda *_, **kwargs: started.append(True)):
             llm_response("question", SimpleNamespace(), {"_cancel_event": cancellation})
         self.assertEqual(started, [])
 
     def test_legacy_agent_exception_still_speaks_fallback(self):
         delivered = []
         avatar = SimpleNamespace(sessionid="s", put_msg_txt=lambda *a: delivered.append(a))
-        with patch("llm.answer_question", side_effect=RuntimeError("offline")):
+        with patch('llm.answer_question_with_trace', side_effect=RuntimeError("offline")):
             llm_response("question", avatar, {"case": "legacy"})
         self.assertEqual(len(delivered), 1)
         self.assertEqual(delivered[0][1], {"case": "legacy"})
@@ -96,9 +96,9 @@ class AgentSpeechTests(unittest.TestCase):
         )
         manager = CommentQueueManager(audio_timeout=30)
         self.addCleanup(manager.close)
-        with patch("llm.answer_question", side_effect=[
-            {"status": "error", "answer": "Không thể trả lời."},
-            {"status": "ok", "answer": "Đã tiếp tục."},
+        with patch('llm.answer_question_with_trace', side_effect=[
+            ({"status": "error", "answer": "Không thể trả lời."}, {}),
+            ({"status": "ok", "answer": "Đã tiếp tục."}, {}),
         ]):
             manager.register_session("s", avatar)
             first = manager.submit(comment_payload("first"))

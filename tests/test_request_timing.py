@@ -63,9 +63,9 @@ class RequestTimingTests(unittest.IsolatedAsyncioTestCase):
                 return {'sessionid': 'demo', 'type': 'chat', 'text': 'M220 giá bao nhiêu?'}
 
         with patch('server.routes.get_session', return_value=avatar), patch(
-            'llm.answer_question', return_value={
+            'llm.answer_question_with_trace', return_value=({
                 'answer': 'Giá 299 nghìn đồng.', 'product_ids': ['SP001'], 'status': 'ok',
-            }
+            }, {})
         ):
             with self.assertLogs('utils.logger', level='INFO') as logs:
                 response = json.loads((await human(Request())).text)
@@ -159,9 +159,9 @@ class RequestTimingTests(unittest.IsolatedAsyncioTestCase):
         messages = []
         avatar = SimpleNamespace(sessionid='demo', put_msg_txt=lambda *args: messages.append(args))
         metadata = {'_timing': {'request_id': 'agent-failure', 'started_at': time.perf_counter()}}
-        with patch('llm.answer_question', return_value={
+        with patch('llm.answer_question_with_trace', return_value=({
             'answer': 'Vui lòng thử lại.', 'product_ids': [], 'status': 'error',
-        }):
+        }, {})):
             with self.assertLogs('utils.logger', level='INFO') as logs:
                 llm_response('M220 giá bao nhiêu?', avatar, metadata)
         output = '\n'.join(logs.output)
