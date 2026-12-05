@@ -1,0 +1,17 @@
+alias,entity_id,source_id,source_selector,notes
+Chuột không dây Silent Logitech M220,SP001,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP001""}",Exact simulated source name
+Chuột chơi game có dây Razer DeathAdder Essential,SP002,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP002""}",Exact simulated source name
+Chuột công thái học không dây Delux M618 Mini,SP003,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP003""}",Exact simulated source name
+Bàn phím cơ DareU EK87,SP004,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP004""}",Exact simulated source name
+Bàn phím không dây đa thiết bị Logitech K380,SP005,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP005""}",Exact simulated source name
+Bàn phím cơ không dây FL-Esports GP75,SP006,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP006""}",Exact simulated source name
+Tai nghe chụp tai gaming có dây Havit H2002D,SP007,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP007""}",Exact simulated source name
+Tai nghe không dây chống ồn Baseus Bowie M2+,SP008,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP008""}",Exact simulated source name
+Tai nghe chụp tai chống ồn Sony WH-CH720N,SP009,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP009""}",Exact simulated source name
+Webcam Full HD 1080P Rapoo C260,SP010,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP010""}",Exact simulated source name
+Giá đỡ laptop tản nhiệt hợp kim nhôm Orico LST-2A,SP011,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP011""}",Exact simulated source name
+Hub chuyển đổi USB-C 6 trong 1 Ugreen 70411,SP012,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP012""}",Exact simulated source name
+Hub chuyển đổi USB-C 4 cổng USB 3.0 Baseus Metal Gleam,SP013,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP013""}",Exact simulated source name
+Lót chuột cỡ lớn Gaming Speed 80x30cm,SP014,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP014""}",Exact simulated source name
+Đèn treo màn hình bảo vệ mắt Baseus i-wok 3,SP015,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP015""}",Exact simulated source name
+M220,SP001,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP001""}","Source name token, technical fixture"
