@@ -2,3 +2,6 @@
 # Native API/import smoke checked; G1 live acceptance requires an operator's target.
 TikTokLive==7.0.1
 TikTokLiveProto==0.2.2
+
+# Dispatcher HTTP client; isolated collector environment only.
+httpx==0.28.1

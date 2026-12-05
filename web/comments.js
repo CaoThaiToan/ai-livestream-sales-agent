@@ -98,6 +98,7 @@
     node.className = 'record';
     paragraph(node, labels[item.status] || 'Trạng thái chưa xác định', 'record-status');
     paragraph(node, `Lượt: ${item.request_id || '—'}`, 'identifier');
+    if (item.source) paragraph(node, `Nguồn: ${item.source === 'tiktok' ? 'TikTok' : item.source === 'simulated' ? 'simulated' : item.source}`, 'identifier');
     if (item.comment_id) paragraph(node, `Bình luận: ${item.comment_id}`, 'identifier');
     paragraph(node, item.text || 'Không có nội dung bình luận.');
     if (typeof item.answer === 'string') paragraph(node, `Trả lời: ${item.answer || 'Chưa có câu trả lời.'}`);

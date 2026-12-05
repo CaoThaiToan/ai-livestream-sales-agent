@@ -48,7 +48,8 @@ const buttons = el => el.children.flatMap(c => c.tagName==='button' ? [c] : butt
  requests[2].resolve({code:0,data:{status:'duplicate',request_id:'req-A',record_status:'waiting'}}); await replaying; await flush();
  // Post-send refresh renders markup as text and targets the exact waiting/active request.
  const snapshotRequest=requests[3]; assert.ok(snapshotRequest.url.startsWith('/api/comment-queue'));
- snapshotRequest.resolve(queue({active:{request_id:'active-1',status:'enqueued',text:'active'},waiting:[{request_id:'wait-1',status:'waiting',text:payload.text}],recent:[{request_id:'done-1',status:'completed',answer:'<script>bad</script>',product_ids:['p1']}]})); await flush();
+ snapshotRequest.resolve(queue({active:{request_id:'active-1',status:'enqueued',text:'active',source:'tiktok'},waiting:[{request_id:'wait-1',status:'waiting',text:payload.text}],recent:[{request_id:'done-1',status:'completed',answer:'<script>bad</script>',product_ids:['p1']}]})); await flush();
+ assert.match(allText(elements.active), /Nguồn: TikTok/);
  assert.match(allText(elements.active), /chuẩn bị phát audio/i);
  assert.match(allText(elements.active), /chưa quan sát âm thanh/);
  assert.ok(allText(elements.waiting).includes(payload.text));
