@@ -12,8 +12,8 @@ Không sửa bản tuần 7–8; không coi test offline là nghiệm thu LIVE/a
 | D3 | Retriever `995770a` + fix `3a38b26`, trace/agent `e8b245f` đã qua review;332 lượt/2skip. Dùng fixture kỹ thuật rõ nhãn | Chưa có graph được Quỳnh rà hoặc dịch vụ cấu hình | Mã đạt; chưa nghiệm thu đầu cuối |
 | D4/G4 | Dispatcher `ec48db0` + fix `ee0e404` qua review;368 lượt/2skip trước fix,37 kiểm thử dispatcher sau fix;24 native SDK tại môi trường riêng | Chờ nguồn thật qua queue, Gemini/Viettel và avatar đang chạy, người nghe đối chiếu | Mã đạt; chưa qua G4 |
 | D5 | Evaluator/receipt `0da117d` + fix `20093d3` đã qua review từng task; giữ full planned cohort và artifact allowlist | Quỳnh chưa chấm/giao K9/L9 cuối | Mã đạt; chờ nghiệm thu |
-| Final fix | `da78e3d`:396unit/394pass/2skip main+clone;25native;20mock;data15;graph/pins/dry-run10/UI | I1/I2/M1/M2/M3 fixed; Task8 review approved; scoped review còn chờ | Engineering only; chưa push/nghiệm thu |
-| D6–D7 | Task8 checkpoint mã `20093d3`:390unit/2skip,24native,20mock,data15,graph/dry-run10/UI; clone riêng tái lập code+graph | Hai soak/nghe12mẫu/rollback có tiếng/2demo/Quỳnh runbook chưa thực hiện | Bàn giao kỹ thuật; review cuối và nghiệm thu còn chờ |
+| Final fix | `da78e3d`:396unit/394pass/2skip main+clone;25native;20mock;data15;graph/pins/dry-run10/UI | I1/I2/M1/M2/M3 đã sửa và qua scoped review tại `e7d7066`; Task8 review approved | Mã đã qua review; nghiệm thu thực tế còn chờ |
+| D6–D7 | Task8 checkpoint mã `20093d3`:390unit/2skip,24native,20mock,data15,graph/dry-run10/UI; clone riêng tái lập code+graph | Hai soak/nghe12mẫu/rollback có tiếng/2demo/Quỳnh runbook chưa thực hiện | Bàn giao kỹ thuật đã qua review; nghiệm thu thực tế còn chờ |
 
 ## Phần được để lại theo yêu cầu Toản
 
@@ -53,4 +53,4 @@ của đồ án; không suy dữ liệu kho hàng của một chủ live khác.
 và [evidence index](../reports/week9/evidence_index.md) ghi mã/dirty/hash/lệnh thật.
 390 là checkpoint Task8 lịch sử (388pass +2skip). [Mốc sau review](../reports/week9/post-review-20261206/README.md) tại `da78e3d` có396lượt (394pass +2skip),25native. Không đổi log/hash/checkpoint cũ.
 Clone riêng chỉ chứng minh tái lập code, chưa nghe hay khôi phục nguồn thật.
-Task8 review đã chấp thuận. Whole-branch review đã tìm2Important/3Minor; sửa trong `da78e3d`, chờ scoped re-review của controller. Warning hygiene để lại rõ theo triage; chưa push/chưa chốt LIVE freeze. G1/G4/Quỳnh/K9L9/audio/soak/timing/demo vẫn chờ như trên.
+Task8 review và scoped re-review cuối đã chấp thuận. Cả 2 Important/3 Minor đã sửa trong `da78e3d`, được rà tại `e7d7066`; không còn lỗi chặn push nhánh kỹ thuật. Xem [kết luận review](../reports/week9/review_resolution_20261206.md). Warning hygiene để lại rõ theo triage; chưa chốt LIVE freeze. G1/G4/Quỳnh/K9L9/audio/soak/timing/demo vẫn chờ như trên. Gói Product ID tương lai có dấu `:` cần xử lý và kiểm thử trước khi tích hợp.

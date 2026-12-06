@@ -1,7 +1,7 @@
 # Week 10 handoff — engineering checkpoint, 2026-12-06
 
 Branch: `feature/week9-live-graph`. Current tested code: `da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b`.
-Task8 engineering review approved. Whole-branch review at698cfd6 found I1/I2/M1/M2/M3; all five are **fixed pending controller scoped review**. [New milestone](../reports/week9/post-review-20261206/README.md) records396run/394pass/2skip in main and separate clone,25native,20mock,data15,graph/exactpins/dryrun10/UI. [Current gate state](../reports/week9/post-review-20261206/acceptance_gates.json) keeps external acceptance pending. No push/main merge; this is not final Week9 acceptance or LIVE freeze. Task8 results below remain historical at20093d3.
+Task8 engineering review approved. Whole-branch review at698cfd6 found I1/I2/M1/M2/M3; all five are **fixed and approved by the final scoped re-review at e7d7066**. See [review resolution](../reports/week9/review_resolution_20261206.md). [New milestone](../reports/week9/post-review-20261206/README.md) records396run/394pass/2skip in main and separate clone,25native,20mock,data15,graph/exactpins/dryrun10/UI. [Pre-review gate snapshot](../reports/week9/post-review-20261206/acceptance_gates.json) keeps external acceptance pending; its historical review/push fields are retained. Engineering feature-branch push readiness is approved; no main merge; this is not final Week9 acceptance or LIVE freeze. Task8 results below remain historical at20093d3.
 
 ## What is implemented
 
@@ -25,9 +25,9 @@ Use the implemented [graph contract](week9_graph_contract.md),
 and [current operator guide](week9_operator_guide.md). Earlier Toản/Quỳnh plans
 remain dated plans rather than implementation records.
 
-## Fresh engineering results
+## Historical Task8 engineering results — tested code 20093d3
 
-At the tested commit the full suite ran **390 tests: 388 passed, 2 skipped** in
+At the historical Task8 tested commit `20093d3` the full suite ran **390 tests: 388 passed, 2 skipped** in
 the media interpreter; the isolated collector probe suite ran **24/24**, including
 the two native SDK checks. Mock **20/20**, simulated catalog validation **15**,
 technical graph build and exact-pin load, **10** replay payload dry-runs and the
@@ -85,4 +85,4 @@ remain operator work. Quỳnh's reviewed data, scoring, runbook trial and signof
 are requested deliverables, not completed contributions asserted here. Retain
 historical Week 7–8 confirmations with their original scope.
 
-The final fix wave `da78e3d` addressed rejected-candidate recommendation evidence, explicit feature negation, probe cleanup exit, string object-ID validation and exact10,000 receipt capacity. All are fixed pending scoped review; the service incomplete-evidence guard and public API remain intact. Original Task8 performed no production fixes and its evidence remains unchanged. SDK deprecations, HTTP and Task6 AppKey/slow-task/expected failure diagnostics are retained with attribution; final triage explicitly defers local warning hygiene. No measured LIVE/audio quality or improvement follows from these engineering checks.
+The final fix wave `da78e3d` addressed rejected-candidate recommendation evidence, explicit feature negation, probe cleanup exit, string object-ID validation and exact10,000 receipt capacity. All five are closed after final scoped re-review at `e7d7066`; the service incomplete-evidence guard and public API remain intact. Future Product IDs containing `:` require structured missing-fact association or equivalent hardening and regression tests before that pack is integrated; current technical products use SP IDs. Original Task8 performed no production fixes and its evidence remains unchanged. SDK deprecations, HTTP and Task6 AppKey/slow-task/expected failure diagnostics are retained with attribution; final triage explicitly defers local warning hygiene. No measured LIVE/audio quality or improvement follows from these engineering checks.

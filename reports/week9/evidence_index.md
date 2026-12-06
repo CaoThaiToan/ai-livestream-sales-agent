@@ -1,12 +1,12 @@
 # Week9 public evidence index — 2026-12-06
 
-Current tested code: `da78e3d`; [post-review milestone](post-review-20261206/README.md), [commands/exits/hashes](post-review-20261206/checks.json), [gate state](post-review-20261206/acceptance_gates.json). Task8 review approved; five whole-branch findings fixed pending scoped review. LIVE/audio freeze not accepted; no push. Original Task8 evidence below remains historical at `20093d3`. Paths below are included
+Current tested code: `da78e3d`; [post-review milestone](post-review-20261206/README.md), [commands/exits/hashes](post-review-20261206/checks.json), [gate state](post-review-20261206/acceptance_gates.json). Task8 review and the final scoped re-review approved; all five whole-branch findings addressed. [Final review resolution](review_resolution_20261206.md) records the engineering push verdict and remaining gates. LIVE/audio freeze not accepted; no main merge. Original Task8 evidence below remains historical at `20093d3`. Paths below are included
 in this documentation package. Private captures/receipts/video and ignored runtime
 graphs are not contained in a public clone; a hash is not public access to them.
 
 | Public path | Claim supported / limit |
 |---|---|
-| [Post-review fixes](post-review-20261206/README.md), [reproduction](post-review-20261206/reproduction.json), [graph](post-review-20261206/graph_identity.json), [source hashes](post-review-20261206/source_hashes.json) |396unit/2skip main+clone;25native;20mock;data15;graph/exactpins/dryrun10/UI; fixed pending scoped review, no external acceptance |
+| [Post-review fixes](post-review-20261206/README.md), [reproduction](post-review-20261206/reproduction.json), [graph](post-review-20261206/graph_identity.json), [source hashes](post-review-20261206/source_hashes.json) |396unit/2skip main+clone;25native;20mock;data15;graph/exactpins/dryrun10/UI; review approved separately at e7d7066; milestone files retain their pre-review snapshot, no external acceptance |
 | [D0 baseline](d0-baseline-20261206/unit-tests.txt) | Historical220-test baseline, not current count |
 | [D0 mock](d0-baseline-20261206/mock-tests.txt) | Historical mock execution only |
 | [D1 observation](d1-source-20261206-01/README.md), [summary](d1-source-20261206-01/summary.json), [normalization](d1-source-20261206-01/normalization-preview.json) |600s native receive-only9(6historical/3postconnection); safe aggregates and private capture hashes; G1 not_verified |
