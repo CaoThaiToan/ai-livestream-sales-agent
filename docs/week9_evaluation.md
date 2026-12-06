@@ -70,6 +70,8 @@ The native dispatcher owns actual live input. Task6's TikTok transport is unchan
 Only an explicit distinct content subset is accepted. Flow/error action prose is
 never sent as a question. Missing authorization/config, mismatched retrieval mode,
 invalid graph/source pins, and invalid subsets fail before provider execution.
+Only validated `graph.json` and `manifest.json` artifact files are snapshotted;
+unrelated neighboring files are excluded and symlinks/non-regular files rejected.
 Actual provider/model, generation, source/graph identity and code are recorded;
 credential values are not. Graph configuration uses the existing four
 `AGENT_GRAPH_*` pins. Each ordinary trace's returned receipt is retained privately,
@@ -110,6 +112,9 @@ python scripts/evaluate_week9.py --output-dir reports/week9/runs/comparison-uniq
 
 Pairing requires exact suite/question/rubric and source hashes, model/provider,
 generation, source/service modes, runtime settings and controlled question order.
+Comparisons retain the full union of declared planned cases, including jointly
+unrun cases, and expose planned/attempted/unattempted coverage for each side,
+paired-attempt coverage and incomplete counts for every assessment dimension.
 Pairs identify both attempt IDs and actual answer/evidence/trace fields. Different
 source/settings are unmatched with reasons. Missing reviews, blocked/not-run and
 unknown audio are incomplete, never fabricated improvements. Content, retrieval,

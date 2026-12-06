@@ -13,6 +13,7 @@ import math
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -118,9 +119,27 @@ def _service_config(args, settings, snapshots, cases):
             relative = source['path']
             snapshots['graph_sources/' + relative] = (root / relative).read_bytes()
         artifact = Path(os.environ['AGENT_GRAPH_ARTIFACT_DIR'])
-        for path in sorted(artifact.iterdir()):
-            if path.is_file():
-                snapshots['graph_artifact/' + str(path.relative_to(artifact))] = path.read_bytes()
+        # The graph loader validates exactly these files. Neighboring exports or
+        # credentials are not evidence; never enumerate or follow file symlinks.
+        directory_fd = os.open(artifact, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            artifact_bytes = {}
+            for name in ('graph.json', 'manifest.json'):
+                fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory_fd)
+                with os.fdopen(fd, 'rb') as handle:
+                    if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+                        raise ValueError('graph artifact must be a regular file')
+                    artifact_bytes[name] = handle.read()
+        finally:
+            os.close(directory_fd)
+        if digest(artifact_bytes['graph.json']) != graph.graph_version:
+            raise ValueError('graph artifact changed after validation')
+        from agent.knowledge_sources import strict_json
+        expected_manifest = json.loads(json.dumps(
+            {key: value for key, value in graph.manifest.items() if key != 'load_source_observations'}, default=dict))
+        if strict_json(artifact_bytes['manifest.json'].decode('utf-8')) != expected_manifest:
+            raise ValueError('graph manifest changed after validation')
+        snapshots.update({'graph_artifact/' + name: raw for name, raw in artifact_bytes.items()})
     return service
 
 

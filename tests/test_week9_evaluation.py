@@ -112,12 +112,14 @@ class EvaluationTests(unittest.TestCase):
         candidate['groups'][candidate['pinned_group']]['prompt_identity'] = 'changed'
         compared = ev.compare_runs(baseline, [before], candidate, [after])
         self.assertEqual(compared['attribution'], 'whole_system_before_after')
-        self.assertEqual(compared['pairs'][0]['content'], 'improved')
-        self.assertEqual(compared['pairs'][0]['audio'], 'incomplete')
-        self.assertEqual(compared['pairs'][0]['baseline_attempt_id'], 'before')
+        pair = next(p for p in compared['pairs'] if p['case'] == 'week8:P01')
+        self.assertEqual(pair['content'], 'improved')
+        self.assertEqual(pair['audio'], 'incomplete')
+        self.assertEqual(pair['baseline_attempt_id'], 'before')
         candidate['groups'][candidate['pinned_group']]['model'] = 'different'
         compared = ev.compare_runs(baseline, [before], candidate, [after])
-        self.assertEqual(compared['pairs'][0]['comparability'], 'unmatched')
+        pair = next(p for p in compared['pairs'] if p['case'] == 'week8:P01')
+        self.assertEqual(pair['comparability'], 'unmatched')
 
     def test_service_authorization_fails_before_output_or_dispatch(self):
         ev = self.api()
@@ -231,3 +233,74 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(ev.main(['--output-dir', str(target), '--import-run', str(self.output)]), 0)
         summary = json.loads((target / 'summary.json').read_text())
         self.assertEqual(summary['groups'][json.loads((target / 'manifest.json').read_text())['pinned_group']]['latest']['n_attempted'], 0)
+
+    def test_comparison_keeps_declared_planned_cases_when_only_one_case_attempted(self):
+        ev = self.api()
+        manifest, rows = self.prepared()
+        before = self.attempted(rows[0], 'before', 'fail')
+        after = self.attempted(rows[0], 'after', 'pass')
+        compared = ev.compare_runs(manifest, [before], manifest, [after])
+        self.assertEqual(len(compared['pairs']), 30)
+        selected = {p['case']: p for p in compared['pairs']}
+        self.assertEqual(selected['week8:P01']['content'], 'improved')
+        for case, pair in selected.items():
+            if case != 'week8:P01':
+                self.assertEqual(pair['comparability'], 'unmatched')
+                self.assertIn('missing_attempt', pair['reasons'])
+                self.assertEqual(pair['content'], 'incomplete')
+                self.assertIsNone(pair['baseline_attempt_id'])
+                self.assertIsNone(pair['candidate_attempt_id'])
+        self.assertEqual(compared['coverage']['n_planned'], 30)
+        self.assertEqual(compared['coverage']['baseline'], dict(n_planned=30, n_attempted=1, n_unattempted=29))
+        self.assertEqual(compared['coverage']['candidate'], dict(n_planned=30, n_attempted=1, n_unattempted=29))
+        self.assertEqual(compared['coverage']['n_both_attempted'], 1)
+        self.assertEqual(compared['coverage']['n_missing_attempt'], 29)
+        self.assertEqual(compared['coverage']['incomplete']['content'], 29)
+
+    def test_comparison_of_unrun_runs_exposes_all_cases_as_incomplete(self):
+        ev = self.api()
+        manifest, rows = self.prepared()
+        compared = ev.compare_runs(manifest, rows, manifest, rows)
+        self.assertEqual(len(compared['pairs']), 30)
+        self.assertEqual(compared['coverage']['n_planned'], 30)
+        self.assertEqual(compared['coverage']['n_both_attempted'], 0)
+        self.assertEqual(compared['coverage']['n_missing_attempt'], 30)
+        for dimension in ('content', 'flow', 'retrieval', 'audio'):
+            self.assertEqual(compared['counts'][dimension], {'incomplete': 30})
+            self.assertEqual(compared['coverage']['incomplete'][dimension], 30)
+
+    def test_graph_artifact_snapshot_excludes_unrelated_files_and_symlink_neighbors(self):
+        ev = self.api()
+        import shutil
+        from agent.knowledge_graph import build_graph
+        source = self.output.parent / 'source'
+        shutil.copytree(ROOT / 'tests/fixtures/week9/technical_fixture', source)
+        graph = build_graph(source, self.output.parent / 'graphs', profile='current_catalog')
+        artifact = self.output.parent / 'graphs' / graph.graph_version
+        (artifact / 'operator-token.txt').write_text('PRIVATE-NEIGHBOR-NOT-EVIDENCE')
+        secret = self.output.parent / 'private-export'
+        secret.write_text('PRIVATE-SYMLINK-TARGET-NOT-EVIDENCE')
+        (artifact / 'export.json').symlink_to(secret)
+        args = ev.argparse.Namespace(allow_paid_services=True, sid='technical', case=['P01'], observations=None,
+                                    import_run=None, interval=1, retrieval_mode='graph')
+        snapshots = {}
+        with patch.dict(os.environ, dict(AGENT_RETRIEVAL_MODE='graph', AGENT_GRAPH_SOURCE_ROOT=str(source),
+                                         AGENT_GRAPH_ARTIFACT_DIR=str(artifact)), clear=True), \
+                patch('agent.service._provider_config', return_value=('gemini', 'fixture-model', 'fixture-key', None)), \
+                patch('agent.service._runtime_graph', return_value=graph):
+            ev._service_config(args, {}, snapshots, {'week8:P01': {'role': 'content'}})
+        artifacts = {k: v for k, v in snapshots.items() if k.startswith('graph_artifact/')}
+        self.assertEqual(set(artifacts), {'graph_artifact/graph.json', 'graph_artifact/manifest.json'})
+        self.assertNotIn(b'PRIVATE-NEIGHBOR-NOT-EVIDENCE', b''.join(snapshots.values()))
+        self.assertNotIn(b'PRIVATE-SYMLINK-TARGET-NOT-EVIDENCE', b''.join(snapshots.values()))
+        # Even allowlisted names must be regular files, never followed symlinks.
+        original = artifact / 'graph.json'
+        outside = self.output.parent / 'graph-copy.json'
+        outside.write_bytes(original.read_bytes())
+        original.unlink()
+        original.symlink_to(outside)
+        with patch.dict(os.environ, dict(AGENT_RETRIEVAL_MODE='graph', AGENT_GRAPH_SOURCE_ROOT=str(source),
+                                         AGENT_GRAPH_ARTIFACT_DIR=str(artifact)), clear=True), \
+                patch('agent.service._provider_config', return_value=('gemini', 'fixture-model', 'fixture-key', None)), \
+                patch('agent.service._runtime_graph', return_value=graph), self.assertRaises((OSError, ValueError)):
+            ev._service_config(args, {}, {}, {'week8:P01': {'role': 'content'}})

@@ -170,7 +170,8 @@ def compare_runs(bm, br, cm, cr):
         return selected
     before, after = latest(bm, br), latest(cm, cr)
     pairs = []
-    for key in sorted(set(before) | set(after)):
+    cohort = set(bm['cases']) | set(cm['cases'])
+    for key in sorted(cohort):
         b, c = before.get(key), after.get(key)
         reasons = list(mismatch)
         if not b or not c:
@@ -189,6 +190,15 @@ def compare_runs(bm, br, cm, cr):
             pair[dim] = ('incomplete' if reasons or bv not in {'pass', 'fail'} or cv not in {'pass', 'fail'} else
                          'improved' if (bv, cv) == ('fail', 'pass') else 'regressed' if (bv, cv) == ('pass', 'fail') else 'unchanged_' + bv)
         pairs.append(pair)
+    counts = {d: dict(Counter(p[d] for p in pairs)) for d in (*DIMENSIONS, 'audio')}
+    coverage = dict(n_planned=len(cohort),
+                    baseline=dict(n_planned=len(bm['cases']), n_attempted=len(before),
+                                  n_unattempted=len(bm['cases'])-len(before)),
+                    candidate=dict(n_planned=len(cm['cases']), n_attempted=len(after),
+                                   n_unattempted=len(cm['cases'])-len(after)),
+                    n_both_attempted=len(set(before) & set(after)),
+                    n_missing_attempt=len(cohort - (set(before) & set(after))),
+                    incomplete={d: counts[d].get('incomplete', 0) for d in counts})
     # Graph-only attribution is deliberately conservative: code changes may alter any component.
     return dict(attribution='whole_system_before_after', changed_components=changes, pairs=pairs,
-                counts={d: dict(Counter(p[d] for p in pairs)) for d in (*DIMENSIONS, 'audio')})
+                counts=counts, coverage=coverage)
