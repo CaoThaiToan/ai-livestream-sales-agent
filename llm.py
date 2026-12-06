@@ -2,6 +2,7 @@ import time
 from typing import TYPE_CHECKING
 
 from agent.service import answer_question_with_trace
+from agent.trace import retain_acceptance_receipt
 from utils.logger import logger
 from utils.request_timing import log_timing, new_timing
 
@@ -43,6 +44,9 @@ def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = None):
             session_id, message, request_id=timing['request_id'],
             origin_reference=origin_reference or None,
         )
+        # Opt-in private capture occurs before callbacks/TTS; never attach raw trace
+        # or receipt fields to speech metadata or public comment records.
+        retain_acceptance_receipt(_trace)
         answer = response.get('answer', '').strip()
         status = response.get('status', 'error')
         product_ids = response.get('product_ids', [])

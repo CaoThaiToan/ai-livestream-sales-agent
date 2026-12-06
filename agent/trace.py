@@ -74,3 +74,62 @@ def write_trace(trace, directory=None, *, max_bytes=MAX_BYTES):
     finally:
         if acquired:
             _LOCK.release()
+
+
+def retain_acceptance_receipt(trace):
+    """Opt-in exclusive private receipt of an already finished ordinary write.
+
+    AGENT_ACCEPTANCE_RECEIPT_DIR is local operator configuration, never a request
+    field. These files do not rotate: a full directory refuses new receipts with
+    an honest failure. Each payload attests the *prior* trace write only; it makes
+    no assertion about the future persistence of its own bytes. A false return
+    means acceptance evidence retention failed, even if bytes survived an fsync
+    failure. Speech callbacks and lifecycle must continue independently.
+    """
+    directory = os.getenv('AGENT_ACCEPTANCE_RECEIPT_DIR')
+    if not directory:
+        return False
+    acquired = False
+    try:
+        import hashlib
+        request_id = trace['request_id']
+        if not isinstance(request_id, str) or not 1 <= len(request_id) <= 128:
+            raise ValueError('Invalid receipt identity')
+        payload = (json.dumps({'receipt_kind': 'prior_trace_write_receipt', 'trace': trace},
+                              ensure_ascii=False, sort_keys=True, allow_nan=False) + '\n').encode()
+        if len(payload) > MAX_BYTES:
+            raise ValueError('Receipt exceeds bound')
+        directory = Path(directory)
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        info = directory.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) & 0o077:
+            raise ValueError('Unsafe receipt directory')
+        acquired = _LOCK.acquire(timeout=0.25)
+        if not acquired:
+            raise BlockingIOError('Receipt sink busy')
+        lock = _private_fd(directory / '.receipt-lock', os.O_WRONLY | os.O_CREAT)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            # Explicit capacity failure preserves all earlier evidence, never FIFO eviction.
+            if sum(1 for _ in directory.iterdir()) >= 10002:
+                raise ValueError('Receipt capacity exhausted')
+            name = hashlib.sha256(request_id.encode()).hexdigest() + '.json'
+            fd = _private_fd(directory / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL)
+            with os.fdopen(fd, 'wb') as handle:
+                handle.write(payload)
+                handle.flush()
+                os.fsync(handle.fileno())
+            dfd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
+        finally:
+            os.close(lock)
+        return True
+    except Exception:
+        logger.warning('Private acceptance receipt retention failed; acceptance evidence unavailable')
+        return False
+    finally:
+        if acquired:
+            _LOCK.release()

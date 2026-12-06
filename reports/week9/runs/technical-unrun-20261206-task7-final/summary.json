@@ -1,0 +1,338 @@
+{
+  "audio_note": "completed/HTTP/server end is never independent full audio evidence",
+  "groups": {
+    "4926594e20b16c35c38ccd9478cb80ad2086f5c98d08faddf79b3f5d87b4c002": {
+      "all_attempts": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "content": {
+          "denominator": 0,
+          "failed": 0,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "all_attempts within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "attempts"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "all_attempts within exact version/settings group",
+          "unit": "attempts"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 30,
+        "n_planned": 30,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      },
+      "first": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "content": {
+          "denominator": 0,
+          "failed": 0,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "first within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "unique_cases"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "first within exact version/settings group",
+          "unit": "unique_cases"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 30,
+        "n_planned": 30,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      },
+      "latest": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "content": {
+          "denominator": 0,
+          "failed": 0,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "latest within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "unique_cases"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "latest within exact version/settings group",
+          "unit": "unique_cases"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 30,
+        "n_planned": 30,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      },
+      "resolved_settings": {
+        "code": {
+          "commit": "ee0e404984f0d17230dffd78bca1a2c5579105db",
+          "diff_sha256": "5579e1e92aa50551393e139619e17905729a692d287d0e75220bd5f6fb479902",
+          "dirty": true,
+          "source_sha256": {
+            "code/agent/__init__.py": "c3c53279ea7c56c8cb7c8f2ff17d849a67341635a2a2c09fcc36256b3a226eee",
+            "code/agent/catalog.py": "ea216088e9d8386a0828554c6635d281ac100715844efbfba82108a003b145dc",
+            "code/agent/cli.py": "c34a7c05d5a0cda93528f297db24c1251382394e9ed780ba276f579c2ac6990e",
+            "code/agent/graph_retriever.py": "be25d08969bd0ff1eccb1ddcf202f5131f41ebfb78d988a4c0d1f4c2f0432b9e",
+            "code/agent/knowledge_graph.py": "c5fc98c44ca7028604df30d94075375cd3187e1ffa669924a56381343dd01fa6",
+            "code/agent/knowledge_sources.py": "63ab32e20a20eab4b6d5751a806a85421f217a4480d76e7aaba3bf9a1d400d69",
+            "code/agent/policy_rules.py": "b153cab77cda2298449d5a6c64960a39d562eefae756e8aeee9d8611f37e30a3",
+            "code/agent/prompts.py": "0dace58110e5db9673758de2e08eca20b024fbf81254e94a9314aae44efa84c7",
+            "code/agent/query.py": "3662bfafe9f1c1e32149bec3f43148aedfaddd3a9c67e6421abb25ef68ea0f2e",
+            "code/agent/retrieval.py": "8032ed8991e45227b238bfceb30c0aafe763c11f018ce611434999c2c6be7acf",
+            "code/agent/service.py": "b12e0c1131f59616d1e0dc53ac464c6b7247930d67172b08320cb9d1f1ec0183",
+            "code/agent/trace.py": "3fe9d96809fc6537489387c0fabf02d0f83d3316fd1c13b36fb12ce200979996",
+            "code/config.yaml": "92291180c49a9484523c21062d91bf795c931b06ed6d09340de785714814f07a",
+            "code/llm.py": "3f354e8726a399ce66bf627c5f64b697b390124a595773186e2cc8416ff8b604",
+            "code/scripts/evaluate_week9.py": "39db35204b121c5261bbdc4ff4cb570ff0c326e3017fd4f49f8cfcd265e9b527",
+            "code/scripts/prepare_week78_acceptance.py": "fda1943c3f8ad017446eb6531221502ba0cd05607c9ae11a11e6a4331ff90d58",
+            "code/scripts/week9_records.py": "25b9154ea3e9df2559617a6d49b1a297a3ddec87190d04669d8ab3177ac28d43",
+            "code/working-tree.diff": "5579e1e92aa50551393e139619e17905729a692d287d0e75220bd5f6fb479902"
+          }
+        },
+        "context_identity": "3a3709f8525d956776ef28fd3a850da265342c5c166255f06cd42f3e870cea77",
+        "error_logic_identity": "b12e0c1131f59616d1e0dc53ac464c6b7247930d67172b08320cb9d1f1ec0183",
+        "generation": {
+          "temperature": 0.2
+        },
+        "graph_identity": null,
+        "input_mode": "simulated",
+        "model": "unconfigured",
+        "origin_platform": "simulated",
+        "prompt_identity": "0dace58110e5db9673758de2e08eca20b024fbf81254e94a9314aae44efa84c7",
+        "provider": "unconfigured",
+        "provider_endpoint_identity": null,
+        "question_order": "suite_order",
+        "retrieval_mode": "json_baseline",
+        "runtime": {
+          "config_sha256": "92291180c49a9484523c21062d91bf795c931b06ed6d09340de785714814f07a",
+          "invoked": false,
+          "scope": "direct_agent_or_offline_no_media_runtime"
+        },
+        "service_mode": "mock",
+        "session_policy": "stateless_agent_no_conversation_history",
+        "source_hashes": {
+          "data/products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+          "data/store_policy.md": "1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656"
+        },
+        "speech_scope": "text_only"
+      },
+      "retests": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "content": {
+          "denominator": 0,
+          "failed": 0,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "retests within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "attempts"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "retests within exact version/settings group",
+          "unit": "attempts"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 30,
+        "n_planned": 30,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      }
+    }
+  },
+  "legacy_observations": 0,
+  "schema_version": "week9-summary-v1",
+  "suites": {
+    "knowledge": {
+      "availability": "unavailable",
+      "case_count": null,
+      "content_count": null,
+      "path": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/week9/knowledge_cases.csv",
+      "reason": "Quynh locked definitions/golds not supplied; acceptance pending"
+    },
+    "live": {
+      "availability": "unavailable",
+      "case_count": null,
+      "content_count": null,
+      "path": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/week9/live_cases.csv",
+      "reason": "Quynh locked definitions/golds not supplied; acceptance pending"
+    },
+    "week8": {
+      "availability": "loaded",
+      "behavior_count": 9,
+      "case_count": 30,
+      "content_count": 21,
+      "path": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/week8/acceptance_cases.csv",
+      "sha256": "0a2dd565707e2fb59fb7dde0ab33d03b232618826ab650fdf7f928d237f700a7"
+    }
+  }
+}
