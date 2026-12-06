@@ -1,5 +1,19 @@
 # Week 9 checkpoint manifest — 2026-12-06
 
+**Current status: ENGINEERING FIXES PENDING SCOPED REVIEW; LIVE freeze NOT ACCEPTED.**
+Task8 review approved. Whole-branch review completed at698cfd6; I1/I2/M1/M2/M3 fixed in `da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b`, controller scoped re-review pending. No push/main merge.
+
+| Current identity | Value / boundary |
+|---|---|
+| Tested code | `da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b` |
+| Fresh verification |396run/394pass/2skip main+clone;25native;20mock;data15;graph/exactpins/dryrun10/UI |
+| Evidence |[post-review milestone](post-review-20261206/README.md),[commands/log hashes](post-review-20261206/checks.json),[reproduction](post-review-20261206/reproduction.json) |
+| Graph |Same graph/version `efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957`;[new manifest](post-review-20261206/graph_manifest.json),[identity](post-review-20261206/graph_identity.json) |
+| Current gates |[acceptance_gates.json](post-review-20261206/acceptance_gates.json); external gates remain pending/not_run |
+| Warning triage |SDK/AppKey/slow-task/expected negative-path diagnostics retained; local cleanup explicitly deferred, no global suppression/upgrades |
+
+## Historical Task8 checkpoint (original recorded state; retained)
+
 **Status: ENGINEERING CHECKPOINT ONLY; final LIVE freeze NOT ACCEPTED.**
 Task 8 task review: **PENDING**. Whole-branch review/final minor triage:
 **PENDING**. Push: **not performed**. No main merge. Gate status is in

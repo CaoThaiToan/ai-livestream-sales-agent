@@ -1,0 +1,10 @@
+{
+  "log_hashes_verified": 17,
+  "focused_log_hashes_verified": 10,
+  "source_hashes_verified": 263,
+  "markdown_links_verified": 95,
+  "artifact_hashes": 38,
+  "public_boundary": "test-only logs and hashes; no private captures, .env, secrets or asset copies",
+  "code_commit": "da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b",
+  "historical_evidence_unchanged": true
+}

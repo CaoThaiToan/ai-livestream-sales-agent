@@ -1,10 +1,7 @@
 # Week 10 handoff — engineering checkpoint, 2026-12-06
 
-Branch: `feature/week9-live-graph`. Tested code: `20093d338666823b261c7aba6b4ac00e298bd062`.
-Task 8 documentation commit is a later commit; find it with
-`git log --oneline -- docs/week10_handoff.md`. This checkpoint is not final
-Week 9 acceptance or a LIVE freeze. Task 8 review and whole-branch review remain
-**PENDING**; no push or main merge was performed for this handoff.
+Branch: `feature/week9-live-graph`. Current tested code: `da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b`.
+Task8 engineering review approved. Whole-branch review at698cfd6 found I1/I2/M1/M2/M3; all five are **fixed pending controller scoped review**. [New milestone](../reports/week9/post-review-20261206/README.md) records396run/394pass/2skip in main and separate clone,25native,20mock,data15,graph/exactpins/dryrun10/UI. [Current gate state](../reports/week9/post-review-20261206/acceptance_gates.json) keeps external acceptance pending. No push/main merge; this is not final Week9 acceptance or LIVE freeze. Task8 results below remain historical at20093d3.
 
 ## What is implemented
 
@@ -70,7 +67,7 @@ unverified. Both 20–30 minute soaks, 12 short-sentence timing measurements,
 controlled recovery with audio, Quỳnh's fresh-session runbook trial, audible
 Week 9 rollback, and two 5–7 minute demos (second after restart, video with sound)
 remain **not_run**. Follow the remaining sequence in the operator guide and
-[gate records](../reports/week9/task8-checkpoint-20261206/acceptance_gates.json).
+[current gate records](../reports/week9/post-review-20261206/acceptance_gates.json).
 
 Week 10 can cite the engineering architecture, technical fixture method,
 source/provenance validation, test coverage and limitations now. Measured
@@ -88,8 +85,4 @@ remain operator work. Quỳnh's reviewed data, scoring, runbook trial and signof
 are requested deliverables, not completed contributions asserted here. Retain
 historical Week 7–8 confirmations with their original scope.
 
-Open minors remain final triage: probe can exit 0 with failed cleanup; literal
-`object_id=false` exact type gap; receipt capacity can reach 10,001 versus the
-documented 10,000; SDK deprecations and test diagnostics, including Task 6 AppKey
-and slow-task messages. No production fixes were made in Task 8. A later code
-change requires a new tested-code milestone and relevant retesting before freeze.
+The final fix wave `da78e3d` addressed rejected-candidate recommendation evidence, explicit feature negation, probe cleanup exit, string object-ID validation and exact10,000 receipt capacity. All are fixed pending scoped review; the service incomplete-evidence guard and public API remain intact. Original Task8 performed no production fixes and its evidence remains unchanged. SDK deprecations, HTTP and Task6 AppKey/slow-task/expected failure diagnostics are retained with attribution; final triage explicitly defers local warning hygiene. No measured LIVE/audio quality or improvement follows from these engineering checks.

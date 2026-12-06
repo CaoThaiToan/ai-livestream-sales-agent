@@ -1,0 +1,49 @@
+test_alias_and_named_sold_out_remain_available (test_graph_retriever.GraphRetrieverTests.test_alias_and_named_sold_out_remain_available) ... ok
+test_broken_edge_reference_is_error_without_context_success (test_graph_retriever.GraphRetrieverTests.test_broken_edge_reference_is_error_without_context_success) ... ok
+test_budget_boundaries_keep_all_matches_and_rejection_evidence (test_graph_retriever.GraphRetrieverTests.test_budget_boundaries_keep_all_matches_and_rejection_evidence) ... ok
+test_comparison_explicit_category_or_requirement_overrides_inheritance (test_graph_retriever.GraphRetrieverTests.test_comparison_explicit_category_or_requirement_overrides_inheritance) ... ok
+test_comparison_inherits_feature_use_case_and_unknown_attributes (test_graph_retriever.GraphRetrieverTests.test_comparison_inherits_feature_use_case_and_unknown_attributes) ... ok
+test_context_is_request_scoped_and_immutable (test_graph_retriever.GraphRetrieverTests.test_context_is_request_scoped_and_immutable) ... ok
+test_context_stores_evidence_once_and_keeps_subquery_references (test_graph_retriever.GraphRetrieverTests.test_context_stores_evidence_once_and_keeps_subquery_references) ... ok
+test_different_category_budgets_keep_local_scope (test_graph_retriever.GraphRetrieverTests.test_different_category_budgets_keep_local_scope) ... ok
+test_feature_and_use_case_require_relation_evidence (test_graph_retriever.GraphRetrieverTests.test_feature_and_use_case_require_relation_evidence) ... ok
+test_generic_missing_price_is_distinct_from_no_matches (test_graph_retriever.GraphRetrieverTests.test_generic_missing_price_is_distinct_from_no_matches) ... ok
+test_graph_category_index_drives_results (test_graph_retriever.GraphRetrieverTests.test_graph_category_index_drives_results) ... ok
+test_known_alias_does_not_hide_unknown_model (test_graph_retriever.GraphRetrieverTests.test_known_alias_does_not_hide_unknown_model) ... ok
+test_legacy_named_specification_questions_remain_factual (test_graph_retriever.GraphRetrieverTests.test_legacy_named_specification_questions_remain_factual) ... ok
+test_missing_color_is_unknown_not_negative_or_color_stock (test_graph_retriever.GraphRetrieverTests.test_missing_color_is_unknown_not_negative_or_color_stock) ... ok
+test_mousepad_does_not_match_mouse_and_all_is_not_top_k (test_graph_retriever.GraphRetrieverTests.test_mousepad_does_not_match_mouse_and_all_is_not_top_k) ... ok
+test_named_facts_and_feature_are_source_backed (test_graph_retriever.GraphRetrieverTests.test_named_facts_and_feature_are_source_backed) ... ok
+test_named_over_budget_is_retained_with_failed_check (test_graph_retriever.GraphRetrieverTests.test_named_over_budget_is_retained_with_failed_check) ... ok
+test_negated_fault_damage_and_bare_days_are_not_positive_context (test_graph_retriever.GraphRetrieverTests.test_negated_fault_damage_and_bare_days_are_not_positive_context) ... ok
+test_negated_features_never_become_positive_constraints (test_graph_retriever.GraphRetrieverTests.test_negated_features_never_become_positive_constraints) ... 
+  test_negated_features_never_become_positive_constraints (test_graph_retriever.GraphRetrieverTests.test_negated_features_never_become_positive_constraints) (phrase='không 1000 dpi') ... FAIL
+test_negated_or_alternative_destination_remains_unknown (test_graph_retriever.GraphRetrieverTests.test_negated_or_alternative_destination_remains_unknown) ... ok
+test_order_exact_amount_and_return_eligibility_stay_separate (test_graph_retriever.GraphRetrieverTests.test_order_exact_amount_and_return_eligibility_stay_separate) ... ok
+test_policy_condition_trace_has_actual_pass_fail_unknown (test_graph_retriever.GraphRetrieverTests.test_policy_condition_trace_has_actual_pass_fail_unknown) ... ok
+test_policy_query_text_conservative_extraction (test_graph_retriever.GraphRetrieverTests.test_policy_query_text_conservative_extraction) ... ok
+test_return_eligibility_all_conditions_unknown_and_exclusions (test_graph_retriever.GraphRetrieverTests.test_return_eligibility_all_conditions_unknown_and_exclusions) ... ok
+test_return_rule_descriptive_query_does_not_assert_eligibility (test_graph_retriever.GraphRetrieverTests.test_return_rule_descriptive_query_does_not_assert_eligibility) ... ok
+test_shipping_negation_does_not_assert_delivery_type (test_graph_retriever.GraphRetrieverTests.test_shipping_negation_does_not_assert_delivery_type) ... ok
+test_shipping_thresholds_preserve_complete_rules_and_membership (test_graph_retriever.GraphRetrieverTests.test_shipping_thresholds_preserve_complete_rules_and_membership) ... ok
+test_supported_recommendation_ignores_only_excluded_candidate_unknowns (test_graph_retriever.GraphRetrieverTests.test_supported_recommendation_ignores_only_excluded_candidate_unknowns) ... ok
+test_trace_copy_is_json_safe_detached_and_contains_versions (test_graph_retriever.GraphRetrieverTests.test_trace_copy_is_json_safe_detached_and_contains_versions) ... ok
+test_two_budgets_are_independent_even_without_repeated_category (test_graph_retriever.GraphRetrieverTests.test_two_budgets_are_independent_even_without_repeated_category) ... ok
+test_unknown_id_and_ambiguous_alias_do_not_choose_first (test_graph_retriever.GraphRetrieverTests.test_unknown_id_and_ambiguous_alias_do_not_choose_first) ... ok
+test_unrecognized_request_feature_is_not_satisfied (test_graph_retriever.GraphRetrieverTests.test_unrecognized_request_feature_is_not_satisfied) ... ok
+
+======================================================================
+FAIL: test_negated_features_never_become_positive_constraints (test_graph_retriever.GraphRetrieverTests.test_negated_features_never_become_positive_constraints) (phrase='không 1000 dpi')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_graph_retriever.py", line 166, in test_negated_features_never_become_positive_constraints
+    self.assertEqual(result.outcome, 'missing_facts')
+AssertionError: 'matched' != 'missing_facts'
+- matched
++ missing_facts
+
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.165s
+
+FAILED (failures=1)

@@ -1,0 +1,10 @@
+{
+  "tested_code_commit": "da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b",
+  "clone_path": "/tmp/week9-post-review-reproduction-da78e3d",
+  "scope": "CODE-only; existing media interpreter reused; no dependency installation, .env copy, assets or live services",
+  "source_file_count": 263,
+  "source_hashes_match_clone": true,
+  "historical_files_unchanged_from_base": 116,
+  "clone_clean": true,
+  "graph_version": "efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957"
+}

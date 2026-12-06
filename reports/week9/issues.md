@@ -10,14 +10,16 @@ attempts or change historical expected answers/hashes.
 | DATA-QUYNH | Dependency/deferred by user | Reviewed week9 sources/CSV/policy dictionary/golds and signoff not delivered. Generic backend uses labelled technical fixtures. | Actual handoff + validation + review; never invent reviewer/gold results. |
 | RET-01 | Important/closed in3a38b26 after scoped review | Shared feature/use-case constraints can disappear in later budget subquery. | Behavioral RED then fix/GREEN and scoped review. |
 | RET-02 | Important/closed in3a38b26 after scoped review | Negated/alternative destinations can establish false shipping eligibility. | Both reproductions RED, conservative fix/GREEN, positive-query regression, scoped review. |
+| RET-03 / I1 | Important/fixed pending scoped review in da78e3d | Rejected candidate unknowns poisoned fully supported recommendation/service status. | Candidate checks retained; ordinary returned evidence scoped; exhaustive/named/unsupported/no-match unknowns conservative; retriever/service RED/GREEN and full396/2skip; review pending. |
+| RET-04 / I2 | Important/fixed pending scoped review in da78e3d | Explicit negative wired phrase selected positive wired product. | Exact không có dây equivalent supported; other recognized negated features/DPI conservative, including later/inherited budget branch; RED/GREEN and review pending. |
 | DISPATCH-01 | Important/closed inee0e404 after scoped review | An intent fsync stall could age a comment past the configured limit before POST. | Actual RED reproduction; freshness rechecked after intent, reserved not_sent/stale terminal, no POST;37 focused and8 overlapping isolated tests green; scoped review approved. |
 | EVAL-01 | Important/closed in20093d3 after scoped review | Comparison cohort omits jointly unrun planned cases, hiding incomplete coverage. | RED partial/unrun comparison regression, planned cohort + explicit coverage, focused GREEN and scoped review. |
 | EVAL-02 | Important/closed in20093d3 after scoped review | Graph artifact snapshot collection could copy unrelated neighboring files or symlink targets. | Allowlist validated graph/manifest, reject unsafe files, unrelated/symlink regressions and scoped review; no actual credential exposure was observed. |
-| MIN-RECEIPT-CAP | Minor/deferred to final review | Receipt count limit is off by one versus documented 10,000. | Exact capacity boundary regression and final triage. |
-| MIN-PROBE-EXIT | Minor/deferred to final review | Probe CLI can exit0 although cleanup_status=failed was recorded. Evidence report is preserved. | Focused exit-code regression and fix if final triage requires. |
-| MIN-LOAD-TYPE | Minor/deferred to final review | Rehashed literal object_id=false can load instead of exact empty string; provenance was not bypassed. | Exact type check + focused regression if final triage requires. |
+| MIN-RECEIPT-CAP | Minor/fixed pending scoped review in da78e3d | One lock +10,000 receipt capacity now refuses at10,000; old bytes/nonrotation preserved. | RED/GREEN9999/10000/10001, final suite396/2skip; controller scoped review pending. |
+| MIN-PROBE-EXIT | Minor/fixed pending scoped review in da78e3d | Failed cleanup now produces nonzero CLI exit; report retained; absent cleanup field remains legacy success. | Mocked CLI report RED/GREEN; isolated25/25; controller scoped review pending. |
+| MIN-LOAD-TYPE | Minor/fixed pending scoped review in da78e3d | String object IDs required; literal/policy exact empty string. | Rehashed false/null/0/1 malformed artifacts rejected; valid loads retained; controller scoped review pending. |
 | WARN-UPSTREAM | Minor/known | Pinned SDK deprecations/asyncio diagnostic and existing negative-path test logs remain visible. | Explicitly scoped expected diagnostics or documented upstream limitation; never global warning suppression. |
-| WARN-DISPATCH | Minor/deferred to final review | Task6 introduced aiohttp string-AppKey fixture warnings and slow-task diagnostics during fsync/cap tests; initial report attributed all fixture warnings to existing code. | Corrected report attribution; final triage can contain expected diagnostics locally without suppressing unexpected failures. |
+| WARN-DISPATCH | Minor/accepted diagnostic limitation; hygiene deferred | Task6 introduced aiohttp string-AppKey fixture warnings and slow-task diagnostics during fsync/cap tests; initial report attributed all fixture warnings to existing code. | Final triage explicitly defers local fixture cleanup; preserve warnings with accurate attribution, no upgrades/global suppression. |
 | POLICY-MAPPING | Scope/pending reviewed data | Return prose eligibility fields are deliberately unknown; full rule is retained. No accepted natural K9-09 damage classification. | Reviewed mapping/exclusion dictionary and natural-case retest; typed fixture tests alone do not close it. |
 | EVIDENCE-RECEIPT | Tooling/closed in0da117d after Task7 review | Ordinary JSONL stays pending/false; optional AGENT_ACCEPTANCE_RECEIPT_DIR now retains the actual pipeline helper receipt privately. | Queue→llm→service same-request success/fsync-failure tests and review; actual native-to-heard-audio correlation remains RUNTIME-G4 pending. |
 | RUNTIME-G4 | Acceptance/pending | Week9 real Gemini/Viettel/avatar source-to-audio run not performed. Tool environment initially lacks configured keys and active8010 listener. | Actual configured run: nativecapture→request→graphtrace→answer→heardfullaudio. |
@@ -28,7 +30,7 @@ RET-01/02 closure: both originals reproduced among5 RED failures;34 focused test
 EVAL-01/02 closure: three actual RED failures reproduced the two findings;17 evaluator tests GREEN after20093d3 and scoped rereview confirmed both addressed. Historical run snapshots/results remain unchanged.
 
 
-## Task8 checkpoint update — 2026-12-06
+## Historical Task8 checkpoint update — 2026-12-06 (before its review)
 
 Fresh checks at `20093d3`:390 total/388pass/2 native skips;24/24 native SDK in
 isolated collector;20/20 mock;data15;graph build/exact-pin loads/dry-run10/UI pass.
@@ -43,3 +45,7 @@ Task6 AppKey/slow-task diagnostics are retained in fresh logs and require final
 triage; no claim of pristine output or global suppression. Code-only reproduction
 does not close STABILITY/RUNTIME-G4/G1-HUMAN or DATA-QUYNH. Quỳnh trial, timing12,
 two soaks, two demos and audible rollback stay not_run; no reviewer/signoff invented.
+
+## Current post-review fix update — 2026-12-06
+
+Task8 review approved. Whole-branch review at698cfd6 completed with five findings; all five are fixed in da78e3d **pending controller scoped review**. [Fresh milestone](post-review-20261206/README.md):396run/394pass/2skip main+clone,25native,20mock,data15,graph/exactpins/dryrun10/UI. Historical Task8/deferred statements above describe the earlier checkpoint, not current issue state. Warning hygiene explicitly deferred. All external acceptance rows remain open. No push performed.

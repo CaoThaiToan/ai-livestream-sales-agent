@@ -1,0 +1,87 @@
+test_alias_ambiguity_is_explicit_and_unsupported_alias_rejected (test_knowledge_graph.KnowledgeGraphTests.test_alias_ambiguity_is_explicit_and_unsupported_alias_rejected) ... ok
+test_cli_build_load_and_failure_exit (test_knowledge_graph.KnowledgeGraphTests.test_cli_build_load_and_failure_exit) ... ok
+test_csv_extra_columns_duplicate_headers_invalid_utf8_and_json (test_knowledge_graph.KnowledgeGraphTests.test_csv_extra_columns_duplicate_headers_invalid_utf8_and_json) ... ok
+test_deterministic_load_and_immutable_adjacency (test_knowledge_graph.KnowledgeGraphTests.test_deterministic_load_and_immutable_adjacency) ... ok
+test_each_removed_policy_condition_comparator_or_outcome_fails (test_knowledge_graph.KnowledgeGraphTests.test_each_removed_policy_condition_comparator_or_outcome_fails) ... ok
+test_expected_source_hashes_and_current_load_observations (test_knowledge_graph.KnowledgeGraphTests.test_expected_source_hashes_and_current_load_observations) ... ok
+test_explicit_lf_transport_preserves_declared_hashes (test_knowledge_graph.KnowledgeGraphTests.test_explicit_lf_transport_preserves_declared_hashes) ... ok
+test_implementation_exists (test_knowledge_graph.KnowledgeGraphTests.test_implementation_exists) ... ok
+test_load_rejects_corruption_staleness_incomplete_and_indexes (test_knowledge_graph.KnowledgeGraphTests.test_load_rejects_corruption_staleness_incomplete_and_indexes) ... ok
+test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) ... 
+  test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='name', invalid=False) ... FAIL
+  test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='name', invalid=None) ... FAIL
+  test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='name', invalid=0) ... FAIL
+  test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='policy_rule', invalid=False) ... FAIL
+  test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='policy_rule', invalid=None) ... FAIL
+  test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='policy_rule', invalid=0) ... FAIL
+test_manifest_tampering_and_unsupported_versions_rejected (test_knowledge_graph.KnowledgeGraphTests.test_manifest_tampering_and_unsupported_versions_rejected) ... ok
+test_negative_and_boolean_source_integers_rejected (test_knowledge_graph.KnowledgeGraphTests.test_negative_and_boolean_source_integers_rejected) ... ok
+test_pack_kind_is_never_human_review_proof (test_knowledge_graph.KnowledgeGraphTests.test_pack_kind_is_never_human_review_proof) ... ok
+test_policy_three_valued_logic (test_knowledge_graph.KnowledgeGraphTests.test_policy_three_valued_logic) ... ok
+test_rejects_bad_rows (test_knowledge_graph.KnowledgeGraphTests.test_rejects_bad_rows) ... ok
+test_rejects_path_escape_schema_damage_duplicate_headers_and_incomplete_catalog (test_knowledge_graph.KnowledgeGraphTests.test_rejects_path_escape_schema_damage_duplicate_headers_and_incomplete_catalog) ... ok
+test_row_and_policy_condition_order_do_not_change_identity (test_knowledge_graph.KnowledgeGraphTests.test_row_and_policy_condition_order_do_not_change_identity) ... ok
+test_structured_source_itself_must_contain_complete_typed_policy (test_knowledge_graph.KnowledgeGraphTests.test_structured_source_itself_must_contain_complete_typed_policy) ... ok
+test_symlink_source_escape_rejected (test_knowledge_graph.KnowledgeGraphTests.test_symlink_source_escape_rejected) ... ok
+test_wrong_field_and_value_are_independently_rejected (test_knowledge_graph.KnowledgeGraphTests.test_wrong_field_and_value_are_independently_rejected) ... ok
+test_wrong_field_rejected_even_when_value_matches (test_knowledge_graph.KnowledgeGraphTests.test_wrong_field_rejected_even_when_value_matches) ... ok
+test_wrong_subject_even_equal_price_is_rejected (test_knowledge_graph.KnowledgeGraphTests.test_wrong_subject_even_equal_price_is_rejected) ... ok
+
+======================================================================
+FAIL: test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='name', invalid=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_knowledge_graph.py", line 297, in test_load_requires_string_object_ids_in_rehashed_artifacts
+    with self.assertRaises(self.error):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GraphValidationError not raised
+
+======================================================================
+FAIL: test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='name', invalid=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_knowledge_graph.py", line 297, in test_load_requires_string_object_ids_in_rehashed_artifacts
+    with self.assertRaises(self.error):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GraphValidationError not raised
+
+======================================================================
+FAIL: test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='name', invalid=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_knowledge_graph.py", line 297, in test_load_requires_string_object_ids_in_rehashed_artifacts
+    with self.assertRaises(self.error):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GraphValidationError not raised
+
+======================================================================
+FAIL: test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='policy_rule', invalid=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_knowledge_graph.py", line 297, in test_load_requires_string_object_ids_in_rehashed_artifacts
+    with self.assertRaises(self.error):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GraphValidationError not raised
+
+======================================================================
+FAIL: test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='policy_rule', invalid=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_knowledge_graph.py", line 297, in test_load_requires_string_object_ids_in_rehashed_artifacts
+    with self.assertRaises(self.error):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GraphValidationError not raised
+
+======================================================================
+FAIL: test_load_requires_string_object_ids_in_rehashed_artifacts (test_knowledge_graph.KnowledgeGraphTests.test_load_requires_string_object_ids_in_rehashed_artifacts) (predicate='policy_rule', invalid=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_knowledge_graph.py", line 297, in test_load_requires_string_object_ids_in_rehashed_artifacts
+    with self.assertRaises(self.error):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GraphValidationError not raised
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.665s
+
+FAILED (failures=6)

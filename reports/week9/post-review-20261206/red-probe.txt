@@ -1,0 +1,39 @@
+test_absent_common_data_never_fabricates_identity_or_provider_time (test_tiktok_probe.TikTokProbeTests.test_absent_common_data_never_fabricates_identity_or_provider_time) ... ok
+test_append_only_segments_stop_at_capacity_preserving_earlier_bytes (test_tiktok_probe.TikTokProbeTests.test_append_only_segments_stop_at_capacity_preserving_earlier_bytes) ... ok
+test_cancellation_keeps_report_when_native_disconnect_has_cancelled_socket (test_tiktok_probe.TikTokProbeTests.test_cancellation_keeps_report_when_native_disconnect_has_cancelled_socket) ... ok
+test_cancellation_persists_condition_before_propagating (test_tiktok_probe.TikTokProbeTests.test_cancellation_persists_condition_before_propagating) ... ok
+test_cleanup_timeout_retains_report_and_finishes (test_tiktok_probe.TikTokProbeTests.test_cleanup_timeout_retains_report_and_finishes) ... ok
+test_cli_cleanup_failure_is_nonzero_and_report_retained (test_tiktok_probe.TikTokProbeTests.test_cli_cleanup_failure_is_nonzero_and_report_retained) ... 
+  test_cli_cleanup_failure_is_nonzero_and_report_retained (test_tiktok_probe.TikTokProbeTests.test_cli_cleanup_failure_is_nonzero_and_report_retained) (cleanup='failed') ... FAIL
+test_cli_help_imports_no_application_or_gpu_modules (test_tiktok_probe.TikTokProbeTests.test_cli_help_imports_no_application_or_gpu_modules) ... ok
+test_cli_import_is_lightweight_without_collector_dependency (test_tiktok_probe.TikTokProbeTests.test_cli_import_is_lightweight_without_collector_dependency) ... ok
+test_comment_preserves_native_identity_raw_text_and_missing_time (test_tiktok_probe.TikTokProbeTests.test_comment_preserves_native_identity_raw_text_and_missing_time) ... ok
+test_disconnect_is_not_success_or_a_comment (test_tiktok_probe.TikTokProbeTests.test_disconnect_is_not_success_or_a_comment) ... ok
+test_existing_output_is_never_overwritten (test_tiktok_probe.TikTokProbeTests.test_existing_output_is_never_overwritten) ... ok
+test_installed_client_construction_and_cleanup_without_network (test_tiktok_probe.TikTokProbeTests.test_installed_client_construction_and_cleanup_without_network) ... skipped 'isolated collector dependency only'
+test_installed_proto_and_provider_callbacks_preserve_actual_native_fields (test_tiktok_probe.TikTokProbeTests.test_installed_proto_and_provider_callbacks_preserve_actual_native_fields) ... skipped 'isolated collector dependency only'
+test_invalid_duration_or_target_creates_no_output (test_tiktok_probe.TikTokProbeTests.test_invalid_duration_or_target_creates_no_output) ... ok
+test_missing_native_id_is_rejected_not_invented (test_tiktok_probe.TikTokProbeTests.test_missing_native_id_is_rejected_not_invented) ... ok
+test_native_projection_uses_verified_common_ids_content_and_ms_time (test_tiktok_probe.TikTokProbeTests.test_native_projection_uses_verified_common_ids_content_and_ms_time) ... ok
+test_noncomment_cannot_create_comment_or_agent_activity (test_tiktok_probe.TikTokProbeTests.test_noncomment_cannot_create_comment_or_agent_activity) ... ok
+test_not_live_failure_is_retained_without_provider_error_text (test_tiktok_probe.TikTokProbeTests.test_not_live_failure_is_retained_without_provider_error_text) ... ok
+test_oversized_record_is_rejected_before_partial_write (test_tiktok_probe.TikTokProbeTests.test_oversized_record_is_rejected_before_partial_write) ... ok
+test_probe_timeout_bounds_listener_and_closes_provider (test_tiktok_probe.TikTokProbeTests.test_probe_timeout_bounds_listener_and_closes_provider) ... ok
+test_provider_exception_is_fixed_code_no_secret_in_files (test_tiktok_probe.TikTokProbeTests.test_provider_exception_is_fixed_code_no_secret_in_files) ... ok
+test_provider_time_retained_with_explicit_basis (test_tiktok_probe.TikTokProbeTests.test_provider_time_retained_with_explicit_basis) ... ok
+test_storage_full_stops_and_preserves_summary (test_tiktok_probe.TikTokProbeTests.test_storage_full_stops_and_preserves_summary) ... ok
+test_untrusted_target_never_becomes_a_url_fetch (test_tiktok_probe.TikTokProbeTests.test_untrusted_target_never_becomes_a_url_fetch) ... ok
+test_valid_target_is_only_a_handle_or_exact_tiktok_live_url (test_tiktok_probe.TikTokProbeTests.test_valid_target_is_only_a_handle_or_exact_tiktok_live_url) ... ok
+
+======================================================================
+FAIL: test_cli_cleanup_failure_is_nonzero_and_report_retained (test_tiktok_probe.TikTokProbeTests.test_cli_cleanup_failure_is_nonzero_and_report_retained) (cleanup='failed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_tiktok_probe.py", line 299, in test_cli_cleanup_failure_is_nonzero_and_report_retained
+    self.assertEqual(code, expected)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.230s
+
+FAILED (failures=1, skipped=2)

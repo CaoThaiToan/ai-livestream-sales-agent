@@ -1,0 +1,204 @@
+[
+  {
+    "name": "data",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python tests/week7/check_data.py",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:20.332129+00:00",
+    "finished_at_utc": "2026-12-06T09:30:20.370937+00:00",
+    "exit_code": 0,
+    "log": "data.txt",
+    "log_sha256": "a820936a47ede4352c3e1b618455c1991da8272ad2ba0bca180ee9009a0fec25",
+    "unittest": []
+  },
+  {
+    "name": "graph-build",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/build_week9_graph.py --pack tests/fixtures/week9/technical_fixture --artifact-root .week9-build/post-review-20261206 --profile current_catalog",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:20.371301+00:00",
+    "finished_at_utc": "2026-12-06T09:30:20.434358+00:00",
+    "exit_code": 0,
+    "log": "graph-build.txt",
+    "log_sha256": "db98cbded56f6de8943c23225da69c0b27fb747e4df67a4f1c66d1564551595a",
+    "unittest": []
+  },
+  {
+    "name": "mock",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python tests/run_tests.py --mock --output /home/thaitoan/projects/ai-livestream-sales-agent-week9/reports/week9/post-review-20261206/mock-results.csv",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:20.331425+00:00",
+    "finished_at_utc": "2026-12-06T09:30:20.435634+00:00",
+    "exit_code": 0,
+    "log": "mock.txt",
+    "log_sha256": "c8887883713031ecd722b0eaf9a1d39eb73460e01fbf6ea4550d20408b84c44e",
+    "unittest": []
+  },
+  {
+    "name": "replay-dryrun",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/replay_comments.py --session-id validation-only --input tests/week7/comments_week7.json --dry-run",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:20.434776+00:00",
+    "finished_at_utc": "2026-12-06T09:30:20.488940+00:00",
+    "exit_code": 0,
+    "log": "replay-dryrun.txt",
+    "log_sha256": "d3765dccc7ad5f9201ae24d1168fe08fa267b9ea7524d3716032bf2f886bab8d",
+    "unittest": []
+  },
+  {
+    "name": "ui",
+    "command": "node tests/comment_ui_test.js",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:20.436033+00:00",
+    "finished_at_utc": "2026-12-06T09:30:20.511205+00:00",
+    "exit_code": 0,
+    "log": "ui.txt",
+    "log_sha256": "9f3055e1bf6bfc38225e8503c815d6b521329bea542dfa8ca1595ccc9703a606",
+    "unittest": []
+  },
+  {
+    "name": "native-isolated",
+    "command": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/.venv-collector/bin/python -m unittest discover -s tests -p test_tiktok_probe.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:20.330696+00:00",
+    "finished_at_utc": "2026-12-06T09:30:24.126225+00:00",
+    "exit_code": 0,
+    "log": "native-isolated.txt",
+    "log_sha256": "192ea58f5872c2c54ddee49edb6f4d02f457e18fcd1985c5f2d331a7c80899d0",
+    "unittest": [
+      [
+        "25",
+        "3.580"
+      ]
+    ]
+  },
+  {
+    "name": "unit",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p 'test_*.py' -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:20.330423+00:00",
+    "finished_at_utc": "2026-12-06T09:30:33.896249+00:00",
+    "exit_code": 0,
+    "log": "unit.txt",
+    "log_sha256": "0c3140f4ffb92022e693656e8761f0f318d82ade7630f0e217264c84559c82cb",
+    "unittest": [
+      [
+        "396",
+        "8.963"
+      ]
+    ]
+  },
+  {
+    "name": "clone",
+    "command": "git clone --no-hardlinks --no-checkout /home/thaitoan/projects/ai-livestream-sales-agent-week9 /tmp/week9-post-review-reproduction-da78e3d",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:33.896937+00:00",
+    "finished_at_utc": "2026-12-06T09:30:34.089953+00:00",
+    "exit_code": 0,
+    "log": "clone.txt",
+    "log_sha256": "6fc4800dd78f8ba3db549a6ec2a1f7d4e9b64404880d23aa2c7db5446316c805",
+    "unittest": []
+  },
+  {
+    "name": "clone-checkout",
+    "command": "git checkout --detach da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:34.090299+00:00",
+    "finished_at_utc": "2026-12-06T09:30:34.150581+00:00",
+    "exit_code": 0,
+    "log": "clone-checkout.txt",
+    "log_sha256": "4a822ec1de770f1f651830f89a29355d7e0b0a9834f656579c3a078abb4ffc33",
+    "unittest": []
+  },
+  {
+    "name": "clone-data",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python tests/week7/check_data.py",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:34.151464+00:00",
+    "finished_at_utc": "2026-12-06T09:30:34.172230+00:00",
+    "exit_code": 0,
+    "log": "clone-data.txt",
+    "log_sha256": "a820936a47ede4352c3e1b618455c1991da8272ad2ba0bca180ee9009a0fec25",
+    "unittest": []
+  },
+  {
+    "name": "clone-graph-build",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/build_week9_graph.py --pack tests/fixtures/week9/technical_fixture --artifact-root .week9-build/post-review-20261206 --profile current_catalog",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:34.151619+00:00",
+    "finished_at_utc": "2026-12-06T09:30:34.211657+00:00",
+    "exit_code": 0,
+    "log": "clone-graph-build.txt",
+    "log_sha256": "db98cbded56f6de8943c23225da69c0b27fb747e4df67a4f1c66d1564551595a",
+    "unittest": []
+  },
+  {
+    "name": "clone-replay-dryrun",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/replay_comments.py --session-id validation-only --input tests/week7/comments_week7.json --dry-run",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:34.172405+00:00",
+    "finished_at_utc": "2026-12-06T09:30:34.225003+00:00",
+    "exit_code": 0,
+    "log": "clone-replay-dryrun.txt",
+    "log_sha256": "d3765dccc7ad5f9201ae24d1168fe08fa267b9ea7524d3716032bf2f886bab8d",
+    "unittest": []
+  },
+  {
+    "name": "clone-ui",
+    "command": "node tests/comment_ui_test.js",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:34.211920+00:00",
+    "finished_at_utc": "2026-12-06T09:30:34.251989+00:00",
+    "exit_code": 0,
+    "log": "clone-ui.txt",
+    "log_sha256": "9f3055e1bf6bfc38225e8503c815d6b521329bea542dfa8ca1595ccc9703a606",
+    "unittest": []
+  },
+  {
+    "name": "clone-unit",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p 'test_*.py' -v",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:34.151093+00:00",
+    "finished_at_utc": "2026-12-06T09:30:44.805363+00:00",
+    "exit_code": 0,
+    "log": "clone-unit.txt",
+    "log_sha256": "5d2c8330227081b15704b64c22883bf8ce46669da2d9af6fcdb59a1aa82acb56",
+    "unittest": [
+      [
+        "396",
+        "8.874"
+      ]
+    ]
+  },
+  {
+    "name": "clone-status",
+    "command": "git status --porcelain",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:44.805975+00:00",
+    "finished_at_utc": "2026-12-06T09:30:44.810868+00:00",
+    "exit_code": 0,
+    "log": "clone-status.txt",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "unittest": []
+  },
+  {
+    "name": "graph-pins",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python /home/thaitoan/projects/ai-livestream-sales-agent-week9/reports/week9/post-review-20261206/verify_graph_pins.py /home/thaitoan/projects/ai-livestream-sales-agent-week9/.week9-build/post-review-20261206/efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957 /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/fixtures/week9/technical_fixture efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T09:30:44.811322+00:00",
+    "finished_at_utc": "2026-12-06T09:30:44.878234+00:00",
+    "exit_code": 0,
+    "log": "graph-pins.txt",
+    "log_sha256": "767b5c2333c6df3e2bb7851c3623de9e01ed363510bf13d61026439991857192",
+    "unittest": []
+  },
+  {
+    "name": "clone-graph-pins",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python /home/thaitoan/projects/ai-livestream-sales-agent-week9/reports/week9/post-review-20261206/verify_graph_pins.py /tmp/week9-post-review-reproduction-da78e3d/.week9-build/post-review-20261206/efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957 /tmp/week9-post-review-reproduction-da78e3d/tests/fixtures/week9/technical_fixture efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957",
+    "cwd": "/tmp/week9-post-review-reproduction-da78e3d",
+    "started_at_utc": "2026-12-06T09:30:44.878420+00:00",
+    "finished_at_utc": "2026-12-06T09:30:44.947933+00:00",
+    "exit_code": 0,
+    "log": "clone-graph-pins.txt",
+    "log_sha256": "767b5c2333c6df3e2bb7851c3623de9e01ed363510bf13d61026439991857192",
+    "unittest": []
+  }
+]

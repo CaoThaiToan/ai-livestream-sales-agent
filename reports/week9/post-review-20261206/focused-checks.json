@@ -1,0 +1,132 @@
+[
+  {
+    "phase": "red",
+    "component": "retriever",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_graph_retriever.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "red-retriever.txt",
+    "log_sha256": "2109231d3ee27151b03b1d42296fe88661d133b1538dd1862a320dab58451189",
+    "summary": [
+      "Ran 32 tests in 0.166s",
+      "FAILED (failures=9)"
+    ],
+    "exit_capture": "initial RED shell did not separately retain child return code; FAILED output retained"
+  },
+  {
+    "phase": "red",
+    "component": "service",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_retrieval_trace.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "red-service.txt",
+    "log_sha256": "b499a5142d71a75c0a73958c450237bfd9e5b923ead5c56b51f46c10d2c8911b",
+    "summary": [
+      "Ran 15 tests in 1.106s",
+      "FAILED (failures=2)"
+    ],
+    "exit_capture": "initial RED shell did not separately retain child return code; FAILED output retained"
+  },
+  {
+    "phase": "red",
+    "component": "loader",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_knowledge_graph.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "red-loader.txt",
+    "log_sha256": "3bbf431160b3ee3622490bdd66c7869c9f4dd21ead8c33ae8a20e85f5a032667",
+    "summary": [
+      "Ran 22 tests in 0.665s",
+      "FAILED (failures=6)"
+    ],
+    "exit_capture": "initial RED shell did not separately retain child return code; FAILED output retained"
+  },
+  {
+    "phase": "red",
+    "component": "probe",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_tiktok_probe.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "red-probe.txt",
+    "log_sha256": "643f07d09689c2efc321cf64e1f644ad3d83e136684936ed8078533dd7b51d5d",
+    "summary": [
+      "Ran 25 tests in 2.230s",
+      "FAILED (failures=1, skipped=2)"
+    ],
+    "exit_capture": "initial RED shell did not separately retain child return code; FAILED output retained"
+  },
+  {
+    "phase": "red",
+    "component": "receipt",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_week9_pipeline_receipt.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "red-receipt.txt",
+    "log_sha256": "51d8124919a98ddec206f56f02f2c1ca42bdb107a4baac3d0ab5309d4599c375",
+    "summary": [
+      "Ran 5 tests in 0.511s",
+      "FAILED (failures=2)"
+    ],
+    "exit_capture": "initial RED shell did not separately retain child return code; FAILED output retained"
+  },
+  {
+    "phase": "green",
+    "component": "retriever",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_graph_retriever.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "green-retriever.txt",
+    "log_sha256": "a9de5d7d0d0dc12521e62f5cdf8047f272ac1267e8783227399024d884e9e449",
+    "summary": [
+      "Ran 32 tests in 0.157s",
+      "OK"
+    ],
+    "exit_capture": "0 (subprocess returncode verified)"
+  },
+  {
+    "phase": "green",
+    "component": "service",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_retrieval_trace.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "green-service.txt",
+    "log_sha256": "7b08155087f5754d13856966ae27c5cb9501d6ce7301a336133db1d27af5999f",
+    "summary": [
+      "Ran 15 tests in 0.841s",
+      "OK"
+    ],
+    "exit_capture": "0 (subprocess returncode verified)"
+  },
+  {
+    "phase": "green",
+    "component": "loader",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_knowledge_graph.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "green-loader.txt",
+    "log_sha256": "62b68dc9293ad47e8b2346913dcf3179f5fb2807261b4bbfc38580eaf3bc2a93",
+    "summary": [
+      "Ran 22 tests in 0.649s",
+      "OK"
+    ],
+    "exit_capture": "0 (subprocess returncode verified)"
+  },
+  {
+    "phase": "green",
+    "component": "probe",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_tiktok_probe.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "green-probe.txt",
+    "log_sha256": "8fe063717b7f403b6c2a166450f67b6caf835d86f31e027cb8e5fb2b67e28e75",
+    "summary": [
+      "Ran 25 tests in 2.216s",
+      "OK (skipped=2)"
+    ],
+    "exit_capture": "0 (subprocess returncode verified)"
+  },
+  {
+    "phase": "green",
+    "component": "receipt",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p test_week9_pipeline_receipt.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "log": "green-receipt.txt",
+    "log_sha256": "4cc01a688754cdfe8ce012e2ee2dae0bf8e66f9c212dca9aa839c673fdb3c56e",
+    "summary": [
+      "Ran 5 tests in 0.534s",
+      "OK"
+    ],
+    "exit_capture": "0 (subprocess returncode verified)"
+  }
+]

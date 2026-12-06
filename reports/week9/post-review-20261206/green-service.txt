@@ -1,0 +1,20 @@
+test_request_id_crosses_thread_and_late_cancel_suppresses_callbacks_and_speech (test_retrieval_trace.ProcessorTraceTests.test_request_id_crosses_thread_and_late_cancel_suppresses_callbacks_and_speech) ... ok
+test_concurrent_requests_do_not_mix_ids_context_evidence_or_answers (test_retrieval_trace.RetrievalTraceTests.test_concurrent_requests_do_not_mix_ids_context_evidence_or_answers) ... ok
+test_explicit_baseline_has_no_graph_evidence (test_retrieval_trace.RetrievalTraceTests.test_explicit_baseline_has_no_graph_evidence) ... ok
+test_fsync_failure_is_observable_without_killing_pipeline (test_retrieval_trace.RetrievalTraceTests.test_fsync_failure_is_observable_without_killing_pipeline) ... ok
+test_graph_ids_must_be_retrieved_and_products (test_retrieval_trace.RetrievalTraceTests.test_graph_ids_must_be_retrieved_and_products) ... ok
+test_graph_prompt_and_trace_record_actual_context_and_evidence (test_retrieval_trace.RetrievalTraceTests.test_graph_prompt_and_trace_record_actual_context_and_evidence) ... ok
+test_graph_validator_does_not_require_membership_in_default_catalog (test_retrieval_trace.RetrievalTraceTests.test_graph_validator_does_not_require_membership_in_default_catalog) ... ok
+test_legacy_wrapper_exact_shape_and_all_statuses (test_retrieval_trace.RetrievalTraceTests.test_legacy_wrapper_exact_shape_and_all_statuses) ... ok
+test_missing_invalid_and_stale_graphs_fail_before_provider_without_fallback (test_retrieval_trace.RetrievalTraceTests.test_missing_invalid_and_stale_graphs_fail_before_provider_without_fallback) ... ok
+test_persistence_failure_is_observable_and_does_not_fail_answer_or_claim_evidence (test_retrieval_trace.RetrievalTraceTests.test_persistence_failure_is_observable_and_does_not_fail_answer_or_claim_evidence) ... ok
+test_private_storage_rejects_symlinks_public_directories_and_oversized_records (test_retrieval_trace.RetrievalTraceTests.test_private_storage_rejects_symlinks_public_directories_and_oversized_records) ... ok
+test_provider_exception_details_never_reach_logs_response_or_trace (test_retrieval_trace.RetrievalTraceTests.test_provider_exception_details_never_reach_logs_response_or_trace) ... ok
+test_storage_is_private_and_rotation_is_bounded (test_retrieval_trace.RetrievalTraceTests.test_storage_is_private_and_rotation_is_bounded) ... ok
+test_supported_recommendation_passes_real_service_validation (test_retrieval_trace.RetrievalTraceTests.test_supported_recommendation_passes_real_service_validation) ... ok
+test_unknown_policy_inputs_cannot_be_promoted_to_ok (test_retrieval_trace.RetrievalTraceTests.test_unknown_policy_inputs_cannot_be_promoted_to_ok) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.841s
+
+OK

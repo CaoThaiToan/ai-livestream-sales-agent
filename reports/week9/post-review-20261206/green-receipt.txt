@@ -1,0 +1,15 @@
+test_default_off_creates_no_acceptance_receipt (test_week9_pipeline_receipt.PipelineReceiptTests.test_default_off_creates_no_acceptance_receipt) ... ok
+test_private_sink_is_exclusive_and_never_overwrites_or_follows_links (test_week9_pipeline_receipt.PipelineReceiptTests.test_private_sink_is_exclusive_and_never_overwrites_or_follows_links) ... Private acceptance receipt retention failed; acceptance evidence unavailable
+Private acceptance receipt retention failed; acceptance evidence unavailable
+ok
+test_queue_pipeline_retains_same_request_prior_write_receipt_without_public_fields (test_week9_pipeline_receipt.PipelineReceiptTests.test_queue_pipeline_retains_same_request_prior_write_receipt_without_public_fields) ... ok
+test_receipt_capacity_exact_bound_preserves_existing_bytes (test_week9_pipeline_receipt.PipelineReceiptTests.test_receipt_capacity_exact_bound_preserves_existing_bytes) ... Private acceptance receipt retention failed; acceptance evidence unavailable
+Private acceptance receipt retention failed; acceptance evidence unavailable
+ok
+test_trace_fsync_failure_retained_as_failure_same_request_and_speech_continues (test_week9_pipeline_receipt.PipelineReceiptTests.test_trace_fsync_failure_retained_as_failure_same_request_and_speech_continues) ... Private retrieval trace persistence failed; evidence unavailable
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.534s
+
+OK

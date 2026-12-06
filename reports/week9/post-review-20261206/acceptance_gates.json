@@ -1,0 +1,71 @@
+{
+  "dated": "2026-12-06",
+  "scope": "post-review engineering fixes; fixed pending final scoped review; no LIVE/audio acceptance",
+  "gates": {
+    "G1": {
+      "status": "not_verified",
+      "reason": "Five-comment human native comparison pending; code-first requested"
+    },
+    "reviewed_quynh_pack": {
+      "status": "pending",
+      "reason": "Reviewed sources/CSV/aliases/policy dictionary not supplied"
+    },
+    "K9_L9_golds_scoring_signoff": {
+      "status": "pending",
+      "reason": "No locked suites/golds or human scoring supplied"
+    },
+    "G4": {
+      "status": "not_run",
+      "reason": "Actual native\u2192request\u2192graph receipt\u2192answer\u2192heard full audio not performed; preflight lacked services/keys"
+    },
+    "soak1": {
+      "status": "not_run",
+      "reason": "20\u201330min after final fix required"
+    },
+    "soak2": {
+      "status": "not_run",
+      "reason": "Separate20\u201330min after final fix required"
+    },
+    "timing12": {
+      "status": "not_run",
+      "reason": "0 of12 actual audio timing samples"
+    },
+    "quynh_runbook_trial": {
+      "status": "not_run",
+      "reason": "Fresh-session human trial required"
+    },
+    "controlled_runtime_recovery": {
+      "status": "not_run",
+      "reason": "Stop/SID/404/stale/recovery with actual services pending"
+    },
+    "code_clone_reproduction": {
+      "status": "passed",
+      "reason": "Fresh separate clone of da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b;396 tests/2 optional skips, exact graph bytes and pins, data/dryrun/UI; CODE only, existing interpreter"
+    },
+    "audible_week9_rollback": {
+      "status": "not_run",
+      "reason": "Price/out-of-stock/duplicate heard checks and native collector recovery pending"
+    },
+    "demo1": {
+      "status": "not_run",
+      "reason": "5\u20137min with sound/video and unscripted case required"
+    },
+    "demo2_after_restart": {
+      "status": "not_run",
+      "reason": "Separate5\u20137min after restart required"
+    },
+    "task8_review": {
+      "status": "approved",
+      "reason": "Independent task-8-review.md approved the original Task8 engineering checkpoint; not external acceptance"
+    },
+    "whole_branch_review_final_triage": {
+      "status": "fixes_pending_scoped_review",
+      "reason": "Whole-branch review at698cfd6 found I1/I2 and M1/M2/M3; final fix wave da78e3d awaits controller scoped review. Warning hygiene explicitly deferred."
+    },
+    "push": {
+      "status": "not_performed",
+      "reason": "No push authorized for this task"
+    }
+  },
+  "tested_code_commit": "da78e3ddff2e40c00c072bc8d1f1a95a1fd0485b"
+}
