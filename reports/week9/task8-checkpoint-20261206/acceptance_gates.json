@@ -1,0 +1,70 @@
+{
+  "dated": "2026-12-06",
+  "scope": "engineering checkpoint only",
+  "gates": {
+    "G1": {
+      "status": "not_verified",
+      "reason": "Five-comment human native comparison pending; code-first requested"
+    },
+    "reviewed_quynh_pack": {
+      "status": "pending",
+      "reason": "Reviewed sources/CSV/aliases/policy dictionary not supplied"
+    },
+    "K9_L9_golds_scoring_signoff": {
+      "status": "pending",
+      "reason": "No locked suites/golds or human scoring supplied"
+    },
+    "G4": {
+      "status": "not_run",
+      "reason": "Actual native\u2192request\u2192graph receipt\u2192answer\u2192heard full audio not performed; preflight lacked services/keys"
+    },
+    "soak1": {
+      "status": "not_run",
+      "reason": "20\u201330min after final fix required"
+    },
+    "soak2": {
+      "status": "not_run",
+      "reason": "Separate20\u201330min after final fix required"
+    },
+    "timing12": {
+      "status": "not_run",
+      "reason": "0 of12 actual audio timing samples"
+    },
+    "quynh_runbook_trial": {
+      "status": "not_run",
+      "reason": "Fresh-session human trial required"
+    },
+    "controlled_runtime_recovery": {
+      "status": "not_run",
+      "reason": "Stop/SID/404/stale/recovery with actual services pending"
+    },
+    "code_clone_reproduction": {
+      "status": "passed",
+      "reason": "Separate exact-commit Git clone, tests and identical graph bytes; CODE only"
+    },
+    "audible_week9_rollback": {
+      "status": "not_run",
+      "reason": "Price/out-of-stock/duplicate heard checks and native collector recovery pending"
+    },
+    "demo1": {
+      "status": "not_run",
+      "reason": "5\u20137min with sound/video and unscripted case required"
+    },
+    "demo2_after_restart": {
+      "status": "not_run",
+      "reason": "Separate5\u20137min after restart required"
+    },
+    "task8_review": {
+      "status": "pending",
+      "reason": "Controller review not yet performed"
+    },
+    "whole_branch_review_final_triage": {
+      "status": "pending",
+      "reason": "Controller whole-branch review not yet performed"
+    },
+    "push": {
+      "status": "not_performed",
+      "reason": "No push authorized for this task"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-06T03:38:26.430576+00:00",
+  "scope": "read-only asset identity; no inference/audio run",
+  "model": {
+    "path": "models/wav2lip.pth",
+    "size": 214670409,
+    "sha256": "b22d7ac86295df667644b17254dc71250c2600b89e20403e90e58812450bc173"
+  },
+  "avatar": {
+    "path": "data/avatars/wav2lip256_avatar1",
+    "file_count": 1101,
+    "total_bytes": 377313625,
+    "tree_manifest_sha256": "172c44b4c890671f4a1f716dc6967564006786f24360ac6dca829c8fb159e547",
+    "algorithm": "sha256(canonical compact UTF8 JSON sorted-key array of sorted-relative-path,size,sha256 entries)"
+  },
+  "usage_in_task8": "not loaded; no audio or inference; reused identity inventory only"
+}

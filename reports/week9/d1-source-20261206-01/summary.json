@@ -1,0 +1,35 @@
+{
+  "schema_version": "week9-source-observation-v1",
+  "platform": "tiktok",
+  "input_mode": "live_capture",
+  "collector_version": "tiktok-capture/1;TikTokLive/7.0.1",
+  "probe_source_commit": "4328c53",
+  "worktree_had_parallel_task2_and_parent_docs_changes": true,
+  "started_at": "2026-12-05T19:22:03.758546+00:00",
+  "finished_at": "2026-12-05T19:32:05.230432+00:00",
+  "duration_limit_seconds": 600.0,
+  "termination_status": "timeout",
+  "termination_meaning": "configured_observation_deadline",
+  "comment_count": 9,
+  "unique_native_comment_ids": 9,
+  "all_comment_rooms_match_connection": true,
+  "historical_preconnection_count": 6,
+  "postconnection_timestamp_count": 3,
+  "postconnection_provider_to_receive_seconds": {
+    "n": 3,
+    "min": 0.659952,
+    "max": 1.762459
+  },
+  "controlled_KOL9_markers_seen": 0,
+  "five_comment_human_comparison": "pending",
+  "G1_acceptance": "not_verified",
+  "private_evidence_in_git": false,
+  "capture_hashes": [
+    {
+      "file": "capture-001.jsonl",
+      "sha256": "8d5a9cd02475f405ca6dfb6c00ad4664c335f732e4bee47edde47aedf6cc292e",
+      "bytes": 4248
+    }
+  ],
+  "raw_report_sha256": "5bf3184c998df9a227ae3b838342e48ca3f6695ae18638bada7505e55957a03a"
+}

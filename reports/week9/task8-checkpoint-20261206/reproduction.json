@@ -1,0 +1,11 @@
+{
+  "checkout": "/tmp/week9-task8-reproduction-20093d3",
+  "commit": "20093d338666823b261c7aba6b4ac00e298bd062",
+  "status_after_checks": [],
+  "python_reuse": "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+  "dependency_install": false,
+  "env_copied": false,
+  "media_assets_linked_or_loaded": false,
+  "provider_or_service_launched": false,
+  "scope": "CODE-only separate clone reproduction, not audible/live rollback"
+}

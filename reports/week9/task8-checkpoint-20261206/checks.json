@@ -1,0 +1,278 @@
+[
+  {
+    "name": "unit",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p 'test_*.py' -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:00.394282+00:00",
+    "finished_at_utc": "2026-12-06T03:59:10.634498+00:00",
+    "exit_code": 0,
+    "log": "unit.txt",
+    "log_sha256": "556bfd741ff3835ffa797849a6776b1db9bd744128cfedaa4cecfb4174b03c39",
+    "unittest": [
+      "390",
+      "8.502"
+    ],
+    "tail": [
+      "Recorded /tmp/tmpaseb1egr/roundtrip; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpcnh0xd8t/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpiv1yerjj/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpgj7qdmfu/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpc8ufwomc/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpjeorqdha/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmprlnhj3l_/run; acceptance/audio remain independently unverified."
+    ]
+  },
+  {
+    "name": "mock",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python tests/run_tests.py --mock --output /home/thaitoan/projects/ai-livestream-sales-agent-week9/reports/week9/task8-checkpoint-20261206/mock-results.csv",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:00.394468+00:00",
+    "finished_at_utc": "2026-12-06T03:59:00.460967+00:00",
+    "exit_code": 0,
+    "log": "mock.txt",
+    "log_sha256": "f0624843e9c5f6cce6b8f59c77723f7ef019176383fec9ed892e8d8e5daa801c",
+    "unittest": null,
+    "tail": [
+      "[20/20] \u0110ang ki\u1ec3m tra Q20: Th\u1eddi ti\u1ebft h\u00f4m nay \u1edf \u0110\u00e0 N\u1eb5ng c\u00f3 m\u01b0a kh\u00f4ng...",
+      "       -> [PASSED] \u0110\u1ea1t t\u1ea5t c\u1ea3 ti\u00eau ch\u00ed ki\u1ec3m \u0111\u1ecbnh (kh\u1edbp status, m\u00e3 SP v\u00e0 d\u1eef ki\u1ec7n)",
+      "",
+      "=================================================================",
+      "K\u1ebeT QU\u1ea2 KI\u1ec2M TH\u1eec: 20/20 c\u00e2u PASSED (T\u1ef7 l\u1ec7: 100.0%)",
+      "\u0110\u00e3 l\u01b0u k\u1ebft qu\u1ea3 chi ti\u1ebft v\u00e0o: /home/thaitoan/projects/ai-livestream-sales-agent-week9/reports/week9/task8-checkpoint-20261206/mock-results.csv",
+      "================================================================="
+    ]
+  },
+  {
+    "name": "data",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python tests/week7/check_data.py",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:00.394950+00:00",
+    "finished_at_utc": "2026-12-06T03:59:00.419712+00:00",
+    "exit_code": 0,
+    "log": "data.txt",
+    "log_sha256": "a820936a47ede4352c3e1b618455c1991da8272ad2ba0bca180ee9009a0fec25",
+    "unittest": null,
+    "tail": [
+      "DATA CHECK OK; product count: 15",
+      "SOLD OUT: ['SP003', 'SP012']",
+      "products.json SHA256 2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+      "store_policy.md SHA256 1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656"
+    ]
+  },
+  {
+    "name": "graph-build",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/build_week9_graph.py --pack tests/fixtures/week9/technical_fixture --artifact-root .week9-build/task8-checkpoint-20261206 --profile current_catalog",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:00.419817+00:00",
+    "finished_at_utc": "2026-12-06T03:59:00.485624+00:00",
+    "exit_code": 0,
+    "log": "graph-build.txt",
+    "log_sha256": "94a66738be2813b1f96a2a6349b4d99aad940014e67590b74f64258b5f092db1",
+    "unittest": null,
+    "tail": [
+      "{\"graph_version\": \"efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957\", \"artifact_dir\": \".week9-build/task8-checkpoint-20261206/efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957\", \"review_status\": \"provenance_validated_human_review_unverified\"}"
+    ]
+  },
+  {
+    "name": "replay-dryrun",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/replay_comments.py --session-id validation-only --input tests/week7/comments_week7.json --dry-run",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:00.461030+00:00",
+    "finished_at_utc": "2026-12-06T03:59:00.537585+00:00",
+    "exit_code": 0,
+    "log": "replay-dryrun.txt",
+    "log_sha256": "d3765dccc7ad5f9201ae24d1168fe08fa267b9ea7524d3716032bf2f886bab8d",
+    "unittest": null,
+    "tail": [
+      "      \"live_id\": \"quynh-week7-01\",",
+      "      \"http_status\": null,",
+      "      \"status\": \"dry_run\",",
+      "      \"request_id\": null",
+      "    }",
+      "  ]",
+      "}"
+    ]
+  },
+  {
+    "name": "ui",
+    "command": "node tests/comment_ui_test.js",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:00.485704+00:00",
+    "finished_at_utc": "2026-12-06T03:59:00.528641+00:00",
+    "exit_code": 0,
+    "log": "ui.txt",
+    "log_sha256": "9f3055e1bf6bfc38225e8503c815d6b521329bea542dfa8ca1595ccc9703a606",
+    "unittest": null,
+    "tail": [
+      "Operator UI behavior tests passed"
+    ]
+  },
+  {
+    "name": "native-isolated",
+    "command": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/.venv-collector/bin/python -m unittest discover -s tests -p test_tiktok_probe.py -v",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:00.528728+00:00",
+    "finished_at_utc": "2026-12-06T03:59:04.071925+00:00",
+    "exit_code": 0,
+    "log": "native-isolated.txt",
+    "log_sha256": "edc9bb1f6ea327c61d22d22338a1084fe768a6495ae548907f9451dc8a8b9b15",
+    "unittest": [
+      "24",
+      "3.371"
+    ],
+    "tail": [
+      "test_untrusted_target_never_becomes_a_url_fetch (test_tiktok_probe.TikTokProbeTests.test_untrusted_target_never_becomes_a_url_fetch) ... ok",
+      "test_valid_target_is_only_a_handle_or_exact_tiktok_live_url (test_tiktok_probe.TikTokProbeTests.test_valid_target_is_only_a_handle_or_exact_tiktok_live_url) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 24 tests in 3.371s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "name": "clone",
+    "command": "git clone --no-hardlinks --no-checkout /home/thaitoan/projects/ai-livestream-sales-agent-week9 /tmp/week9-task8-reproduction-20093d3",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:10.637054+00:00",
+    "finished_at_utc": "2026-12-06T03:59:10.766378+00:00",
+    "exit_code": 0,
+    "log": "clone.txt",
+    "log_sha256": "a900895a06f5404eed7c4ffbffa6cb4e0fbfc226a10746cbf526470a69984205",
+    "unittest": null,
+    "tail": [
+      "Cloning into '/tmp/week9-task8-reproduction-20093d3'...",
+      "done."
+    ]
+  },
+  {
+    "name": "clone-checkout",
+    "command": "git checkout --detach 20093d338666823b261c7aba6b4ac00e298bd062",
+    "cwd": "/tmp/week9-task8-reproduction-20093d3",
+    "started_at_utc": "2026-12-06T03:59:10.766436+00:00",
+    "finished_at_utc": "2026-12-06T03:59:10.822676+00:00",
+    "exit_code": 0,
+    "log": "clone-checkout.txt",
+    "log_sha256": "91384d8aac6ef1d3972bdb8dde30140e36f9f8fbfb5dd12eebc513ddabee2926",
+    "unittest": null,
+    "tail": [
+      "HEAD is now at 20093d3 fix: retain planned comparison coverage and restrict graph snapshots"
+    ]
+  },
+  {
+    "name": "clone-unit",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python -m unittest discover -s tests -p 'test_*.py' -v",
+    "cwd": "/tmp/week9-task8-reproduction-20093d3",
+    "started_at_utc": "2026-12-06T03:59:10.822897+00:00",
+    "finished_at_utc": "2026-12-06T03:59:21.190150+00:00",
+    "exit_code": 0,
+    "log": "clone-unit.txt",
+    "log_sha256": "90ddacfe681ee62c422e8d1fdfc36b80c8d1a09473fe3316a78539a00c194cbb",
+    "unittest": [
+      "390",
+      "8.534"
+    ],
+    "tail": [
+      "Recorded /tmp/tmpf_9m7gzf/roundtrip; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpybh8u9at/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmprb_bn054/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpd2zr6_9c/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpcfsj2aex/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmpnk3nqpbx/run; acceptance/audio remain independently unverified.",
+      "Recorded /tmp/tmp9mpthtjv/run; acceptance/audio remain independently unverified."
+    ]
+  },
+  {
+    "name": "clone-data",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python tests/week7/check_data.py",
+    "cwd": "/tmp/week9-task8-reproduction-20093d3",
+    "started_at_utc": "2026-12-06T03:59:10.823148+00:00",
+    "finished_at_utc": "2026-12-06T03:59:10.845846+00:00",
+    "exit_code": 0,
+    "log": "clone-data.txt",
+    "log_sha256": "a820936a47ede4352c3e1b618455c1991da8272ad2ba0bca180ee9009a0fec25",
+    "unittest": null,
+    "tail": [
+      "DATA CHECK OK; product count: 15",
+      "SOLD OUT: ['SP003', 'SP012']",
+      "products.json SHA256 2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+      "store_policy.md SHA256 1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656"
+    ]
+  },
+  {
+    "name": "clone-graph-build",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/build_week9_graph.py --pack tests/fixtures/week9/technical_fixture --artifact-root .week9-build/task8-reproduction --profile current_catalog",
+    "cwd": "/tmp/week9-task8-reproduction-20093d3",
+    "started_at_utc": "2026-12-06T03:59:10.845924+00:00",
+    "finished_at_utc": "2026-12-06T03:59:10.910627+00:00",
+    "exit_code": 0,
+    "log": "clone-graph-build.txt",
+    "log_sha256": "babf9ffb097c336628b05ec63da914e1620d9c3a023821792fdf8add1f9e8039",
+    "unittest": null,
+    "tail": [
+      "{\"graph_version\": \"efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957\", \"artifact_dir\": \".week9-build/task8-reproduction/efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957\", \"review_status\": \"provenance_validated_human_review_unverified\"}"
+    ]
+  },
+  {
+    "name": "clone-replay-dryrun",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/replay_comments.py --session-id validation-only --input tests/week7/comments_week7.json --dry-run",
+    "cwd": "/tmp/week9-task8-reproduction-20093d3",
+    "started_at_utc": "2026-12-06T03:59:10.910704+00:00",
+    "finished_at_utc": "2026-12-06T03:59:10.965991+00:00",
+    "exit_code": 0,
+    "log": "clone-replay-dryrun.txt",
+    "log_sha256": "d3765dccc7ad5f9201ae24d1168fe08fa267b9ea7524d3716032bf2f886bab8d",
+    "unittest": null,
+    "tail": [
+      "      \"live_id\": \"quynh-week7-01\",",
+      "      \"http_status\": null,",
+      "      \"status\": \"dry_run\",",
+      "      \"request_id\": null",
+      "    }",
+      "  ]",
+      "}"
+    ]
+  },
+  {
+    "name": "clone-ui",
+    "command": "node tests/comment_ui_test.js",
+    "cwd": "/tmp/week9-task8-reproduction-20093d3",
+    "started_at_utc": "2026-12-06T03:59:10.966053+00:00",
+    "finished_at_utc": "2026-12-06T03:59:10.992394+00:00",
+    "exit_code": 0,
+    "log": "clone-ui.txt",
+    "log_sha256": "9f3055e1bf6bfc38225e8503c815d6b521329bea542dfa8ca1595ccc9703a606",
+    "unittest": null,
+    "tail": [
+      "Operator UI behavior tests passed"
+    ]
+  },
+  {
+    "name": "evaluation-offline",
+    "command": "/home/thaitoan/miniconda3/envs/livetalking/bin/python scripts/evaluate_week9.py --output-dir reports/week9/runs/technical-unrun-20261206-task8 --variant candidate",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T03:59:55.090184+00:00",
+    "finished_at_utc": "2026-12-06T03:59:55.142653+00:00",
+    "exit_code": 0,
+    "log": "evaluation-offline.txt",
+    "log_sha256": "e34b5ee217bed1f2f187aa7419a8e1e0f08fa763e055644af3418aba5d4ed1f6",
+    "unittest": null,
+    "tail": [
+      "Recorded reports/week9/runs/technical-unrun-20261206-task8; acceptance/audio remain independently unverified."
+    ]
+  },
+  {
+    "name": "operator-graph-example",
+    "command": "bash -euc 'PY=/home/thaitoan/miniconda3/envs/livetalking/bin/python\nBUILD_ROOT=\"$PWD/.week9-build/operator-NEW\"\nmkdir -p \"$PWD/.week9-build\"\nmkdir \"$BUILD_ROOT\"\n\"$PY\" scripts/build_week9_graph.py \\\n  --pack tests/fixtures/week9/technical_fixture \\\n  --artifact-root \"$BUILD_ROOT\" --profile current_catalog > \"$BUILD_ROOT/build.json\"\nexport AGENT_RETRIEVAL_MODE=graph\nexport AGENT_GRAPH_SOURCE_ROOT=\"$PWD/tests/fixtures/week9/technical_fixture\"\nexport AGENT_GRAPH_VERSION=\"$(\"$PY\" -c '\"'\"'import json,sys; print(json.load(open(sys.argv[1]))[\"graph_version\"])'\"'\"' \"$BUILD_ROOT/build.json\")\"\nexport AGENT_GRAPH_ARTIFACT_DIR=\"$BUILD_ROOT/$AGENT_GRAPH_VERSION\"\nexport AGENT_GRAPH_SOURCE_HASHES=\"$(\"$PY\" - <<'\"'\"'PY'\"'\"'\nimport json, os\nfrom agent.knowledge_graph import load_graph\ng = load_graph(os.environ['\"'\"'AGENT_GRAPH_ARTIFACT_DIR'\"'\"'],\n    source_root=os.environ['\"'\"'AGENT_GRAPH_SOURCE_ROOT'\"'\"'],\n    expected_graph_version=os.environ['\"'\"'AGENT_GRAPH_VERSION'\"'\"'])\nprint(json.dumps({k: {n: s[n] for n in ('\"'\"'raw_sha256'\"'\"', '\"'\"'lf_sha256'\"'\"')}\n    for k, s in g.sources.items()}, sort_keys=True))\nPY\n)\"\n\"$PY\" - <<'\"'\"'PY'\"'\"'\nfrom agent.service import _runtime_graph\ng = _runtime_graph()  # exact four configured pins; no provider client/call\nprint('\"'\"'Graph pins loaded:'\"'\"', g.graph_version)\nPY\n'",
+    "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+    "started_at_utc": "2026-12-06T04:04:52.104461+00:00",
+    "finished_at_utc": "2026-12-06T04:04:52.288480+00:00",
+    "exit_code": 0,
+    "log": "operator-graph-example.txt",
+    "log_sha256": "0dc23420f6e5d8f7d8f890185ba19cb7693a910085b068ae193b079c54dc2cf8",
+    "unittest": null,
+    "tail": [
+      "Graph pins loaded: efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "graph_version": "efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957",
+  "graph_json_sha256": "efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957",
+  "manifest_sha256": "249650dd03f02d3a37086501269cfc9cf34b9f8454cd05d4415930f2fc69ec2d",
+  "source_hashes": {
+    "catalog": {
+      "raw_sha256": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+      "lf_sha256": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f"
+    },
+    "policy": {
+      "raw_sha256": "6a07d648d2816ef4807f146cfa5aa242669d266297d7b95bccd74a28f0f139e0",
+      "lf_sha256": "6a07d648d2816ef4807f146cfa5aa242669d266297d7b95bccd74a28f0f139e0"
+    }
+  },
+  "review_status": "provenance_validated_human_review_unverified",
+  "pack_kind": "technical_fixture",
+  "entities": 131,
+  "facts": 200,
+  "separate_clone_graph_equal": true,
+  "both_load_with_exact_pins": true,
+  "graph_artifact_not_committed": true
+}

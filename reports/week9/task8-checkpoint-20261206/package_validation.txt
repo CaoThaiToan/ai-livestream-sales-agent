@@ -1,0 +1,6 @@
+PASS: original tracked code/config/case/fixture hashes unchanged; only intended existing docs modified.
+PASS: check exits, exact log hashes, fresh390/2skip twice and24native validated.
+PASS:20mock rows,30offline rows with no attempt timestamps or actual answers.
+PASS: local relative links resolve (packaging metadata validated when written).
+Public logs are offline synthetic tests/fixture data, not private native captures; original D1 aggregates/hashes retained.
+Task8 review and whole-branch review remain PENDING.

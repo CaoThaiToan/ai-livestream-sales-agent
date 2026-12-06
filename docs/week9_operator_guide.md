@@ -119,3 +119,205 @@ canonical source/room/comment → attempt/request ID → private graph receipt/t
 Không sửa expected/actual hoặc hash để làm xanh. Các test socket/queue local
 chỉ chứng minh transport/dispatch; thiếu khóa/server/avatar/human thì ghi
 **BLOCKED / G4 chưa đạt**, không dùng replay/simulated thay bằng chứng live.
+
+## Checkpoint code và graph thực tế — cập nhật 06/12/2026
+
+Nhánh `feature/week9-live-graph`, mã đã kiểm `20093d3`; xem
+[bàn giao](week10_handoff.md), [manifest](../reports/week9/freeze_manifest.md),
+[graph schema/API](week9_graph_contract.md), [trace](week9_retrieval_trace.md)
+và [evaluator](week9_evaluation.md). Task8/whole-branch review còn PENDING;
+đây chưa phải LIVE freeze. Đã chạy390unit (388pass/2skip),24native môi trường
+riêng,20mock,data15,graph/dry-run10/UI và clone riêng tái lập code+graph.
+Các lệnh dưới là runbook cho lượt **mới**; không phải nhật ký đã chạy dịch vụ.
+
+### Tái lập code không cần gọi dịch vụ
+
+Đã thử clone riêng chính mã tuần9, dùng interpreter tuyệt đối hiện có; không cài
+vào môi trường media hoặc sao chép `.env`. Máy khác cần môi trường phụ thuộc
+phù hợp; [versions đã quan sát](../reports/week9/task8-checkpoint-20261206/dependencies.json)
+không phải lockfile đầy đủ. Chọn đích clone chưa tồn tại:
+
+```bash
+git clone --no-hardlinks --no-checkout \
+  /home/thaitoan/projects/ai-livestream-sales-agent-week9 /tmp/week9-reproduce-NEW
+cd /tmp/week9-reproduce-NEW
+git checkout --detach 20093d338666823b261c7aba6b4ac00e298bd062
+PY=/home/thaitoan/miniconda3/envs/livetalking/bin/python
+"$PY" -m unittest discover -s tests -p 'test_*.py' -v
+"$PY" tests/week7/check_data.py
+node tests/comment_ui_test.js
+"$PY" scripts/replay_comments.py --session-id validation-only \
+  --input tests/week7/comments_week7.json --dry-run
+```
+
+Đọc fixture đã commit, không chạy generator hoặc sửa hash/đáp án để đạt test.
+Build graph ở bước sau. Clone code này chưa có tài liệu Task8 về sau hoặc asset;
+đọc handoff từ nhánh bàn giao. Kết quả thực tế của clone Task8 nằm ở
+[rollback record](../reports/week9/task8-checkpoint-20261206/rollback.md).
+
+### Build và pin graph đúng artifact/source
+
+Ví dụ này dùng **technical_fixture simulated/pending**, không phải dữ liệu Quỳnh
+đã rà. Với pack được rà về sau, phải chọn pack/trust root có chủ đích, kiểm
+schema/hash và ghi mốc mới. Chạy từ repo/clone; `PY` như trên. Đổi `NEW` cho
+mỗi lượt; giữ mọi lượt lỗi:
+
+```bash
+BUILD_ROOT="$PWD/.week9-build/operator-NEW"
+mkdir -p "$PWD/.week9-build"
+mkdir "$BUILD_ROOT"
+"$PY" scripts/build_week9_graph.py \
+  --pack tests/fixtures/week9/technical_fixture \
+  --artifact-root "$BUILD_ROOT" --profile current_catalog > "$BUILD_ROOT/build.json"
+export AGENT_RETRIEVAL_MODE=graph
+export AGENT_GRAPH_SOURCE_ROOT="$PWD/tests/fixtures/week9/technical_fixture"
+export AGENT_GRAPH_VERSION="$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["graph_version"])' "$BUILD_ROOT/build.json")"
+export AGENT_GRAPH_ARTIFACT_DIR="$BUILD_ROOT/$AGENT_GRAPH_VERSION"
+export AGENT_GRAPH_SOURCE_HASHES="$("$PY" - <<'PY'
+import json, os
+from agent.knowledge_graph import load_graph
+g = load_graph(os.environ['AGENT_GRAPH_ARTIFACT_DIR'],
+    source_root=os.environ['AGENT_GRAPH_SOURCE_ROOT'],
+    expected_graph_version=os.environ['AGENT_GRAPH_VERSION'])
+print(json.dumps({k: {n: s[n] for n in ('raw_sha256', 'lf_sha256')}
+    for k, s in g.sources.items()}, sort_keys=True))
+PY
+)"
+"$PY" - <<'PY'
+from agent.service import _runtime_graph
+g = _runtime_graph()  # exact four configured pins; no provider client/call
+print('Graph pins loaded:', g.graph_version)
+PY
+```
+
+`build.json` phải là JSON thành công; nếu build/parse/load lỗi, dừng trước server,
+không tiếp tục bằng cấu hình cũ. Mã ví dụ đã được kiểm offline ở checkpoint.
+Graph kỹ thuật hiện tại có digest
+`efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957`.
+Đối chiếu [graph identity/source pins](../reports/week9/task8-checkpoint-20261206/graph_identity.json)
+và [manifest build thật](../reports/week9/task8-checkpoint-20261206/graph_manifest.json).
+Manifest chứa timestamp build; graph bytes/pins mới là identity tái lập.
+Graph thiếu/stale/pin sai → error; không đổi sang JSON để gọi là graph thành công.
+So baseline phải chọn `AGENT_RETRIEVAL_MODE=json_baseline` rõ ràng và ghi khác biệt.
+
+### Cấu hình riêng cho nghiệm thu thật (chưa chạy ở Task8)
+
+Git không mang model/avatar. Đã có identity read-only của model và1101 file avatar
+ở [asset summary](../reports/week9/task8-checkpoint-20261206/asset_identity.json).
+Nếu cần dùng trong checkout khác trên máy Toản, chỉ sau khi kiểm hash/provision
+đúng, tạo liên kết tới nguồn hiện có và chỉ đọc; không ghi đè đích, không cài
+vào media env hoặc ghi vào asset gốc. Task8 **không** tạo link/load inference:
+
+```bash
+mkdir -p models data/avatars
+ln -s /home/thaitoan/projects/ai-livestream-sales-agent/models/wav2lip.pth models/wav2lip.pth
+ln -s /home/thaitoan/projects/ai-livestream-sales-agent/data/avatars/wav2lip256_avatar1 data/avatars/wav2lip256_avatar1
+```
+
+Lệnh `ln` chỉ áp dụng khi đích chưa tồn tại; nếu có, kiểm tra chứ không xóa/ghi đè.
+Symlink không cưỡng chế read-only; người vận hành phải giữ quyền/chế độ chỉ đọc
+và không dùng lệnh cập nhật asset. Clone Task8 chỉ kiểm code nên không cần link.
+
+Trong terminal server riêng, nhập khóa qua prompt kín; không sao chép `.env` từ
+checkout khác. Preflight trước đó thiếu khóa/server; Task8 không mở server.
+Ví dụ sau chỉ chạy khi người vận hành chủ động bắt đầu bài thật có quota:
+
+```bash
+export LLM_PROVIDER=gemini
+export LLM_MODEL=gemini-3.5-flash-lite
+read -rs -p 'Gemini API key: ' GEMINI_API_KEY; export GEMINI_API_KEY
+read -rs -p 'Viettel TTS token: ' VIETTEL_TTS_TOKEN; export VIETTEL_TTS_TOKEN
+read -rs -p 'Comment API token: ' COMMENT_API_TOKEN; export COMMENT_API_TOKEN
+mkdir -p .week9-private
+umask 077
+mkdir .week9-private/acceptance-NEW
+mkdir .week9-private/acceptance-NEW/traces .week9-private/acceptance-NEW/receipts
+export AGENT_TRACE_DIR="$PWD/.week9-private/acceptance-NEW/traces"
+export AGENT_ACCEPTANCE_RECEIPT_DIR="$PWD/.week9-private/acceptance-NEW/receipts"
+"$PY" app.py --transport webrtc --model wav2lip --avatar_id wav2lip256_avatar1 \
+  --tts vietteltts --REF_FILE hn-leyen --listenport 8010
+```
+
+Nếu dùng checkout khác thì chọn port không xung đột và cập nhật URL collector/UI.
+`config.yaml` vẫn có Edge mặc định: giữ explicit Viettel/hn-leyen ở CLI. TTS
+không được suy từ file config chưa invoke. Giữ cùng graph env ở **terminal server**;
+collector environment không thay thế server graph env. Mở WebRTC Start/loa, lấy
+SID mới từ `/offer` hoặc `document.getElementById('sessionid').value`; không dùng
+SID0 trước Start. Giữ server chỉ loopback/LAN tin cậy, không mở Internet mặc định.
+
+Trace thường JSONL là prewrite pending/false, rotate2×10MiB. Receipt riêng của
+cùng request mới attests prior write, không tự chứng minh nội dung hoặc audio.
+Receipt private0700/0600, không rotate; tài liệu hiện nói10,000 nhưng minor
+MIN-RECEIPT-CAP có thể cho10,001, chưa sửa. Không dùng cap đó làm kế hoạch lưu
+bằng chứng; export/bảo toàn trước khi đầy. Thiếu receipt/fsync lỗi → evidence
+unconfirmed, dù speech vẫn có thể tiếp tục. Không xuất raw query/trace/native ID
+qua public API/Git/video; clip công khai phải che danh tính/token và trỏ tới
+aggregate/log hash thật, private mapping giữ tại nơi riêng.
+
+### Chuẩn bị/nhập/chạy evaluator đúng phạm vi
+
+Chuẩn bị offline không dùng quota, không đi qua nguồn/queue/audio, không tạo
+answer thật; dùng output mới:
+
+```bash
+"$PY" scripts/evaluate_week9.py \
+  --output-dir reports/week9/runs/offline-NEW --variant candidate
+"$PY" scripts/evaluate_week9.py \
+  --output-dir /private/review-import-NEW --import-run /private/review-staging-run
+"$PY" scripts/evaluate_week9.py \
+  --output-dir /private/comparison-NEW --import-run /private/reviewed-candidate \
+  --compare-baseline /private/reviewed-baseline
+```
+
+Giữ run gốc bất biến; staging/import chỉ thêm quan sát thật, reviewer/basis/evidence;
+không author signoff Quỳnh. Optional paid path dưới đây **direct-agent text-only**,
+không gửi HTTP/TTS/collector, không được ghi LIVE. Cần chủ động cho phép quota,
+model/key hợp lệ và cùng retrieval mode đã pin:
+
+```bash
+"$PY" scripts/evaluate_week9.py --output-dir /private/direct-agent-NEW \
+  --execution-mode services --allow-paid-services --sid fresh-session-id \
+  --retrieval-mode graph --case P01 --case P02 --interval 2
+```
+
+Chỉ chọn content subset, không đưa action F/E vào câu hỏi; fail đầu dừng, không
+retry ngầm. Retest phải output mới với `--retest-run /private/prior-run` và
+`--retest-of prior-attempt-id`, đúng một case, giữ lịch sử cũ. K9/L9 chưa có schema/
+golds đã rà: evaluator fail-closed khi file mới xuất hiện, không tự đoán. Mẫu số
+content gồm mọi attempted eligible case kể cả lỗi/thiếu đáp; F/E, K9 kỹ thuật,
+L9, audio/retrieval/latency phải tách. Cặp baseline/candidate giữ toàn bộ planned
+cohort và incomplete/mismatch; chưa có chấm/nghe thì không có improvement claim.
+
+### Trình tự nghiệm thu còn chờ
+
+1. Controller review Task8 và whole branch/triage minors; giữ mọi finding/fix và
+   retest mốc mã mới nếu có sửa code. Chưa push/freeze từ checkpoint này.
+2. Nhận pack/alias/policy dictionary và K9/L9/golds được Quỳnh rà; build/load
+   từ source thật đúng hash. Không thay technical fixture thành “reviewed”.
+3. Khi người dùng có thể phối hợp: G1 đối chiếu≥5comment bằng native app và
+   private capture, gồm timestamp/ID/text; vẫn ghi not_verified cho tới khi làm.
+4. Cấu hình dịch vụ/graph/receipt, WebRTC/SID mới, kiểm nghe. Chạy collector ở
+   mục đầu trên target tự chọn, private directory mới; bảo toàn native→canonical→
+   attempt/request→private receipt→actual answer→heard full audio cùng lượt.
+   Đây mới là bài G4;202/completed hoặc server audio-end không thay nghe thật.
+5. Hồi quy30ca và K9/L9 khi đã có; chấm riêng content/audio/flow/retrieval; ghi
+   lỗi và retest giữ bản gốc. Lỗi stop/cancel/disconnect/LLM/TTS/no-audio thực tế
+   cần môi trường thử riêng; không có public fault endpoint.
+6. Quỳnh thử runbook từ phiên mới. Kiểm stop có kiểm soát (Ctrl-C intake không
+   drain backlog), SID mới phải run/directory mới; collector404 dừng intake,
+   giữ unresolved intent và kiểm trạng thái trước gửi lại. Graph-stale dừng bài,
+   khôi phục đúng artifact/pins thay vì fallback; restart dịch vụ có chủ đích,
+   lấy SID mới, kiểm câu mới, không replay backlog. Ghi quan sát/nghe thật.
+7. Hai soak riêng20–30phút sau sửa cuối, ít nhất bằng chứng LIVE nguồn chính;
+   không cố restart/đổi khóa giữa phiên dự kiến đạt. Xen câu đơn/đợt5 câu,
+   bảo toàn failed attempts. Timing3câu ngắn×4lượt, queue rỗng/ID mới, tách
+   warm-up/mạng; báo n/median/min–max server và heard audio riêng, missing/errors;
+   không suy p95/SLA từ12mẫu. Hiện n=0, không có thời gian/audio đã đo.
+8. Dùng checkout tuần9 riêng + graph/source manifest đã kiểm, secret cấu hình
+   tại chỗ và asset reuse rõ; nghe giá/hết hàng/duplicate. Muốn nói phục hồi
+   nguồn thật thì chạy collector thật ở checkout đó. Clone Task8 chỉ CODE pass.
+9. Hai diễn tập5–7phút, lượt2sau restart, có ngoài kịch bản/video với tiếng;
+   che token/danh tính, liên kết evidence thật. Tất cả hiện not_run.
+10. Ghi manifest mốc đã kiểm cuối, dirty/dependencies/source/graph/cases/assets,
+    issue/đóng góp/evidence và quyết định reviewer/human thực tế rồi mới quyết
+    định freeze/push nhánh. Không merge main, không tuyên bố Facebook chưa thử.

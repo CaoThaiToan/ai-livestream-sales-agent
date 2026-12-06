@@ -1,0 +1,34 @@
+{
+  "schema_version": "week9-source-observation-v1",
+  "purpose": "explicit_reconnect_native_identity_check",
+  "platform": "tiktok",
+  "input_mode": "live_capture",
+  "collector_version": "tiktok-capture/1;TikTokLive/7.0.1",
+  "started_at": "2026-12-05T19:33:18.359061+00:00",
+  "finished_at": "2026-12-05T19:35:19.827250+00:00",
+  "duration_limit_seconds": 120,
+  "termination_status": "timeout",
+  "termination_meaning": "configured_observation_deadline",
+  "comment_count": 6,
+  "postconnection_timestamp_count": 0,
+  "same_room_as_first_run": true,
+  "overlap_native_comment_ids": 6,
+  "overlap_raw_text_equal": true,
+  "overlap_canonical_payload_equal": true,
+  "registry_duplicate_count": 6,
+  "registry_new_count": 0,
+  "registry_conflict_count": 0,
+  "actual_queue_submission": false,
+  "active_SID_used": false,
+  "audio_or_graph_evidence": false,
+  "five_comment_human_comparison": "pending",
+  "G1_acceptance": "not_verified",
+  "private_evidence_in_git": false,
+  "capture_hashes": [
+    {
+      "file": "capture-001.jsonl",
+      "sha256": "681c77703422500c4b15f229dc3774c0dfb771cc15312058089e7a37befe61df",
+      "bytes": 2902
+    }
+  ]
+}

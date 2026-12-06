@@ -1,0 +1,17 @@
+{
+  "tested_code_commit": "20093d338666823b261c7aba6b4ac00e298bd062",
+  "branch": "feature/week9-live-graph",
+  "checked_at_utc": "2026-12-06T03:59:00.276326+00:00",
+  "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "porcelain_untracked_all": [
+    "?? docs/week9_progress.md",
+    "?? reports/week9/d1-source-20261206-01/README.md",
+    "?? reports/week9/d1-source-20261206-01/normalization-preview.json",
+    "?? reports/week9/d1-source-20261206-01/summary.json",
+    "?? reports/week9/d1-source-20261206-02-reconnect/README.md",
+    "?? reports/week9/d1-source-20261206-02-reconnect/summary.json",
+    "?? reports/week9/issues.md",
+    "?? reports/week9/task8-checkpoint-20261206/source_hashes.json"
+  ],
+  "scope": "Engineering code checkpoint; Task8 and whole-branch review pending; not LIVE freeze"
+}

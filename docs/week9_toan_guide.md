@@ -1,5 +1,13 @@
 # Tuần 9 của Toản — bắt đầu từ đâu
 
+> Cập nhật kỹ thuật 06/12/2026: nhánh hiện tại `feature/week9-live-graph`,
+> mã đã kiểm `20093d3`. Collector/normalizer, graph/retriever, trace/receipt,
+> dispatcher và evaluator đã triển khai. Đọc [bàn giao hiện tại](week10_handoff.md),
+> [graph contract thực tế](week9_graph_contract.md) và [runbook](week9_operator_guide.md).
+> Đây là checkpoint kỹ thuật; Task8/whole-branch review còn PENDING, không phải
+> nghiệm thu LIVE/audio. G1/G4, dữ liệu đã rà/K9/L9/chấm và xác nhận Quỳnh vẫn chờ.
+> Nội dung kế hoạch/baseline bên dưới được giữ như lịch sử, không thay trạng thái hiện tại.
+
 Ngày06/12/2026. Đây là kế hoạch trước triển khai; chưa chạy collector hoặc
 xây KG/RAG trong lần soạn. Nền tuần7–8 đã push `f0bcc8e` trên
 `feature/week8-operator`; mã validation cuối `edb7807`.

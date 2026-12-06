@@ -1,0 +1,915 @@
+INFO:utils.logger:Registered tts/vietteltts: ViettelTTS
+test_custom_provider_needs_explicit_endpoint (test_agent_contract.AgentContractTests.test_custom_provider_needs_explicit_endpoint) ... ok
+test_malformed_llm_responses_become_safe_errors (test_agent_contract.AgentContractTests.test_malformed_llm_responses_become_safe_errors) ... ok
+test_provider_does_not_borrow_another_providers_key (test_agent_contract.AgentContractTests.test_provider_does_not_borrow_another_providers_key) ... ok
+test_lazy_model_load_constructs_one_model_across_threads (test_asr_server.ASRServerConcurrencyTestCase.test_lazy_model_load_constructs_one_model_across_threads) ... ok
+test_shared_model_generate_is_serialized_across_threads (test_asr_server.ASRServerConcurrencyTestCase.test_shared_model_generate_is_serialized_across_threads) ... ok
+test_cancel_waiting_removes_exact_item_and_frees_capacity (test_comment_controls.CommentControlTests.test_cancel_waiting_removes_exact_item_and_frees_capacity) ... INFO:utils.logger:latency request_id=268624c671a34c408a5a54888402e9d6 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ef98d7b986d54fa79e71eb8b8fc8fd19 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b8c98be9a691439d9e0aa5f58b562270 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e15592d566cb4c78a60140661cf35684 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7a4fa4a66de44d909625e5ca8ccf999f stage=comment_received elapsed=0.000s
+ok
+test_control_rejects_unknown_session_action_and_stale_request (test_comment_controls.CommentControlTests.test_control_rejects_unknown_session_action_and_stale_request) ... ok
+test_detached_session_cancels_waiting_and_disappears_from_snapshot (test_comment_controls.CommentControlTests.test_detached_session_cancels_waiting_and_disappears_from_snapshot) ... INFO:utils.logger:latency request_id=efd69b1892384bdcab80f64be4df4b93 stage=comment_received elapsed=0.000s
+ok
+test_failed_flush_remains_blocked_and_snapshot_hides_provider_exception (test_comment_controls.CommentControlTests.test_failed_flush_remains_blocked_and_snapshot_hides_provider_exception) ... INFO:utils.logger:latency request_id=9d2700f6a306416a8cd66329cf27c8f5 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=9d2700f6a306416a8cd66329cf27c8f5 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=d0cf9214e8e645cda669cbc6cce5bc0c stage=comment_received elapsed=0.000s
+ERROR:utils.logger:comment queue audio flush failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/server/comment_queue.py", line 517, in _flush
+    flush()
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_controls.py", line 315, in fail_flush
+    raise RuntimeError("sensitive raw provider detail")
+RuntimeError: sensitive raw provider detail
+ok
+test_intake_pause_preserves_duplicate_and_resume_is_idempotent (test_comment_controls.CommentControlTests.test_intake_pause_preserves_duplicate_and_resume_is_idempotent) ... INFO:utils.logger:latency request_id=9b255ffcccf64ae2bf880811769cb788 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5d01043f8a0f4de8a24805f57cf08e49 stage=comment_received elapsed=0.000s
+ok
+test_late_agent_result_cannot_update_cancelled_or_successor_comment (test_comment_controls.CommentControlTests.test_late_agent_result_cannot_update_cancelled_or_successor_comment) ... INFO:utils.logger:latency request_id=8c010690146f419cb6f4aeb8494c8e7a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=8c010690146f419cb6f4aeb8494c8e7a stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=a0ebf20553ba48d49a8bc3ba8ba8014f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a0ebf20553ba48d49a8bc3ba8ba8014f stage=comment_worker_start elapsed=0.001s duration=0.001s
+ok
+test_processing_pause_acknowledgement_prevents_next_dequeue (test_comment_controls.CommentControlTests.test_processing_pause_acknowledgement_prevents_next_dequeue) ... INFO:utils.logger:latency request_id=9a37abdf7faf49538975e8523cee3e15 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=9a37abdf7faf49538975e8523cee3e15 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=a1cf5999918f4f4d87d9460f6dc5ccc4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a1cf5999918f4f4d87d9460f6dc5ccc4 stage=comment_worker_start elapsed=0.056s duration=0.056s
+ok
+test_snapshot_is_bounded_safe_and_preserves_waiting_fifo (test_comment_controls.CommentControlTests.test_snapshot_is_bounded_safe_and_preserves_waiting_fifo) ... INFO:utils.logger:latency request_id=6fea0903c9584f6aa95850a45bc83288 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2f13a4fc78f14e65ac1e5fdd37c37e5f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=c1079a0c867e4a6c8a7a15a752422853 stage=comment_received elapsed=0.000s
+ok
+test_snapshot_returns_none_for_missing_session_and_caps_limit (test_comment_controls.CommentControlTests.test_snapshot_returns_none_for_missing_session_and_caps_limit) ... INFO:utils.logger:latency request_id=cfb745fd1c1c4a9682665870646a46b1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=cfb745fd1c1c4a9682665870646a46b1 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=ead70d243db34812b7b1d18243b71dcf stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ead70d243db34812b7b1d18243b71dcf stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=19a23fc073354c19a33cd07598725403 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=19a23fc073354c19a33cd07598725403 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=2a5030e847884b0ab5fd05207d13188c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2a5030e847884b0ab5fd05207d13188c stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=1868de6de3b3448dbd2424b2a699cc7e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1868de6de3b3448dbd2424b2a699cc7e stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=0fa2bc1f878d422985fd976f5acf3f16 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0fa2bc1f878d422985fd976f5acf3f16 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=7333a1b07e0f480ea099e4f4f5849483 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7333a1b07e0f480ea099e4f4f5849483 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=f8477c682c794f8586082c9983192809 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=f8477c682c794f8586082c9983192809 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=227d5491fef04e348ad08144f11ec512 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=227d5491fef04e348ad08144f11ec512 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=20dcd3db57034ba79d2d5503e3c65202 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=20dcd3db57034ba79d2d5503e3c65202 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=2b654111d96f470293c1fc2feeddc3f3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2b654111d96f470293c1fc2feeddc3f3 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=7b98a93a93654cd8ad37527ca13d4f01 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7b98a93a93654cd8ad37527ca13d4f01 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=cbb541b10c2b4356a8183bfb9fd8f4dd stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=cbb541b10c2b4356a8183bfb9fd8f4dd stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=c9f05066b7f740e884ba2bc6f2c04634 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=c9f05066b7f740e884ba2bc6f2c04634 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=bc58e0191db74d829053f3736f791c59 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=bc58e0191db74d829053f3736f791c59 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=0ff57a72db354ef7a96b0a9119c76c3f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0ff57a72db354ef7a96b0a9119c76c3f stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=1a764a46ab564727907fcdf3df66dccb stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1a764a46ab564727907fcdf3df66dccb stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=106fe1dd269e4e31bc30c13ccd3ea23b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=106fe1dd269e4e31bc30c13ccd3ea23b stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=ec921ab5ffde424cbd46f126dcb74a84 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ec921ab5ffde424cbd46f126dcb74a84 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=a5878ab20b7c4513b6fd510b208270ee stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a5878ab20b7c4513b6fd510b208270ee stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=4ba297056b5545ae92e704f006ecc5ea stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=4ba297056b5545ae92e704f006ecc5ea stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=3194ba3557d941a4ba592cce895a7f1a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3194ba3557d941a4ba592cce895a7f1a stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=924a23b12d92460db802415068267350 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=924a23b12d92460db802415068267350 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=331845fd995446eeb6a6cc7ebdf5bca9 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=331845fd995446eeb6a6cc7ebdf5bca9 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=c822168c97da4b8a93ef96ffc117a8fd stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=c822168c97da4b8a93ef96ffc117a8fd stage=comment_worker_start elapsed=0.001s duration=0.000s
+ok
+test_stop_active_signals_cleanup_and_waits_before_next_request (test_comment_controls.CommentControlTests.test_stop_active_signals_cleanup_and_waits_before_next_request) ... INFO:utils.logger:latency request_id=0a9bcafdad334f028fa13435323d4420 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0a9bcafdad334f028fa13435323d4420 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=6219d781775e414fa7a63516843d950e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6219d781775e414fa7a63516843d950e stage=comment_worker_start elapsed=0.051s duration=0.051s
+ok
+test_stop_rejects_stale_or_non_active_request (test_comment_controls.CommentControlTests.test_stop_rejects_stale_or_non_active_request) ... INFO:utils.logger:latency request_id=5e33b2c90fdf4522847b9049b19eedb2 stage=comment_received elapsed=0.000s
+ok
+test_accepts_text_and_identifiers_at_queue_limits (test_comment_events.FixtureEventTests.test_accepts_text_and_identifiers_at_queue_limits) ... ok
+test_adapter_import_does_not_load_llm_or_queue_dependencies (test_comment_events.FixtureEventTests.test_adapter_import_does_not_load_llm_or_queue_dependencies) ... ok
+test_empty_and_overlong_identifiers_and_text_are_rejected (test_comment_events.FixtureEventTests.test_empty_and_overlong_identifiers_and_text_are_rejected) ... ok
+test_encoded_live_id_limit_counts_json_overhead_and_escaping (test_comment_events.FixtureEventTests.test_encoded_live_id_limit_counts_json_overhead_and_escaping) ... ok
+test_json_identity_preserves_unicode_delimiters_and_raw_live_id (test_comment_events.FixtureEventTests.test_json_identity_preserves_unicode_delimiters_and_raw_live_id) ... ok
+test_maps_exact_schema_to_the_six_queue_fields_without_mutating_input (test_comment_events.FixtureEventTests.test_maps_exact_schema_to_the_six_queue_fields_without_mutating_input) ... ok
+test_missing_extra_nonobject_and_nonstring_fields_are_rejected (test_comment_events.FixtureEventTests.test_missing_extra_nonobject_and_nonstring_fields_are_rejected) ... ok
+test_real_collector_claims_and_unknown_platforms_are_rejected (test_comment_events.FixtureEventTests.test_real_collector_claims_and_unknown_platforms_are_rejected) ... ok
+test_same_live_and_comment_id_on_different_platforms_do_not_collide (test_comment_events.FixtureEventTests.test_same_live_and_comment_id_on_different_platforms_do_not_collide) ... ok
+test_supplied_fixture_preserves_seven_events_and_six_comment_ids (test_comment_events.FixtureEventTests.test_supplied_fixture_preserves_seven_events_and_six_comment_ids) ... ok
+test_timezone_offsets_are_preserved_and_invalid_timestamps_are_rejected (test_comment_events.FixtureEventTests.test_timezone_offsets_are_preserved_and_invalid_timestamps_are_rejected) ... ok
+test_enforces_identifier_text_and_timestamp_limits (test_comment_events.ReplayEventTests.test_enforces_identifier_text_and_timestamp_limits) ... ok
+test_preserves_canonical_values_without_mutation_and_uses_operator_session (test_comment_events.ReplayEventTests.test_preserves_canonical_values_without_mutation_and_uses_operator_session) ... ok
+test_rejects_live_sources_nonobjects_missing_extra_and_embedded_session (test_comment_events.ReplayEventTests.test_rejects_live_sources_nonobjects_missing_extra_and_embedded_session) ... ok
+test_requires_nonempty_strings_for_every_field (test_comment_events.ReplayEventTests.test_requires_nonempty_strings_for_every_field) ... ok
+test_requires_valid_datetime_with_timezone_and_preserves_representation (test_comment_events.ReplayEventTests.test_requires_valid_datetime_with_timezone_and_preserves_representation) ... ok
+test_answer_evidence_is_attached_to_matching_comment_request (test_comment_http.CommentHTTPTests.test_answer_evidence_is_attached_to_matching_comment_request) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:69: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:70: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = ''
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:253: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:253: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_queue_manager'] = self.manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:254: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:254: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=d369e9413e3042449a10275c1dd173b0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=d369e9413e3042449a10275c1dd173b0 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=d369e9413e3042449a10275c1dd173b0 stage=agent_start elapsed=0.001s
+INFO:utils.logger:latency request_id=d369e9413e3042449a10275c1dd173b0 stage=agent_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:Sales agent status=ok product_ids=['M220'] elapsed=0.001s
+ok
+test_closed_manager_and_existing_manual_speech_are_explicit_errors (test_comment_http.CommentHTTPTests.test_closed_manager_and_existing_manual_speech_are_explicit_errors) ... ok
+test_comment_input_requires_supported_playback_transport (test_comment_http.CommentHTTPTests.test_comment_input_requires_supported_playback_transport) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:457: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['opt'] = SimpleNamespace(transport=transport)
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:457: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['opt'] = SimpleNamespace(transport=transport)
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:461: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['opt'] = SimpleNamespace(transport='rtcpush')
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:461: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['opt'] = SimpleNamespace(transport='rtcpush')
+INFO:utils.logger:latency request_id=11c5a2eb37a144f9a19f0f4e12ef6709 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=11c5a2eb37a144f9a19f0f4e12ef6709 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_configured_token_is_required_for_submit_and_status (test_comment_http.CommentHTTPTests.test_configured_token_is_required_for_submit_and_status) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:340: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:340: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=b5269f691621496d8fbb6ec4d8d3f773 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b5269f691621496d8fbb6ec4d8d3f773 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_control_authenticates_before_reading_body_and_enforces_exact_schema (test_comment_http.CommentHTTPTests.test_control_authenticates_before_reading_body_and_enforces_exact_schema) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:143: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:143: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+ok
+test_control_cancels_exact_waiter_and_stops_active_record (test_comment_http.CommentHTTPTests.test_control_cancels_exact_waiter_and_stops_active_record) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:222: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:222: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=ca93be83e96149fb81143447ca584433 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ca93be83e96149fb81143447ca584433 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=6a48d1500fef4a9cae81543a20294c5c stage=comment_received elapsed=0.000s
+ok
+test_control_pause_preserves_duplicates_and_returns_stable_conflicts (test_comment_http.CommentHTTPTests.test_control_pause_preserves_duplicates_and_returns_stable_conflicts) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:196: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:196: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=5b08b15ecbbe4ae6a997f9acf5b21660 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5b08b15ecbbe4ae6a997f9acf5b21660 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_empty_manual_echo_does_not_leave_ownership_pending (test_comment_http.CommentHTTPTests.test_empty_manual_echo_does_not_leave_ownership_pending) ... INFO:utils.logger:latency request_id=7f9cddda8c44492e87387a635fb642d7 stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=89f066ea40b949f185c7de9263925ab1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=89f066ea40b949f185c7de9263925ab1 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_excessively_nested_json_is_invalid_without_invoking_processor (test_comment_http.CommentHTTPTests.test_excessively_nested_json_is_invalid_without_invoking_processor) ... ok
+test_interrupt_cancels_old_metadata_without_releasing_new_echo (test_comment_http.CommentHTTPTests.test_interrupt_cancels_old_metadata_without_releasing_new_echo) ... INFO:utils.logger:latency request_id=bae8d6e519144830b40ed7017bb460ae stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=c5d9601ffc384969a564ccb3b3c9709d stage=request_received elapsed=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'c5d9601ffc384969a564ccb3b3c9709d'}
+INFO:utils.logger:latency request_id=750fb6e27ae44f54b60ce9db18e79dd2 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=750fb6e27ae44f54b60ce9db18e79dd2 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_invalid_oversized_and_missing_session_never_invoke_processor (test_comment_http.CommentHTTPTests.test_invalid_oversized_and_missing_session_never_invoke_processor) ... ok
+test_lan_without_token_is_refused_before_reading_body (test_comment_http.CommentHTTPTests.test_lan_without_token_is_refused_before_reading_body) ... ok
+test_manual_agent_error_response_keeps_legacy_fallback_speech (test_comment_http.CommentHTTPTests.test_manual_agent_error_response_keeps_legacy_fallback_speech) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:433: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['llm_response'] = llm_response
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:433: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['llm_response'] = llm_response
+INFO:utils.logger:latency request_id=46416a68b02c47be86b71fecdc5f8ed8 stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=46416a68b02c47be86b71fecdc5f8ed8 stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=46416a68b02c47be86b71fecdc5f8ed8 stage=agent_error elapsed=0.000s duration=0.000s
+INFO:utils.logger:Sales agent status=error product_ids=[] elapsed=0.000s
+ok
+test_manual_echo_owns_avatar_until_actual_audio_end (test_comment_http.CommentHTTPTests.test_manual_echo_owns_avatar_until_actual_audio_end) ... INFO:utils.logger:latency request_id=d0d73a17e53c4b0fb782b3b72d8b21ba stage=request_received elapsed=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'd0d73a17e53c4b0fb782b3b72d8b21ba'}
+INFO:utils.logger:latency request_id=50fb4ae0a96943e9925eeec0113a55ef stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=50fb4ae0a96943e9925eeec0113a55ef stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_manual_failure_releases_ownership_and_cancels_queued_frames (test_comment_http.CommentHTTPTests.test_manual_failure_releases_ownership_and_cancels_queued_frames) ... INFO:utils.logger:latency request_id=3cfc2ecfba6f4720908192dda92302fa stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0794d5039e2f4cb9a9b6198821593fa1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0794d5039e2f4cb9a9b6198821593fa1 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_manual_human_does_not_interrupt_active_comment (test_comment_http.CommentHTTPTests.test_manual_human_does_not_interrupt_active_comment) ... INFO:utils.logger:latency request_id=cd992f146b9548dfbcfb90737b171bc6 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=cd992f146b9548dfbcfb90737b171bc6 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_native_source_auth_sid_and_duplicate_contract (test_comment_http.CommentHTTPTests.test_native_source_auth_sid_and_duplicate_contract) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:33: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:33: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+INFO:utils.logger:latency request_id=ebf72d2f97a84b3480e920b90822684c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ebf72d2f97a84b3480e920b90822684c stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_old_manual_chat_finishes_before_comments_can_start (test_comment_http.CommentHTTPTests.test_old_manual_chat_finishes_before_comments_can_start) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:399: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['llm_response'] = llm_response
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:399: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['llm_response'] = llm_response
+INFO:utils.logger:latency request_id=abe47be011b44ce3bafcc0dc30647bdc stage=request_received elapsed=0.000s
+INFO:utils.logger:latency request_id=abe47be011b44ce3bafcc0dc30647bdc stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=abe47be011b44ce3bafcc0dc30647bdc stage=agent_done elapsed=0.002s duration=0.002s
+INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.002s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'abe47be011b44ce3bafcc0dc30647bdc'}
+INFO:utils.logger:latency request_id=2f9b48e035b5456e80ec00238edcd742 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2f9b48e035b5456e80ec00238edcd742 stage=comment_worker_start elapsed=0.001s duration=0.001s
+ok
+test_pause_resume_rejects_request_id_without_changing_queue_flags (test_comment_http.CommentHTTPTests.test_pause_resume_rejects_request_id_without_changing_queue_flags) ... ok
+test_queue_snapshot_creates_empty_queue_only_for_live_session (test_comment_http.CommentHTTPTests.test_queue_snapshot_creates_empty_queue_only_for_live_session) ... ok
+test_queue_snapshot_is_bounded_public_and_authenticates_before_session_lookup (test_comment_http.CommentHTTPTests.test_queue_snapshot_is_bounded_public_and_authenticates_before_session_lookup) ... INFO:utils.logger:latency request_id=9c9a13b394364e36b9e5a375c84e1d06 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=9c9a13b394364e36b9e5a375c84e1d06 stage=comment_worker_start elapsed=0.000s duration=0.000s
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:112: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['comment_api_token'] = 'local-test-token'
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:112: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['comment_api_token'] = 'local-test-token'
+ok
+test_quynh_cli_reaches_real_http_queue_with_six_unique_answers (test_comment_http.CommentHTTPTests.test_quynh_cli_reaches_real_http_queue_with_six_unique_answers)
+Real urllib/aiohttp transport; speech is deliberately simulated. ... INFO:utils.logger:latency request_id=b8d242f047e84eb49ffebdbad0f92ea7 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b8d242f047e84eb49ffebdbad0f92ea7 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'b8d242f047e84eb49ffebdbad0f92ea7', 'comment_id': 'mock-comment-001'}
+INFO:utils.logger:latency request_id=a510da217ff247f980839add3f354f8c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a510da217ff247f980839add3f354f8c stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'a510da217ff247f980839add3f354f8c', 'comment_id': 'mock-comment-002'}
+INFO:utils.logger:latency request_id=2b498822bb714f3aaf871b51f31d9a00 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2b498822bb714f3aaf871b51f31d9a00 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '2b498822bb714f3aaf871b51f31d9a00', 'comment_id': 'mock-comment-003'}
+INFO:utils.logger:latency request_id=b7b7d06e9e054bc19d3b7473c616ce42 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b7b7d06e9e054bc19d3b7473c616ce42 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'b7b7d06e9e054bc19d3b7473c616ce42', 'comment_id': 'mock-comment-004'}
+INFO:utils.logger:latency request_id=eca783b474364ea886350c97f794e0cd stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=eca783b474364ea886350c97f794e0cd stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': 'eca783b474364ea886350c97f794e0cd', 'comment_id': 'mock-comment-005'}
+INFO:utils.logger:latency request_id=1abd1db6adbb47d29c086b08b17f9d26 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1abd1db6adbb47d29c086b08b17f9d26 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'request_id': '1abd1db6adbb47d29c086b08b17f9d26', 'comment_id': 'mock-comment-006'}
+ok
+test_quynh_wrapper_maps_platform_and_preserves_original_id (test_comment_http.CommentHTTPTests.test_quynh_wrapper_maps_platform_and_preserves_original_id) ... INFO:utils.logger:latency request_id=7e22acde5df94107b6de66ee0f6cddbb stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7e22acde5df94107b6de66ee0f6cddbb stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_real_http_accepts_deduplicates_and_exposes_bound_request (test_comment_http.CommentHTTPTests.test_real_http_accepts_deduplicates_and_exposes_bound_request) ... INFO:utils.logger:latency request_id=cf677febd75744a5bac77fb7f5ec13d4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=cf677febd75744a5bac77fb7f5ec13d4 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_uncaught_manual_executor_error_releases_ownership (test_comment_http.CommentHTTPTests.test_uncaught_manual_executor_error_releases_ownership) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:515: DeprecationWarning: Changing state of started or joined application is deprecated
+  self.app['llm_response'] = lambda *_: (_ for _ in ()).throw(RuntimeError('manual executor failed'))
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_http.py:515: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  self.app['llm_response'] = lambda *_: (_ for _ in ()).throw(RuntimeError('manual executor failed'))
+INFO:utils.logger:latency request_id=a3ae7792343443c8a99b18a4f3baa21c stage=request_received elapsed=0.000s
+ERROR:utils.logger:manual executor failed request_id=a3ae7792343443c8a99b18a4f3baa21c
+INFO:utils.logger:latency request_id=cf7d732b1cf44582968bc8f9fa85a0c4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=cf7d732b1cf44582968bc8f9fa85a0c4 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_untracked_custom_audio_explicitly_requires_reconnect_for_comments (test_comment_http.CommentHTTPTests.test_untracked_custom_audio_explicitly_requires_reconnect_for_comments) ... ok
+test_upload_owns_avatar_until_its_audio_end (test_comment_http.CommentHTTPTests.test_upload_owns_avatar_until_its_audio_end) ... INFO:utils.logger:notify:{'status': 'end'}
+INFO:utils.logger:latency request_id=b3bf3b968994477ab50fac8d0f3ec6d4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b3bf3b968994477ab50fac8d0f3ec6d4 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_audio_end_cannot_complete_a_waiting_comment (test_comment_lifecycle.CommentLifecycleTests.test_audio_end_cannot_complete_a_waiting_comment) ... INFO:utils.logger:latency request_id=acde33631dd347bcb4d9e69a45b1fc7d stage=comment_received elapsed=0.000s
+ok
+test_close_cancels_late_processor_output_even_after_audio_end (test_comment_lifecycle.CommentLifecycleTests.test_close_cancels_late_processor_output_even_after_audio_end) ... INFO:utils.logger:latency request_id=55374ae1910f4648907fc442df8d0f68 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=55374ae1910f4648907fc442df8d0f68 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_closed_manager_and_retired_avatar_cannot_restart_workers (test_comment_lifecycle.CommentLifecycleTests.test_closed_manager_and_retired_avatar_cannot_restart_workers) ... ok
+test_created_at_requires_a_timezone_aware_timestamp (test_comment_lifecycle.CommentLifecycleTests.test_created_at_requires_a_timezone_aware_timestamp) ... INFO:utils.logger:latency request_id=07c9b890786f46e2be1a5100d6c9a9af stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5a7de8eabc3a48bcad058ced11c4b01d stage=comment_received elapsed=0.000s
+ok
+test_flush_failure_cancels_waiting_records_and_keeps_session_blocked (test_comment_lifecycle.CommentLifecycleTests.test_flush_failure_cancels_waiting_records_and_keeps_session_blocked) ... INFO:utils.logger:latency request_id=a8010f51c9c64dba935b2ebebfeea52c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=46d760ac9cae407fb2263bd3d794f296 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a8010f51c9c64dba935b2ebebfeea52c stage=comment_worker_start elapsed=0.000s duration=0.000s
+ERROR:utils.logger:comment queue audio flush failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/server/comment_queue.py", line 517, in _flush
+    flush()
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_lifecycle.py", line 317, in flush_talk
+    raise RuntimeError("private flush error")
+RuntimeError: private flush error
+ok
+test_hung_processor_must_return_before_queued_comment_can_resume (test_comment_lifecycle.CommentLifecycleTests.test_hung_processor_must_return_before_queued_comment_can_resume) ... INFO:utils.logger:latency request_id=9108c61edd9d4cf8b90f1afb7213fb09 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=9108c61edd9d4cf8b90f1afb7213fb09 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=dac5e342d4954a459ab8e24d01bb740b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dac5e342d4954a459ab8e24d01bb740b stage=comment_worker_start elapsed=0.050s duration=0.050s
+ok
+test_hung_processor_times_out_without_spawning_more_work_and_close_is_bounded (test_comment_lifecycle.CommentLifecycleTests.test_hung_processor_times_out_without_spawning_more_work_and_close_is_bounded) ... INFO:utils.logger:latency request_id=6c43c732bc1a41baa1fd6166227313a1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6c43c732bc1a41baa1fd6166227313a1 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=9f7f03a24a984bee8a3b167b92682773 stage=comment_received elapsed=0.000s
+ok
+test_new_avatar_can_reuse_session_id_without_accepting_stale_callbacks (test_comment_lifecycle.CommentLifecycleTests.test_new_avatar_can_reuse_session_id_without_accepting_stale_callbacks) ... INFO:utils.logger:latency request_id=e02589ac103547f09c67ab070fc99c66 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e02589ac103547f09c67ab070fc99c66 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=a4b79671ca1a48669a96a0b3615dfb90 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=a4b79671ca1a48669a96a0b3615dfb90 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_next_comment_waits_for_audio_end_after_processor_returns (test_comment_lifecycle.CommentLifecycleTests.test_next_comment_waits_for_audio_end_after_processor_returns) ... INFO:utils.logger:latency request_id=b3ade6c62c764d8e8b0f75eef49f1ed4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2b31d99ca7da4f75b1972a47c477d05e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b3ade6c62c764d8e8b0f75eef49f1ed4 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=2b31d99ca7da4f75b1972a47c477d05e stage=comment_worker_start elapsed=0.061s duration=0.061s
+ok
+test_processor_exception_is_private_and_does_not_stall_next_comment (test_comment_lifecycle.CommentLifecycleTests.test_processor_exception_is_private_and_does_not_stall_next_comment) ... INFO:utils.logger:latency request_id=265b0dd8e4534c46819d4c1809e5c830 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fd02a8c56e204c2896d535e409fb6870 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=265b0dd8e4534c46819d4c1809e5c830 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ERROR:utils.logger:comment queue processing failed request_id=265b0dd8e4534c46819d4c1809e5c830
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/server/comment_queue.py", line 463, in process
+    self.processor(record.text, state.avatar, datainfo)
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_lifecycle.py", line 174, in process
+    raise RuntimeError("private API credential detail")
+RuntimeError: private API credential detail
+INFO:utils.logger:latency request_id=fd02a8c56e204c2896d535e409fb6870 stage=comment_worker_start elapsed=0.001s duration=0.001s
+ok
+test_speech_failure_callback_cancels_audio_and_unblocks_fifo (test_comment_lifecycle.CommentLifecycleTests.test_speech_failure_callback_cancels_audio_and_unblocks_fifo) ... INFO:utils.logger:latency request_id=fbcb532e7dc64c2fa69c9eb61fdc2dcf stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3ba8df952c3048f286e38d39258ceb28 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fbcb532e7dc64c2fa69c9eb61fdc2dcf stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=3ba8df952c3048f286e38d39258ceb28 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_stale_audio_end_cannot_complete_reused_key_after_history_pruning (test_comment_lifecycle.CommentLifecycleTests.test_stale_audio_end_cannot_complete_reused_key_after_history_pruning) ... INFO:utils.logger:latency request_id=3909c1ecf55a4ed1a53b3383baa0a1e0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3909c1ecf55a4ed1a53b3383baa0a1e0 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=4915af38c9d2467a99a0bf22b2ef3091 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=4915af38c9d2467a99a0bf22b2ef3091 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=aab36ef93faf4239ba3813c5af901439 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=aab36ef93faf4239ba3813c5af901439 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=758abc9318af41a496741488af15e56d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=758abc9318af41a496741488af15e56d stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_timeout_cancels_before_flush_and_flush_finishes_before_next_comment (test_comment_lifecycle.CommentLifecycleTests.test_timeout_cancels_before_flush_and_flush_finishes_before_next_comment) ... INFO:utils.logger:latency request_id=12187a82a71d4d9a9bb18f66a309cfa3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=8349621e8bcf439e8ab609b04032b3d3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=12187a82a71d4d9a9bb18f66a309cfa3 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=8349621e8bcf439e8ab609b04032b3d3 stage=comment_worker_start elapsed=0.051s duration=0.051s
+ok
+test_accepts_comment_and_rejects_exact_duplicate (test_comment_queue.CommentQueueTests.test_accepts_comment_and_rejects_exact_duplicate) ... INFO:utils.logger:latency request_id=9f0dc4fc4cc24ec2bdc6b9a859c0cef0 stage=comment_received elapsed=0.000s
+ok
+test_base_avatar_end_event_completes_comment (test_comment_queue.CommentQueueTests.test_base_avatar_end_event_completes_comment) ... INFO:utils.logger:latency request_id=ad62d20f9dba48a5ae1ddff5a781f0d5 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ad62d20f9dba48a5ae1ddff5a781f0d5 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'comment_id': 'c1'}
+ok
+test_cancelled_comment_does_not_enqueue_answer_after_agent_returns (test_comment_queue.CommentQueueTests.test_cancelled_comment_does_not_enqueue_answer_after_agent_returns) ... INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+INFO:utils.logger:Sales agent output cancelled for closed avatar session
+ok
+test_cancelled_tts_does_not_enqueue_audio_for_closed_session (test_comment_queue.CommentQueueTests.test_cancelled_tts_does_not_enqueue_audio_for_closed_session) ... ok
+test_http_endpoint_accepts_comment_and_exposes_status (test_comment_queue.CommentQueueTests.test_http_endpoint_accepts_comment_and_exposes_status) ... INFO:utils.logger:latency request_id=79b3c4cd39454d82b4d3609b55759a61 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=79b3c4cd39454d82b4d3609b55759a61 stage=comment_worker_start elapsed=0.000s duration=0.000s
+ok
+test_native_source_is_isolated_by_sid_room_and_source_with_same_duplicate_contract (test_comment_queue.CommentQueueTests.test_native_source_is_isolated_by_sid_room_and_source_with_same_duplicate_contract) ... INFO:utils.logger:latency request_id=387ce044a35f4512aa2784ce9aee0193 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=86ea4c45a1764fc59eca5764378a16c6 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=dc656bb6f6e042369680ef582bac3043 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ced5db3d2db447c5b177b145706a55aa stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=8b4ce421f1c544289a47cfb031d80d4c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7029cbdaf64e4adc9e6ce0f295e21b9b stage=comment_received elapsed=0.000s
+ok
+test_native_source_preserves_ten_waiter_limit (test_comment_queue.CommentQueueTests.test_native_source_preserves_ten_waiter_limit) ... INFO:utils.logger:latency request_id=d0bd99419305405e87308625ef9484ad stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=b2be925ac5344e2695cdcc7ef88f9e3e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=0f18292f79b645ed8663470c9f2052b4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5a6b6f941764424db89367afb3e63a36 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=1f6abbe40c0e497eaa368cac21f66885 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7ff9f23d36c34f2aa610fc3dddb814b2 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=162b2c90f6074c5aa0a5b1769005c2b0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2e23e39cf19a4503a8c1e3090aa1517f stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=eba7f89191d448f88fb3c91ecef28d44 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=2d37e3a9110645068b8d620450ef9fa5 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5ba7b445f64e4d32a9c9144ecc3297c6 stage=comment_received elapsed=0.000s
+ok
+test_rejects_empty_missing_and_over_limit_text (test_comment_queue.CommentQueueTests.test_rejects_empty_missing_and_over_limit_text) ... ok
+test_rejects_unexpected_fields_and_oversized_http_payloads (test_comment_queue.CommentQueueTests.test_rejects_unexpected_fields_and_oversized_http_payloads) ... ok
+test_returns_full_when_ten_items_are_waiting (test_comment_queue.CommentQueueTests.test_returns_full_when_ten_items_are_waiting) ... INFO:utils.logger:latency request_id=c8301aec0564450c88ce782a12828cd3 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7945cfc5b07f43d1904b76419978c13c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=600d3fef846f4e69b142bba9edde3ee2 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=4fd19255908f4d2aad48ceca2796fdc9 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5683eecfbe6a45d096165122df6e7e78 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=f3e1a9017aef44a49b5569262abded03 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=67108d9c7b00487d99b459765765f266 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fe4b8bb974d34e978589ff27ab945fa4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=49ff793808694d85b6034b9097f2264d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=db8a53cdd2a24e1d83b50c3d55c2ffa1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=3199fba3e9d742789501925780020ad5 stage=comment_received elapsed=0.000s
+ok
+test_same_text_with_new_comment_id_is_accepted (test_comment_queue.CommentQueueTests.test_same_text_with_new_comment_id_is_accepted) ... INFO:utils.logger:latency request_id=5d2912ba35cf43d1b6a54a8e3d1e492b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=34eaa00407b944579c0a9893699149f7 stage=comment_received elapsed=0.000s
+ok
+test_session_removal_unregisters_comment_queue_before_avatar_cleanup (test_comment_queue.CommentQueueTests.test_session_removal_unregisters_comment_queue_before_avatar_cleanup) ... INFO:utils.logger:Removing session session-1
+ok
+test_single_chunk_tts_emits_audio_end_for_queue_completion (test_comment_queue.CommentQueueTests.test_single_chunk_tts_emits_audio_end_for_queue_completion) ... INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (320,)
+ok
+test_unregister_cancels_active_and_waiting_records_and_stops_worker (test_comment_queue.CommentQueueTests.test_unregister_cancels_active_and_waiting_records_and_stops_worker) ... INFO:utils.logger:latency request_id=33aba43b2e6c4149867cee64f6a6f8b0 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=33aba43b2e6c4149867cee64f6a6f8b0 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=7d463e84ba1b4846b2433597e0082e36 stage=comment_received elapsed=0.000s
+ok
+test_worker_processes_comments_in_fifo_order (test_comment_queue.CommentQueueTests.test_worker_processes_comments_in_fifo_order) ... INFO:utils.logger:latency request_id=e195fd7a636240799fb4d2667fff182a stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=097a38e05b0d4cc2b3d9f1eb29a2c26d stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ec5b0ead740643ebb45da0a66b3730bb stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e195fd7a636240799fb4d2667fff182a stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=097a38e05b0d4cc2b3d9f1eb29a2c26d stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=ec5b0ead740643ebb45da0a66b3730bb stage=comment_worker_start elapsed=0.001s duration=0.001s
+ok
+test_canonical_invalid_tail_and_embedded_session_are_rejected_before_post (test_comment_replay.CommentReplayTests.test_canonical_invalid_tail_and_embedded_session_are_rejected_before_post) ... ok
+test_canonical_sources_preserve_payload_and_attach_operator_session (test_comment_replay.CommentReplayTests.test_canonical_sources_preserve_payload_and_attach_operator_session) ... ok
+test_control_characters_in_env_token_are_rejected_before_network (test_comment_replay.CommentReplayTests.test_control_characters_in_env_token_are_rejected_before_network) ... ok
+test_default_fixture_is_relative_to_project_not_current_directory (test_comment_replay.CommentReplayTests.test_default_fixture_is_relative_to_project_not_current_directory) ... ok
+test_dry_run_writes_report_without_any_network_request (test_comment_replay.CommentReplayTests.test_dry_run_writes_report_without_any_network_request) ... ok
+test_entire_fixture_is_validated_before_first_post (test_comment_replay.CommentReplayTests.test_entire_fixture_is_validated_before_first_post) ... ok
+test_http_error_cannot_be_hidden_by_an_accepted_json_status (test_comment_replay.CommentReplayTests.test_http_error_cannot_be_hidden_by_an_accepted_json_status) ... ok
+test_invalid_json_nonarray_and_missing_files_are_rejected (test_comment_replay.CommentReplayTests.test_invalid_json_nonarray_and_missing_files_are_rejected) ... ok
+test_invalid_status_in_success_http_response_still_exits_nonzero (test_comment_replay.CommentReplayTests.test_invalid_status_in_success_http_response_still_exits_nonzero) ... ok
+test_missing_or_blank_session_and_overlong_session_are_rejected (test_comment_replay.CommentReplayTests.test_missing_or_blank_session_and_overlong_session_are_rejected) ... ok
+test_network_and_malformed_response_fail_without_retry_or_secret_leak (test_comment_replay.CommentReplayTests.test_network_and_malformed_response_fail_without_retry_or_secret_leak) ... ok
+test_optional_env_bearer_token_is_sent_but_not_written_or_printed (test_comment_replay.CommentReplayTests.test_optional_env_bearer_token_is_sent_but_not_written_or_printed) ... ok
+test_posts_all_seven_original_ids_and_treats_duplicate_as_success (test_comment_replay.CommentReplayTests.test_posts_all_seven_original_ids_and_treats_duplicate_as_success) ... ok
+test_queue_full_http_error_is_reported_once_and_exits_nonzero (test_comment_replay.CommentReplayTests.test_queue_full_http_error_is_reported_once_and_exits_nonzero) ... ok
+test_rejects_nonfinite_or_negative_intervals_before_network (test_comment_replay.CommentReplayTests.test_rejects_nonfinite_or_negative_intervals_before_network) ... ok
+test_rejects_unsafe_or_malformed_base_urls_before_network (test_comment_replay.CommentReplayTests.test_rejects_unsafe_or_malformed_base_urls_before_network) ... ok
+test_route_errors_keep_their_reported_status (test_comment_replay.CommentReplayTests.test_route_errors_keep_their_reported_status) ... ok
+test_week7_canonical_fixture_dry_run_never_opens_network (test_comment_replay.CommentReplayTests.test_week7_canonical_fixture_dry_run_never_opens_network) ... ok
+test_agent_failure_releases_comment_queue_without_audio_timeout (test_comment_speech.AgentSpeechTests.test_agent_failure_releases_comment_queue_without_audio_timeout) ... INFO:utils.logger:latency request_id=545d8a19a30845a298c415665ce00a49 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6d6d87982e9f4e6289fb878e38603465 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=545d8a19a30845a298c415665ce00a49 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=545d8a19a30845a298c415665ce00a49 stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=545d8a19a30845a298c415665ce00a49 stage=agent_error elapsed=0.000s duration=0.000s
+INFO:utils.logger:Sales agent status=error product_ids=[] elapsed=0.000s
+INFO:utils.logger:latency request_id=6d6d87982e9f4e6289fb878e38603465 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=6d6d87982e9f4e6289fb878e38603465 stage=agent_start elapsed=0.001s
+INFO:utils.logger:latency request_id=6d6d87982e9f4e6289fb878e38603465 stage=agent_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+ok
+test_already_cancelled_comment_does_not_start_agent (test_comment_speech.AgentSpeechTests.test_already_cancelled_comment_does_not_start_agent) ... ok
+test_comment_agent_error_reports_failure_without_speaking_fallback (test_comment_speech.AgentSpeechTests.test_comment_agent_error_reports_failure_without_speaking_fallback) ... INFO:utils.logger:Sales agent status=error product_ids=[] elapsed=0.000s
+ok
+test_comment_agent_exception_reports_failure_without_speaking_fallback (test_comment_speech.AgentSpeechTests.test_comment_agent_exception_reports_failure_without_speaking_fallback) ... ERROR:utils.logger:Sales agent response failed
+ok
+test_comment_empty_answer_reports_failure (test_comment_speech.AgentSpeechTests.test_comment_empty_answer_reports_failure) ... INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+ok
+test_legacy_agent_exception_still_speaks_fallback (test_comment_speech.AgentSpeechTests.test_legacy_agent_exception_still_speaks_fallback) ... ERROR:utils.logger:Sales agent response failed
+ok
+test_cancelled_end_cannot_notify_or_complete_record (test_comment_speech.NotificationTests.test_cancelled_end_cannot_notify_or_complete_record) ... ok
+test_end_requires_request_id_and_preserves_internal_frame_metadata (test_comment_speech.NotificationTests.test_end_requires_request_id_and_preserves_internal_frame_metadata) ... INFO:utils.logger:notify:{'status': 'end', 'request_id': 'request', 'comment_id': 'comment'}
+ok
+test_end_without_comment_request_id_cannot_complete_record (test_comment_speech.NotificationTests.test_end_without_comment_request_id_cannot_complete_record) ... INFO:utils.logger:notify:{'status': 'end', 'comment_id': 'c'}
+ok
+test_nested_metadata_excludes_internal_callbacks_and_cancellation (test_comment_speech.NotificationTests.test_nested_metadata_excludes_internal_callbacks_and_cancellation) ... INFO:utils.logger:notify:{'status': 'start', 'tts': {'voice': 'vi'}}
+ok
+test_session_removal_stops_avatar_even_if_unregister_raises (test_comment_speech.NotificationTests.test_session_removal_stops_avatar_even_if_unregister_raises) ... ok
+test_session_removal_unregisters_even_without_quit_event (test_comment_speech.NotificationTests.test_session_removal_unregisters_even_without_quit_event) ... INFO:utils.logger:Removing session s
+ok
+test_cancel_during_synthesis_suppresses_frames_and_cleans_buffer (test_comment_speech.TTSSpeechTests.test_cancel_during_synthesis_suppresses_frames_and_cleans_buffer) ... INFO:utils.logger:-------edge tts time:0.0002s
+ok
+test_cancellation_after_first_enqueue_stops_remaining_frames (test_comment_speech.TTSSpeechTests.test_cancellation_after_first_enqueue_stops_remaining_frames) ... INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (1280,)
+ok
+test_cancelled_request_clears_previous_input_bytes (test_comment_speech.TTSSpeechTests.test_cancelled_request_clears_previous_input_bytes) ... ok
+test_decode_error_reports_failure_without_killing_worker (test_comment_speech.TTSSpeechTests.test_decode_error_reports_failure_without_killing_worker) ... INFO:utils.logger:-------edge tts time:0.0001s
+ERROR:utils.logger:edgetts audio processing failed
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 69, in txt_to_audio
+    stream = self.__create_bytes_stream(self.input_stream)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 105, in __create_bytes_stream
+    stream, sample_rate = sf.read(byte_stream) # [T*sample_rate,] float64
+                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/site-packages/soundfile.py", line 285, in read
+    with SoundFile(file, 'r', samplerate, channels,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/site-packages/soundfile.py", line 658, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/site-packages/soundfile.py", line 1216, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening <_io.BytesIO object at 0x7922c85fcf40>: Format not recognised.
+INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (320,)
+ok
+test_decoded_empty_audio_reports_failure_without_enqueue (test_comment_speech.TTSSpeechTests.test_decoded_empty_audio_reports_failure_without_enqueue) ... INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (0,)
+ok
+test_final_partial_frame_preserves_tail_and_signals_end (test_comment_speech.TTSSpeechTests.test_final_partial_frame_preserves_tail_and_signals_end) ... INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (641,)
+ok
+test_no_audio_reports_failure_and_clears_buffer (test_comment_speech.TTSSpeechTests.test_no_audio_reports_failure_and_clears_buffer) ... INFO:utils.logger:-------edge tts time:0.0001s
+ERROR:utils.logger:edgetts returned no audio
+ok
+test_one_frame_emits_end_and_audio_start_marker (test_comment_speech.TTSSpeechTests.test_one_frame_emits_end_and_audio_start_marker) ... INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (320,)
+ok
+test_partial_comment_audio_reports_failure_without_enqueuing_audio (test_comment_speech.TTSSpeechTests.test_partial_comment_audio_reports_failure_without_enqueuing_audio) ... ERROR:utils.logger:edgetts
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 126, in __main
+    async for chunk in communicate.stream():
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_speech.py", line 42, in stream
+    raise error
+RuntimeError: partial
+INFO:utils.logger:-------edge tts time:0.0002s
+ok
+test_subchunk_audio_is_preserved_and_padded_to_one_completed_frame (test_comment_speech.TTSSpeechTests.test_subchunk_audio_is_preserved_and_padded_to_one_completed_frame) ... INFO:utils.logger:-------edge tts time:0.0001s
+INFO:utils.logger:[INFO]tts audio stream 16000: (117,)
+ok
+test_synthesis_exception_reports_failure (test_comment_speech.TTSSpeechTests.test_synthesis_exception_reports_failure) ... ERROR:utils.logger:edgetts
+Traceback (most recent call last):
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tts/edge.py", line 126, in __main
+    async for chunk in communicate.stream():
+  File "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_comment_speech.py", line 42, in stream
+    raise error
+RuntimeError: offline
+INFO:utils.logger:-------edge tts time:0.0002s
+ERROR:utils.logger:edgetts returned no audio
+ok
+test_tts_failure_releases_comment_queue_without_audio_timeout (test_comment_speech.TTSSpeechTests.test_tts_failure_releases_comment_queue_without_audio_timeout) ... INFO:utils.logger:latency request_id=6b69e058835d4943bf925e37cb1b413e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=784aacbfb7ab4e8691c4f6f8d642e4d4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=6b69e058835d4943bf925e37cb1b413e stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=6b69e058835d4943bf925e37cb1b413e stage=tts_start elapsed=0.000s
+INFO:utils.logger:-------edge tts time:0.0002s
+INFO:utils.logger:latency request_id=6b69e058835d4943bf925e37cb1b413e stage=tts_no_audio elapsed=0.001s duration=0.000s
+ERROR:utils.logger:edgetts returned no audio
+INFO:utils.logger:latency request_id=784aacbfb7ab4e8691c4f6f8d642e4d4 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=784aacbfb7ab4e8691c4f6f8d642e4d4 stage=tts_start elapsed=0.001s
+INFO:utils.logger:-------edge tts time:0.0002s
+INFO:utils.logger:latency request_id=784aacbfb7ab4e8691c4f6f8d642e4d4 stage=tts_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:[INFO]tts audio stream 16000: (117,)
+INFO:utils.logger:latency request_id=784aacbfb7ab4e8691c4f6f8d642e4d4 stage=audio_ready elapsed=0.001s duration=0.000s
+INFO:utils.logger:notify:{'status': 'end', 'text': 'second', 'audio_start': True, 'request_id': '784aacbfb7ab4e8691c4f6f8d642e4d4', 'comment_id': 'second'}
+INFO:utils.logger:latency request_id=784aacbfb7ab4e8691c4f6f8d642e4d4 stage=first_audio_enqueued elapsed=0.002s
+ok
+test_audio_cancelled_after_enqueue_is_discarded_before_play (test_comment_speech.TrackCancellationTests.test_audio_cancelled_after_enqueue_is_discarded_before_play) ... INFO:utils.logger:audio start:1796529543.346333
+ok
+test_cancellation_during_timestamp_wait_is_discarded (test_comment_speech.TrackCancellationTests.test_cancellation_during_timestamp_wait_is_discarded) ... ok
+test_one_frame_end_logs_first_server_audio (test_comment_speech.TrackCancellationTests.test_one_frame_end_logs_first_server_audio) ... ok
+test_native_connection_form_does_not_submit_password_without_javascript (test_comment_ui.CommentUIFormSafetyTests.test_native_connection_form_does_not_submit_password_without_javascript) ... ok
+test_operator_browser_behaviors (test_comment_ui.CommentUITests.test_operator_browser_behaviors) ... ok
+test_alias_and_named_sold_out_remain_available (test_graph_retriever.GraphRetrieverTests.test_alias_and_named_sold_out_remain_available) ... ok
+test_broken_edge_reference_is_error_without_context_success (test_graph_retriever.GraphRetrieverTests.test_broken_edge_reference_is_error_without_context_success) ... ok
+test_budget_boundaries_keep_all_matches_and_rejection_evidence (test_graph_retriever.GraphRetrieverTests.test_budget_boundaries_keep_all_matches_and_rejection_evidence) ... ok
+test_comparison_explicit_category_or_requirement_overrides_inheritance (test_graph_retriever.GraphRetrieverTests.test_comparison_explicit_category_or_requirement_overrides_inheritance) ... ok
+test_comparison_inherits_feature_use_case_and_unknown_attributes (test_graph_retriever.GraphRetrieverTests.test_comparison_inherits_feature_use_case_and_unknown_attributes) ... ok
+test_context_is_request_scoped_and_immutable (test_graph_retriever.GraphRetrieverTests.test_context_is_request_scoped_and_immutable) ... ok
+test_context_stores_evidence_once_and_keeps_subquery_references (test_graph_retriever.GraphRetrieverTests.test_context_stores_evidence_once_and_keeps_subquery_references) ... ok
+test_different_category_budgets_keep_local_scope (test_graph_retriever.GraphRetrieverTests.test_different_category_budgets_keep_local_scope) ... ok
+test_feature_and_use_case_require_relation_evidence (test_graph_retriever.GraphRetrieverTests.test_feature_and_use_case_require_relation_evidence) ... ok
+test_generic_missing_price_is_distinct_from_no_matches (test_graph_retriever.GraphRetrieverTests.test_generic_missing_price_is_distinct_from_no_matches) ... ok
+test_graph_category_index_drives_results (test_graph_retriever.GraphRetrieverTests.test_graph_category_index_drives_results) ... ok
+test_known_alias_does_not_hide_unknown_model (test_graph_retriever.GraphRetrieverTests.test_known_alias_does_not_hide_unknown_model) ... ok
+test_legacy_named_specification_questions_remain_factual (test_graph_retriever.GraphRetrieverTests.test_legacy_named_specification_questions_remain_factual) ... ok
+test_missing_color_is_unknown_not_negative_or_color_stock (test_graph_retriever.GraphRetrieverTests.test_missing_color_is_unknown_not_negative_or_color_stock) ... ok
+test_mousepad_does_not_match_mouse_and_all_is_not_top_k (test_graph_retriever.GraphRetrieverTests.test_mousepad_does_not_match_mouse_and_all_is_not_top_k) ... ok
+test_named_facts_and_feature_are_source_backed (test_graph_retriever.GraphRetrieverTests.test_named_facts_and_feature_are_source_backed) ... ok
+test_named_over_budget_is_retained_with_failed_check (test_graph_retriever.GraphRetrieverTests.test_named_over_budget_is_retained_with_failed_check) ... ok
+test_negated_fault_damage_and_bare_days_are_not_positive_context (test_graph_retriever.GraphRetrieverTests.test_negated_fault_damage_and_bare_days_are_not_positive_context) ... ok
+test_negated_or_alternative_destination_remains_unknown (test_graph_retriever.GraphRetrieverTests.test_negated_or_alternative_destination_remains_unknown) ... ok
+test_order_exact_amount_and_return_eligibility_stay_separate (test_graph_retriever.GraphRetrieverTests.test_order_exact_amount_and_return_eligibility_stay_separate) ... ok
+test_policy_condition_trace_has_actual_pass_fail_unknown (test_graph_retriever.GraphRetrieverTests.test_policy_condition_trace_has_actual_pass_fail_unknown) ... ok
+test_policy_query_text_conservative_extraction (test_graph_retriever.GraphRetrieverTests.test_policy_query_text_conservative_extraction) ... ok
+test_return_eligibility_all_conditions_unknown_and_exclusions (test_graph_retriever.GraphRetrieverTests.test_return_eligibility_all_conditions_unknown_and_exclusions) ... ok
+test_return_rule_descriptive_query_does_not_assert_eligibility (test_graph_retriever.GraphRetrieverTests.test_return_rule_descriptive_query_does_not_assert_eligibility) ... ok
+test_shipping_negation_does_not_assert_delivery_type (test_graph_retriever.GraphRetrieverTests.test_shipping_negation_does_not_assert_delivery_type) ... ok
+test_shipping_thresholds_preserve_complete_rules_and_membership (test_graph_retriever.GraphRetrieverTests.test_shipping_thresholds_preserve_complete_rules_and_membership) ... ok
+test_trace_copy_is_json_safe_detached_and_contains_versions (test_graph_retriever.GraphRetrieverTests.test_trace_copy_is_json_safe_detached_and_contains_versions) ... ok
+test_two_budgets_are_independent_even_without_repeated_category (test_graph_retriever.GraphRetrieverTests.test_two_budgets_are_independent_even_without_repeated_category) ... ok
+test_unknown_id_and_ambiguous_alias_do_not_choose_first (test_graph_retriever.GraphRetrieverTests.test_unknown_id_and_ambiguous_alias_do_not_choose_first) ... ok
+test_unrecognized_request_feature_is_not_satisfied (test_graph_retriever.GraphRetrieverTests.test_unrecognized_request_feature_is_not_satisfied) ... ok
+test_alias_ambiguity_is_explicit_and_unsupported_alias_rejected (test_knowledge_graph.KnowledgeGraphTests.test_alias_ambiguity_is_explicit_and_unsupported_alias_rejected) ... ok
+test_cli_build_load_and_failure_exit (test_knowledge_graph.KnowledgeGraphTests.test_cli_build_load_and_failure_exit) ... ok
+test_csv_extra_columns_duplicate_headers_invalid_utf8_and_json (test_knowledge_graph.KnowledgeGraphTests.test_csv_extra_columns_duplicate_headers_invalid_utf8_and_json) ... ok
+test_deterministic_load_and_immutable_adjacency (test_knowledge_graph.KnowledgeGraphTests.test_deterministic_load_and_immutable_adjacency) ... ok
+test_each_removed_policy_condition_comparator_or_outcome_fails (test_knowledge_graph.KnowledgeGraphTests.test_each_removed_policy_condition_comparator_or_outcome_fails) ... ok
+test_expected_source_hashes_and_current_load_observations (test_knowledge_graph.KnowledgeGraphTests.test_expected_source_hashes_and_current_load_observations) ... ok
+test_explicit_lf_transport_preserves_declared_hashes (test_knowledge_graph.KnowledgeGraphTests.test_explicit_lf_transport_preserves_declared_hashes) ... ok
+test_implementation_exists (test_knowledge_graph.KnowledgeGraphTests.test_implementation_exists) ... ok
+test_load_rejects_corruption_staleness_incomplete_and_indexes (test_knowledge_graph.KnowledgeGraphTests.test_load_rejects_corruption_staleness_incomplete_and_indexes) ... ok
+test_manifest_tampering_and_unsupported_versions_rejected (test_knowledge_graph.KnowledgeGraphTests.test_manifest_tampering_and_unsupported_versions_rejected) ... ok
+test_negative_and_boolean_source_integers_rejected (test_knowledge_graph.KnowledgeGraphTests.test_negative_and_boolean_source_integers_rejected) ... ok
+test_pack_kind_is_never_human_review_proof (test_knowledge_graph.KnowledgeGraphTests.test_pack_kind_is_never_human_review_proof) ... ok
+test_policy_three_valued_logic (test_knowledge_graph.KnowledgeGraphTests.test_policy_three_valued_logic) ... ok
+test_rejects_bad_rows (test_knowledge_graph.KnowledgeGraphTests.test_rejects_bad_rows) ... ok
+test_rejects_path_escape_schema_damage_duplicate_headers_and_incomplete_catalog (test_knowledge_graph.KnowledgeGraphTests.test_rejects_path_escape_schema_damage_duplicate_headers_and_incomplete_catalog) ... ok
+test_row_and_policy_condition_order_do_not_change_identity (test_knowledge_graph.KnowledgeGraphTests.test_row_and_policy_condition_order_do_not_change_identity) ... ok
+test_structured_source_itself_must_contain_complete_typed_policy (test_knowledge_graph.KnowledgeGraphTests.test_structured_source_itself_must_contain_complete_typed_policy) ... ok
+test_symlink_source_escape_rejected (test_knowledge_graph.KnowledgeGraphTests.test_symlink_source_escape_rejected) ... ok
+test_wrong_field_and_value_are_independently_rejected (test_knowledge_graph.KnowledgeGraphTests.test_wrong_field_and_value_are_independently_rejected) ... ok
+test_wrong_field_rejected_even_when_value_matches (test_knowledge_graph.KnowledgeGraphTests.test_wrong_field_rejected_even_when_value_matches) ... ok
+test_wrong_subject_even_equal_price_is_rejected (test_knowledge_graph.KnowledgeGraphTests.test_wrong_subject_even_equal_price_is_rejected) ... ok
+test_conflict_quarantines_pending_original (test_live_dispatcher.AdditionalStateTests.test_conflict_quarantines_pending_original) ... ok
+test_in_flight_counts_toward_50_and_stop_does_not_drain (test_live_dispatcher.AdditionalStateTests.test_in_flight_counts_toward_50_and_stop_does_not_drain) ... WARNING:asyncio:Executing <Task pending name='Task-479' coro=<AdditionalStateTests.test_in_flight_counts_toward_50_and_stop_does_not_drain() running at /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_live_dispatcher.py:359> wait_for=<Task pending name='Task-480' coro=<Dispatcher.dispatch_one() running at /home/thaitoan/projects/ai-livestream-sales-agent-week9/collectors/dispatcher.py:177> wait_for=<Future finished result=True created at /home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/asyncio/base_events.py:448> cb=[Task.task_wakeup()] created at /home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/asyncio/tasks.py:420> cb=[_run_until_complete_cb() at /home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/asyncio/base_events.py:181] created at /home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/asyncio/runners.py:100> took 0.103 seconds
+ok
+test_oversize_evidence_records_safe_not_sent (test_live_dispatcher.AdditionalStateTests.test_oversize_evidence_records_safe_not_sent) ... ok
+test_recent_memory_fixed_and_intent_is_durable_before_invocation (test_live_dispatcher.AdditionalStateTests.test_recent_memory_fixed_and_intent_is_durable_before_invocation) ... WARNING:asyncio:Executing <Task finished name='Task-490' coro=<AdditionalStateTests.test_recent_memory_fixed_and_intent_is_durable_before_invocation() done, defined at /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_live_dispatcher.py:376> result=None created at /home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/asyncio/runners.py:100> took 0.146 seconds
+ok
+test_registry_full_stops_without_eviction (test_live_dispatcher.AdditionalStateTests.test_registry_full_stops_without_eviction) ... ok
+test_unknown_attempt_stops_and_has_no_second_post (test_live_dispatcher.AdditionalStateTests.test_unknown_attempt_stops_and_has_no_second_post) ... ok
+test_cli_redacts_invalid_arguments_and_token_errors (test_live_dispatcher.CLIValidationTests.test_cli_redacts_invalid_arguments_and_token_errors) ... ok
+test_even_validated_request_id_must_not_echo_bearer (test_live_dispatcher.CredentialEchoTests.test_even_validated_request_id_must_not_echo_bearer) ... ok
+test_age_rechecked_after_durable_intent_before_post (test_live_dispatcher.DispatcherTests.test_age_rechecked_after_durable_intent_before_post) ... ok
+test_capacity_conflict_duplicate_stop_and_room_change (test_live_dispatcher.DispatcherTests.test_capacity_conflict_duplicate_stop_and_room_change) ... WARNING:asyncio:Executing <Task finished name='Task-521' coro=<DispatcherTests.test_capacity_conflict_duplicate_stop_and_room_change() done, defined at /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_live_dispatcher.py:167> result=None created at /home/thaitoan/miniconda3/envs/livetalking/lib/python3.12/asyncio/runners.py:100> took 0.109 seconds
+ok
+test_capture_intent_terminal_and_exact_six_fields (test_live_dispatcher.DispatcherTests.test_capture_intent_terminal_and_exact_six_fields) ... ok
+test_missing_invalid_old_future_quarantined_and_buffer_age_rechecked (test_live_dispatcher.DispatcherTests.test_missing_invalid_old_future_quarantined_and_buffer_age_rechecked) ... ok
+test_other_room_halts_run (test_live_dispatcher.DispatcherTests.test_other_room_halts_run) ... ok
+test_rejection_unknown_never_retry_or_drain (test_live_dispatcher.DispatcherTests.test_rejection_unknown_never_retry_or_drain) ... ok
+test_storage_intent_failure_prevents_post (test_live_dispatcher.DispatcherTests.test_storage_intent_failure_prevents_post) ... ok
+test_terminal_failure_no_retry_and_safe_fatal_status (test_live_dispatcher.DispatcherTests.test_terminal_failure_no_retry_and_safe_fatal_status) ... ok
+test_fifth_segment_cap_reserves_terminal_and_stop_preserves_old_hashes (test_live_dispatcher.EvidenceCapTests.test_fifth_segment_cap_reserves_terminal_and_stop_preserves_old_hashes) ... ok
+test_cancelled_in_flight_keeps_terminal_uncertainty (test_live_dispatcher.InterruptedAttemptTests.test_cancelled_in_flight_keeps_terminal_uncertainty) ... ok
+test_unexpected_transport_exception_does_not_escape_or_expose_raw (test_live_dispatcher.InterruptedAttemptTests.test_unexpected_transport_exception_does_not_escape_or_expose_raw) ... ok
+test_every_row_has_run_reference_and_monotonic_sequence (test_live_dispatcher.LedgerEnvelopeTests.test_every_row_has_run_reference_and_monotonic_sequence) ... ok
+test_partial_tail_and_fsync_failure_preserve_old_bytes (test_live_dispatcher.LedgerTests.test_partial_tail_and_fsync_failure_preserve_old_bytes) ... ok
+test_private_append_only_reservations_and_cap (test_live_dispatcher.LedgerTests.test_private_append_only_reservations_and_cap) ... ok
+test_real_busy_503_and_paused_ack_pair (test_live_dispatcher.LocalQueueErrorTests.test_real_busy_503_and_paused_ack_pair) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_live_dispatcher.py:460: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  app=web.Application(); app['comment_api_token']='nonsecret'; app['comment_queue_manager']=manager
+ok
+test_body_trickle_exceeds_whole_deadline (test_live_dispatcher.MoreSocketTests.test_body_trickle_exceeds_whole_deadline) ... ok
+test_error_bodies_caps_malformed_stop_statuses_and_no_proxy (test_live_dispatcher.MoreSocketTests.test_error_bodies_caps_malformed_stop_statuses_and_no_proxy) ... ok
+test_real_http_native_accept_duplicate_full_pause_busy_missing (test_live_dispatcher.RealQueueBoundaryTests.test_real_http_native_accept_duplicate_full_pause_busy_missing) ... /home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_live_dispatcher.py:323: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  app=web.Application(); app['comment_api_token']='nonsecret'; app['comment_queue_manager']=manager
+/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/test_live_dispatcher.py:324: NotAppKeyWarning: It is recommended to use web.AppKey instances for keys.
+https://docs.aiohttp.org/en/stable/web_advanced.html#application-s-config
+  app['opt']=SimpleNamespace(transport='webrtc')
+INFO:utils.logger:latency request_id=ad485bd29297469ea712912eb2c75f73 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ad485bd29297469ea712912eb2c75f73 stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=fe902db3deaa481f9116d86a98eda3bf stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=fcddc29b801b4672afa3418ceb6d0fb4 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=7a4005de00e542eebe4c38ef30a33232 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=349cf65eb6ef4db19b8276b68d1c1248 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=5d7289b30a544d9886bb0727bea9df94 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=db5d771da6854831b89145833c622688 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=c327824badc940a195e1473294e7c130 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=c9951d8b33be430b9348b64f0ea879d1 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=d87a63f428c2474c9babd2503c49c009 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=ad9a94d151904c3eb90509efb0c2301e stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=d8a7ef14318240a989e6fe47205ded6d stage=comment_received elapsed=0.000s
+ok
+test_destination_allowlist (test_live_dispatcher.ResponseTests.test_destination_allowlist) ... ok
+test_exact_ack_pairs_and_identity (test_live_dispatcher.ResponseTests.test_exact_ack_pairs_and_identity) ... ok
+test_rejections_and_malformed_stop_statuses (test_live_dispatcher.ResponseTests.test_rejections_and_malformed_stop_statuses) ... ok
+test_strict_bounded_json (test_live_dispatcher.ResponseTests.test_strict_bounded_json) ... ok
+test_duration_bounds_cleanup_separate_deadline_and_missing_time_quarantine (test_live_dispatcher.RuntimeTests.test_duration_bounds_cleanup_separate_deadline_and_missing_time_quarantine) ... ok
+test_new_run_new_sid_and_same_identity_is_explicit (test_live_dispatcher.RuntimeTests.test_new_run_new_sid_and_same_identity_is_explicit) ... ok
+test_run_reuses_provider_maps_real_ids_and_stops_on_reconnect (test_live_dispatcher.RuntimeTests.test_run_reuses_provider_maps_real_ids_and_stops_on_reconnect) ... ok
+test_exact_cap_overflow_and_chunk_truncation (test_live_dispatcher.SocketTests.test_exact_cap_overflow_and_chunk_truncation) ... ok
+test_real_ack_and_truncation_disconnect (test_live_dispatcher.SocketTests.test_real_ack_and_truncation_disconnect) ... ok
+test_redirects_never_forward_credentials (test_live_dispatcher.SocketTests.test_redirects_never_forward_credentials) ... ok
+test_slow_headers_and_body_absolute_deadline (test_live_dispatcher.SocketTests.test_slow_headers_and_body_absolute_deadline) ... ok
+test_128_character_native_ids_retained_129_hashed_with_version_and_namespace (test_live_normalization.NativeNormalizationTests.test_128_character_native_ids_retained_129_hashed_with_version_and_namespace) ... ok
+test_concurrent_observation_claims_one_identity_once (test_live_normalization.NativeNormalizationTests.test_concurrent_observation_claims_one_identity_once) ... ok
+test_exact_six_field_projection_keeps_capture_private (test_live_normalization.NativeNormalizationTests.test_exact_six_field_projection_keeps_capture_private) ... ok
+test_missing_identity_unsupported_platform_and_invalid_sid_rejected (test_live_normalization.NativeNormalizationTests.test_missing_identity_unsupported_platform_and_invalid_sid_rejected) ... ok
+test_native_id_cannot_impersonate_reserved_hash_namespace (test_live_normalization.NativeNormalizationTests.test_native_id_cannot_impersonate_reserved_hash_namespace) ... ok
+test_nfc_and_trim_precede_500_character_limit (test_live_normalization.NativeNormalizationTests.test_nfc_and_trim_precede_500_character_limit) ... ok
+test_nfc_only_preserves_diacritics_negation_model_price_and_inner_spaces (test_live_normalization.NativeNormalizationTests.test_nfc_only_preserves_diacritics_negation_model_price_and_inner_spaces) ... ok
+test_opaque_native_ids_are_never_collapsed_by_trim_or_unicode_normalization (test_live_normalization.NativeNormalizationTests.test_opaque_native_ids_are_never_collapsed_by_trim_or_unicode_normalization) ... ok
+test_platform_time_preferred_and_received_time_never_invented (test_live_normalization.NativeNormalizationTests.test_platform_time_preferred_and_received_time_never_invented) ... ok
+test_reconnect_metadata_does_not_change_native_identity (test_live_normalization.NativeNormalizationTests.test_reconnect_metadata_does_not_change_native_identity) ... ok
+test_registry_compares_canonical_text_not_raw_encoding (test_live_normalization.NativeNormalizationTests.test_registry_compares_canonical_text_not_raw_encoding) ... ok
+test_registry_flags_conflict_before_submission_without_overwriting_identity (test_live_normalization.NativeNormalizationTests.test_registry_flags_conflict_before_submission_without_overwriting_identity) ... ok
+test_registry_full_never_evicts_and_still_detects_conflicting_replay (test_live_normalization.NativeNormalizationTests.test_registry_full_never_evicts_and_still_detects_conflicting_replay) ... ok
+test_registry_rejects_invalid_input_without_consuming_capacity (test_live_normalization.NativeNormalizationTests.test_registry_rejects_invalid_input_without_consuming_capacity) ... ok
+test_same_text_new_id_and_same_id_other_room_stay_distinct (test_live_normalization.NativeNormalizationTests.test_same_text_new_id_and_same_id_other_room_stay_distinct) ... ok
+test_timezone_and_timestamp_basis_must_be_honest (test_live_normalization.NativeNormalizationTests.test_timezone_and_timestamp_basis_must_be_honest) ... ok
+test_budget_recommendation_excludes_sold_out_products (test_mock_agent.MockAgentTests.test_budget_recommendation_excludes_sold_out_products) ... ok
+test_budget_recommendation_keeps_requested_product_category (test_mock_agent.MockAgentTests.test_budget_recommendation_keeps_requested_product_category) ... ok
+test_ek87_information_includes_switch_options_and_rainbow_led (test_mock_agent.MockAgentTests.test_ek87_information_includes_switch_options_and_rainbow_led) ... ok
+test_headphone_comparison_includes_wireless_anc_and_wired_microphone (test_mock_agent.MockAgentTests.test_headphone_comparison_includes_wireless_anc_and_wired_microphone) ... ok
+test_information_uses_current_catalog_features (test_mock_agent.MockAgentTests.test_information_uses_current_catalog_features) ... ok
+test_keyboard_comparison_includes_hotswap_connections_and_rainbow_led (test_mock_agent.MockAgentTests.test_keyboard_comparison_includes_hotswap_connections_and_rainbow_led) ... ok
+test_m220_information_includes_connectivity_silent_clicks_and_battery (test_mock_agent.MockAgentTests.test_m220_information_includes_connectivity_silent_clicks_and_battery) ... ok
+test_monitor_light_information_includes_power_and_glare_control (test_mock_agent.MockAgentTests.test_monitor_light_information_includes_power_and_glare_control) ... ok
+test_mouse_comparison_includes_connection_and_silent_click_difference (test_mock_agent.MockAgentTests.test_mouse_comparison_includes_connection_and_silent_click_difference) ... ok
+test_no_keyboard_fits_500k_mock_comment_budget (test_mock_agent.MockAgentTests.test_no_keyboard_fits_500k_mock_comment_budget) ... ok
+test_orico_information_includes_aluminium_and_six_height_levels (test_mock_agent.MockAgentTests.test_orico_information_includes_aluminium_and_six_height_levels) ... ok
+test_out_of_scope_reply_does_not_invent_promotions (test_mock_agent.MockAgentTests.test_out_of_scope_reply_does_not_invent_promotions) ... ok
+test_portable_keyboard_recommendation_explains_device_compatibility (test_mock_agent.MockAgentTests.test_portable_keyboard_recommendation_explains_device_compatibility) ... ok
+test_sold_out_answers_do_not_mention_unlisted_alternatives (test_mock_agent.MockAgentTests.test_sold_out_answers_do_not_mention_unlisted_alternatives) ... ok
+test_unknown_model_does_not_suggest_a_different_product (test_mock_agent.MockAgentTests.test_unknown_model_does_not_suggest_a_different_product) ... ok
+test_normal_avatar_entry_point_uses_selected_context (test_product_lookup.AgentLookupIntegrationTests.test_normal_avatar_entry_point_uses_selected_context) ... INFO:utils.logger:Sales agent status=ok product_ids=['SP003'] elapsed=0.006s
+ok
+test_response_with_unselected_product_returns_error (test_product_lookup.AgentLookupIntegrationTests.test_response_with_unselected_product_returns_error) ... ok
+test_comparisons_keep_both_named_products (test_product_lookup.ProductLookupTests.test_comparisons_keep_both_named_products) ... ok
+test_context_keeps_full_product_and_policy_data (test_product_lookup.ProductLookupTests.test_context_keeps_full_product_and_policy_data) ... ok
+test_mouse_pad_does_not_select_mice (test_product_lookup.ProductLookupTests.test_mouse_pad_does_not_select_mice) ... ok
+test_named_product_retains_failed_budget_verdict (test_product_lookup.ProductLookupTests.test_named_product_retains_failed_budget_verdict) ... ok
+test_named_sold_out_products_remain_available_for_lookup (test_product_lookup.ProductLookupTests.test_named_sold_out_products_remain_available_for_lookup) ... ok
+test_recommendations_exclude_sold_out_products (test_product_lookup.ProductLookupTests.test_recommendations_exclude_sold_out_products) ... ok
+test_strict_and_inclusive_price_boundaries (test_product_lookup.ProductLookupTests.test_strict_and_inclusive_price_boundaries) ... ok
+test_unknown_product_does_not_select_an_alternative (test_product_lookup.ProductLookupTests.test_unknown_product_does_not_select_an_alternative) ... ok
+test_category_question_keeps_products_with_known_specification (test_query_specs.ProductSpecificationLookupTests.test_category_question_keeps_products_with_known_specification) ... ok
+test_named_products_keep_context_when_asked_about_specifications (test_query_specs.ProductSpecificationLookupTests.test_named_products_keep_context_when_asked_about_specifications) ... ok
+test_unknown_models_remain_rejected_when_specifications_are_present (test_query_specs.ProductSpecificationLookupTests.test_unknown_models_remain_rejected_when_specifications_are_present) ... ok
+test_agent_error_response_is_not_logged_as_success (test_request_timing.RequestTimingTests.test_agent_error_response_is_not_logged_as_success) ... ok
+test_audio_trace_reaches_server_track_without_claiming_browser_playback (test_request_timing.RequestTimingTests.test_audio_trace_reaches_server_track_without_claiming_browser_playback) ... ok
+test_chat_carries_the_same_id_through_executor_to_tts (test_request_timing.RequestTimingTests.test_chat_carries_the_same_id_through_executor_to_tts) ... ok
+test_client_notification_keeps_id_but_not_internal_clock (test_request_timing.RequestTimingTests.test_client_notification_keeps_id_but_not_internal_clock) ... INFO:utils.logger:notify:{'status': 'start', 'text': 'Xin chào.', 'case': 'W6', 'request_id': 'notification-test'}
+ok
+test_echo_requests_get_distinct_server_ids_and_keep_voice_metadata (test_request_timing.RequestTimingTests.test_echo_requests_get_distinct_server_ids_and_keep_voice_metadata) ... ok
+test_failed_tts_does_not_report_successful_audio (test_request_timing.RequestTimingTests.test_failed_tts_does_not_report_successful_audio) ... ok
+test_partial_synthesis_error_is_not_logged_as_completed_tts (test_request_timing.RequestTimingTests.test_partial_synthesis_error_is_not_logged_as_completed_tts) ... ok
+test_graph_dispatcher_preserves_request_and_provenance (test_retrieval_modes.RetrievalModeTests.test_graph_dispatcher_preserves_request_and_provenance) ... ok
+test_graph_failure_missing_graph_and_bad_mode_never_fallback (test_retrieval_modes.RetrievalModeTests.test_graph_failure_missing_graph_and_bad_mode_never_fallback) ... ok
+test_invalid_policy_context_is_error (test_retrieval_modes.RetrievalModeTests.test_invalid_policy_context_is_error) ... ok
+test_json_baseline_is_old_selector_with_no_graph_evidence_claim (test_retrieval_modes.RetrievalModeTests.test_json_baseline_is_old_selector_with_no_graph_evidence_claim) ... ok
+test_request_id_crosses_thread_and_late_cancel_suppresses_callbacks_and_speech (test_retrieval_trace.ProcessorTraceTests.test_request_id_crosses_thread_and_late_cancel_suppresses_callbacks_and_speech) ... INFO:utils.logger:latency request_id=server-owned stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=server-owned stage=agent_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:Sales agent status=ok product_ids=['SP001'] elapsed=0.000s
+INFO:utils.logger:Sales agent output cancelled for closed avatar session
+ok
+test_concurrent_requests_do_not_mix_ids_context_evidence_or_answers (test_retrieval_trace.RetrievalTraceTests.test_concurrent_requests_do_not_mix_ids_context_evidence_or_answers) ... ok
+test_explicit_baseline_has_no_graph_evidence (test_retrieval_trace.RetrievalTraceTests.test_explicit_baseline_has_no_graph_evidence) ... ok
+test_fsync_failure_is_observable_without_killing_pipeline (test_retrieval_trace.RetrievalTraceTests.test_fsync_failure_is_observable_without_killing_pipeline) ... ok
+test_graph_ids_must_be_retrieved_and_products (test_retrieval_trace.RetrievalTraceTests.test_graph_ids_must_be_retrieved_and_products) ... ok
+test_graph_prompt_and_trace_record_actual_context_and_evidence (test_retrieval_trace.RetrievalTraceTests.test_graph_prompt_and_trace_record_actual_context_and_evidence) ... ok
+test_graph_validator_does_not_require_membership_in_default_catalog (test_retrieval_trace.RetrievalTraceTests.test_graph_validator_does_not_require_membership_in_default_catalog) ... ok
+test_legacy_wrapper_exact_shape_and_all_statuses (test_retrieval_trace.RetrievalTraceTests.test_legacy_wrapper_exact_shape_and_all_statuses) ... ok
+test_missing_invalid_and_stale_graphs_fail_before_provider_without_fallback (test_retrieval_trace.RetrievalTraceTests.test_missing_invalid_and_stale_graphs_fail_before_provider_without_fallback) ... ok
+test_persistence_failure_is_observable_and_does_not_fail_answer_or_claim_evidence (test_retrieval_trace.RetrievalTraceTests.test_persistence_failure_is_observable_and_does_not_fail_answer_or_claim_evidence) ... ok
+test_private_storage_rejects_symlinks_public_directories_and_oversized_records (test_retrieval_trace.RetrievalTraceTests.test_private_storage_rejects_symlinks_public_directories_and_oversized_records) ... ok
+test_provider_exception_details_never_reach_logs_response_or_trace (test_retrieval_trace.RetrievalTraceTests.test_provider_exception_details_never_reach_logs_response_or_trace) ... ok
+test_storage_is_private_and_rotation_is_bounded (test_retrieval_trace.RetrievalTraceTests.test_storage_is_private_and_rotation_is_bounded) ... ok
+test_unknown_policy_inputs_cannot_be_promoted_to_ok (test_retrieval_trace.RetrievalTraceTests.test_unknown_policy_inputs_cannot_be_promoted_to_ok) ... ok
+test_manual_agent_exception_preserves_fallback_until_audio_end (test_speech_ownership.ManualSpeechBoundaryTests.test_manual_agent_exception_preserves_fallback_until_audio_end) ... INFO:utils.logger:notify:{'status': 'end'}
+ok
+test_manual_empty_agent_answer_releases_ownership (test_speech_ownership.ManualSpeechBoundaryTests.test_manual_empty_agent_answer_releases_ownership) ... INFO:utils.logger:Sales agent status=ok product_ids=[] elapsed=0.000s
+ok
+test_manual_partial_tts_preserves_legacy_audio_and_releases_at_end (test_speech_ownership.ManualSpeechBoundaryTests.test_manual_partial_tts_preserves_legacy_audio_and_releases_at_end) ... INFO:utils.logger:notify:{'status': 'end', 'text': 'Hello', 'audio_start': True}
+ok
+test_manual_tts_no_audio_releases_ownership (test_speech_ownership.ManualSpeechBoundaryTests.test_manual_tts_no_audio_releases_ownership) ... ok
+test_uploaded_empty_audio_releases_manual_request (test_speech_ownership.ManualSpeechBoundaryTests.test_uploaded_empty_audio_releases_manual_request) ... INFO:utils.logger:[INFO]put audio stream 16000: (0,)
+ok
+test_uploaded_short_audio_preserves_pcm_and_completes_manual_request (test_speech_ownership.ManualSpeechBoundaryTests.test_uploaded_short_audio_preserves_pcm_and_completes_manual_request) ... INFO:utils.logger:[INFO]put audio stream 16000: (117,)
+INFO:utils.logger:notify:{'status': 'end', 'audio_start': True}
+ok
+test_failure_cancels_only_the_failed_request (test_speech_ownership.SpeechOwnershipTests.test_failure_cancels_only_the_failed_request) ... ok
+test_interrupt_cancels_old_requests_before_new_request_begins (test_speech_ownership.SpeechOwnershipTests.test_interrupt_cancels_old_requests_before_new_request_begins) ... ok
+test_session_removal_cancels_manual_output_without_render_quit_event (test_speech_ownership.SpeechOwnershipTests.test_session_removal_cancels_manual_output_without_render_quit_event) ... INFO:utils.logger:Removing session s
+ok
+test_stale_end_cannot_release_a_new_manual_request (test_speech_ownership.SpeechOwnershipTests.test_stale_end_cannot_release_a_new_manual_request) ... ok
+test_untracked_custom_audio_requires_reconnect_even_after_interrupt (test_speech_ownership.SpeechOwnershipTests.test_untracked_custom_audio_requires_reconnect_even_after_interrupt) ... ok
+test_absent_common_data_never_fabricates_identity_or_provider_time (test_tiktok_probe.TikTokProbeTests.test_absent_common_data_never_fabricates_identity_or_provider_time) ... ok
+test_append_only_segments_stop_at_capacity_preserving_earlier_bytes (test_tiktok_probe.TikTokProbeTests.test_append_only_segments_stop_at_capacity_preserving_earlier_bytes) ... ok
+test_cancellation_keeps_report_when_native_disconnect_has_cancelled_socket (test_tiktok_probe.TikTokProbeTests.test_cancellation_keeps_report_when_native_disconnect_has_cancelled_socket) ... ok
+test_cancellation_persists_condition_before_propagating (test_tiktok_probe.TikTokProbeTests.test_cancellation_persists_condition_before_propagating) ... ok
+test_cleanup_timeout_retains_report_and_finishes (test_tiktok_probe.TikTokProbeTests.test_cleanup_timeout_retains_report_and_finishes) ... ok
+test_cli_help_imports_no_application_or_gpu_modules (test_tiktok_probe.TikTokProbeTests.test_cli_help_imports_no_application_or_gpu_modules) ... ok
+test_cli_import_is_lightweight_without_collector_dependency (test_tiktok_probe.TikTokProbeTests.test_cli_import_is_lightweight_without_collector_dependency) ... ok
+test_comment_preserves_native_identity_raw_text_and_missing_time (test_tiktok_probe.TikTokProbeTests.test_comment_preserves_native_identity_raw_text_and_missing_time) ... ok
+test_disconnect_is_not_success_or_a_comment (test_tiktok_probe.TikTokProbeTests.test_disconnect_is_not_success_or_a_comment) ... ok
+test_existing_output_is_never_overwritten (test_tiktok_probe.TikTokProbeTests.test_existing_output_is_never_overwritten) ... ok
+test_installed_client_construction_and_cleanup_without_network (test_tiktok_probe.TikTokProbeTests.test_installed_client_construction_and_cleanup_without_network) ... skipped 'isolated collector dependency only'
+test_installed_proto_and_provider_callbacks_preserve_actual_native_fields (test_tiktok_probe.TikTokProbeTests.test_installed_proto_and_provider_callbacks_preserve_actual_native_fields) ... skipped 'isolated collector dependency only'
+test_invalid_duration_or_target_creates_no_output (test_tiktok_probe.TikTokProbeTests.test_invalid_duration_or_target_creates_no_output) ... ok
+test_missing_native_id_is_rejected_not_invented (test_tiktok_probe.TikTokProbeTests.test_missing_native_id_is_rejected_not_invented) ... ok
+test_native_projection_uses_verified_common_ids_content_and_ms_time (test_tiktok_probe.TikTokProbeTests.test_native_projection_uses_verified_common_ids_content_and_ms_time) ... ok
+test_noncomment_cannot_create_comment_or_agent_activity (test_tiktok_probe.TikTokProbeTests.test_noncomment_cannot_create_comment_or_agent_activity) ... ok
+test_not_live_failure_is_retained_without_provider_error_text (test_tiktok_probe.TikTokProbeTests.test_not_live_failure_is_retained_without_provider_error_text) ... ok
+test_oversized_record_is_rejected_before_partial_write (test_tiktok_probe.TikTokProbeTests.test_oversized_record_is_rejected_before_partial_write) ... ok
+test_probe_timeout_bounds_listener_and_closes_provider (test_tiktok_probe.TikTokProbeTests.test_probe_timeout_bounds_listener_and_closes_provider) ... ok
+test_provider_exception_is_fixed_code_no_secret_in_files (test_tiktok_probe.TikTokProbeTests.test_provider_exception_is_fixed_code_no_secret_in_files) ... ok
+test_provider_time_retained_with_explicit_basis (test_tiktok_probe.TikTokProbeTests.test_provider_time_retained_with_explicit_basis) ... ok
+test_storage_full_stops_and_preserves_summary (test_tiktok_probe.TikTokProbeTests.test_storage_full_stops_and_preserves_summary) ... ok
+test_untrusted_target_never_becomes_a_url_fetch (test_tiktok_probe.TikTokProbeTests.test_untrusted_target_never_becomes_a_url_fetch) ... ok
+test_valid_target_is_only_a_handle_or_exact_tiktok_live_url (test_tiktok_probe.TikTokProbeTests.test_valid_target_is_only_a_handle_or_exact_tiktok_live_url) ... ok
+test_dry_run_never_reads_token_prompts_or_synthesizes (test_viettel_probe.ViettelProbeTests.test_dry_run_never_reads_token_prompts_or_synthesizes) ... ok
+test_empty_or_unavailable_hidden_prompt_fails_without_service (test_viettel_probe.ViettelProbeTests.test_empty_or_unavailable_hidden_prompt_fails_without_service) ... ok
+test_invalid_wav_is_rejected_without_saving_response (test_viettel_probe.ViettelProbeTests.test_invalid_wav_is_rejected_without_saving_response) ... ok
+test_known_http_failure_has_safe_actionable_code (test_viettel_probe.ViettelProbeTests.test_known_http_failure_has_safe_actionable_code) ... ok
+test_missing_environment_token_uses_hidden_prompt (test_viettel_probe.ViettelProbeTests.test_missing_environment_token_uses_hidden_prompt) ... ok
+test_reflected_message_cannot_add_raw_error_details (test_viettel_probe.ViettelProbeTests.test_reflected_message_cannot_add_raw_error_details) ... ok
+test_repeated_runs_create_timestamped_directories_without_overwriting (test_viettel_probe.ViettelProbeTests.test_repeated_runs_create_timestamped_directories_without_overwriting) ... ok
+test_report_write_failure_leaves_no_partial_audio (test_viettel_probe.ViettelProbeTests.test_report_write_failure_leaves_no_partial_audio) ... ok
+test_service_failures_are_sanitized_without_retry_or_audio (test_viettel_probe.ViettelProbeTests.test_service_failures_are_sanitized_without_retry_or_audio) ... ok
+test_success_calls_service_once_and_saves_verified_wav_metadata (test_viettel_probe.ViettelProbeTests.test_success_calls_service_once_and_saves_verified_wav_metadata) ... ok
+test_unsupported_or_overlong_arguments_do_not_echo_secrets (test_viettel_probe.ViettelProbeTests.test_unsupported_or_overlong_arguments_do_not_echo_secrets) ... ok
+test_cancel_before_request_never_calls_service (test_viettel_tts.ViettelClientTests.test_cancel_before_request_never_calls_service) ... ok
+test_cancel_during_download_stops_reading (test_viettel_tts.ViettelClientTests.test_cancel_during_download_stops_reading) ... ok
+test_decoder_keeps_samples_and_averages_stereo (test_viettel_tts.ViettelClientTests.test_decoder_keeps_samples_and_averages_stereo) ... ok
+test_decoder_rejects_silent_or_empty_wav (test_viettel_tts.ViettelClientTests.test_decoder_rejects_silent_or_empty_wav) ... ok
+test_download_without_content_length_is_bounded (test_viettel_tts.ViettelClientTests.test_download_without_content_length_is_bounded) ... ok
+test_http_failures_do_not_retry_or_expose_token (test_viettel_tts.ViettelClientTests.test_http_failures_do_not_retry_or_expose_token) ... ok
+test_rejects_bad_credentials_and_input_before_network (test_viettel_tts.ViettelClientTests.test_rejects_bad_credentials_and_input_before_network) ... ok
+test_rejects_json_empty_truncated_or_oversized_responses (test_viettel_tts.ViettelClientTests.test_rejects_json_empty_truncated_or_oversized_responses) ... ok
+test_sends_selected_voice_and_token_only_in_https_body (test_viettel_tts.ViettelClientTests.test_sends_selected_voice_and_token_only_in_https_body) ... ok
+test_slow_drip_cannot_extend_total_deadline (test_viettel_tts.ViettelClientTests.test_slow_drip_cannot_extend_total_deadline) ... ok
+test_stereo_that_becomes_silent_after_downmix_is_rejected (test_viettel_tts.ViettelClientTests.test_stereo_that_becomes_silent_after_downmix_is_rejected) ... ok
+test_timeout_and_transport_errors_are_sanitized (test_viettel_tts.ViettelClientTests.test_timeout_and_transport_errors_are_sanitized) ... ok
+test_bad_audio_or_service_failure_calls_error_without_end (test_viettel_tts.ViettelPluginTests.test_bad_audio_or_service_failure_calls_error_without_end) ... ERROR:utils.logger:Viettel TTS returned empty or oversized audio
+ERROR:utils.logger:Viettel TTS HTTP 401
+ok
+test_cancel_after_network_discards_audio_and_end (test_viettel_tts.ViettelPluginTests.test_cancel_after_network_discards_audio_and_end) ... ok
+test_cancel_between_frames_prevents_stale_end (test_viettel_tts.ViettelPluginTests.test_cancel_between_frames_prevents_stale_end) ... ok
+test_manual_speech_uses_its_own_error_callback (test_viettel_tts.ViettelPluginTests.test_manual_speech_uses_its_own_error_callback) ... ERROR:utils.logger:Viettel TTS returned empty or oversized audio
+ok
+test_missing_token_fails_at_initialization (test_viettel_tts.ViettelPluginTests.test_missing_token_fails_at_initialization) ... ok
+test_preserves_request_id_end_and_short_audio_tail (test_viettel_tts.ViettelPluginTests.test_preserves_request_id_end_and_short_audio_tail) ... ok
+test_provider_failure_releases_real_queue_for_next_comment (test_viettel_tts.ViettelPluginTests.test_provider_failure_releases_real_queue_for_next_comment) ... INFO:utils.logger:latency request_id=8b425784de164767a14331010317fdfa stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=59f0415719cc4ff8ae9335487ebdbec8 stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=8b425784de164767a14331010317fdfa stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=8b425784de164767a14331010317fdfa stage=tts_start elapsed=0.001s
+ERROR:utils.logger:Viettel TTS HTTP 401
+INFO:utils.logger:latency request_id=8b425784de164767a14331010317fdfa stage=tts_error elapsed=0.001s
+INFO:utils.logger:latency request_id=59f0415719cc4ff8ae9335487ebdbec8 stage=comment_worker_start elapsed=0.001s duration=0.001s
+INFO:utils.logger:latency request_id=59f0415719cc4ff8ae9335487ebdbec8 stage=tts_start elapsed=0.001s
+INFO:utils.logger:latency request_id=59f0415719cc4ff8ae9335487ebdbec8 stage=tts_done elapsed=0.001s duration=0.000s
+INFO:utils.logger:latency request_id=59f0415719cc4ff8ae9335487ebdbec8 stage=audio_ready elapsed=0.002s
+INFO:utils.logger:notify:{'status': 'end', 'text': 'second', 'audio_start': True, 'request_id': '59f0415719cc4ff8ae9335487ebdbec8', 'comment_id': 'second'}
+INFO:utils.logger:latency request_id=59f0415719cc4ff8ae9335487ebdbec8 stage=first_audio_enqueued elapsed=0.002s
+ok
+test_resamples_to_avatar_sample_rate (test_viettel_tts.ViettelPluginTests.test_resamples_to_avatar_sample_rate) ... ok
+test_single_frame_carries_audio_start_and_end (test_viettel_tts.ViettelPluginTests.test_single_frame_carries_audio_start_and_end) ... ok
+test_benchmark_writes_failures_and_returns_nonzero (test_week56_evaluation.EvaluationTests.test_benchmark_writes_failures_and_returns_nonzero) ... ok
+test_correct_out_of_stock_refusal_is_allowed (test_week56_evaluation.EvaluationTests.test_correct_out_of_stock_refusal_is_allowed) ... ok
+test_mandatory_question_facts_cannot_be_omitted (test_week56_evaluation.EvaluationTests.test_mandatory_question_facts_cannot_be_omitted) ... ok
+test_negated_in_stock_claim_does_not_pass (test_week56_evaluation.EvaluationTests.test_negated_in_stock_claim_does_not_pass) ... ok
+test_price_with_attached_currency_suffix_is_accepted (test_week56_evaluation.EvaluationTests.test_price_with_attached_currency_suffix_is_accepted) ... ok
+test_prices_support_grouped_digits_and_spoken_units (test_week56_evaluation.EvaluationTests.test_prices_support_grouped_digits_and_spoken_units) ... ok
+test_schema_errors_and_empty_criteria_do_not_pass (test_week56_evaluation.EvaluationTests.test_schema_errors_and_empty_criteria_do_not_pass) ... ok
+test_valid_id_does_not_hide_an_extra_wrong_id (test_week56_evaluation.EvaluationTests.test_valid_id_does_not_hide_an_extra_wrong_id) ... ok
+test_creates_only_question_events_and_unrun_evidence_without_network (test_week78_acceptance.AcceptancePreparationTests.test_creates_only_question_events_and_unrun_evidence_without_network) ... ok
+test_rejects_invalid_cases_before_creating_evidence_directory (test_week78_acceptance.AcceptancePreparationTests.test_rejects_invalid_cases_before_creating_evidence_directory) ... ok
+test_second_run_has_new_live_id_and_existing_directory_is_never_overwritten (test_week78_acceptance.AcceptancePreparationTests.test_second_run_has_new_live_id_and_existing_directory_is_never_overwritten) ... ok
+test_actions_unknown_cases_and_missing_config_fail_before_provider (test_week9_evaluation.EvaluationTests.test_actions_unknown_cases_and_missing_config_fail_before_provider) ... Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: Provider configuration unavailable
+ok
+test_authorized_direct_agent_failure_and_explicit_retest_preserve_original (test_week9_evaluation.EvaluationTests.test_authorized_direct_agent_failure_and_explicit_retest_preserve_original) ... WARNING:agent.service:Sales agent request failed; private error category=provider_error
+ok
+test_comparison_keeps_declared_planned_cases_when_only_one_case_attempted (test_week9_evaluation.EvaluationTests.test_comparison_keeps_declared_planned_cases_when_only_one_case_attempted) ... ok
+test_comparison_of_unrun_runs_exposes_all_cases_as_incomplete (test_week9_evaluation.EvaluationTests.test_comparison_of_unrun_runs_exposes_all_cases_as_incomplete) ... ok
+test_comparison_requires_pins_and_keeps_incomplete_unpaired (test_week9_evaluation.EvaluationTests.test_comparison_requires_pins_and_keeps_incomplete_unpaired) ... ok
+test_graph_artifact_snapshot_excludes_unrelated_files_and_symlink_neighbors (test_week9_evaluation.EvaluationTests.test_graph_artifact_snapshot_excludes_unrelated_files_and_symlink_neighbors) ... ok
+test_group_pinning_does_not_inherit_pass_at_old_version_and_legacy_unknown (test_week9_evaluation.EvaluationTests.test_group_pinning_does_not_inherit_pass_at_old_version_and_legacy_unknown) ... ok
+test_imported_snapshot_tamper_fails_closed_and_original_attempt_csv_is_retained (test_week9_evaluation.EvaluationTests.test_imported_snapshot_tamper_fails_closed_and_original_attempt_csv_is_retained) ... Evaluation failed: ValueError: imported snapshot hash mismatch or unsafe path
+ok
+test_legacy_import_retains_not_run_and_observation_basis_without_relabeling (test_week9_evaluation.EvaluationTests.test_legacy_import_retains_not_run_and_observation_basis_without_relabeling) ... ok
+test_legacy_output_can_be_reimported_without_losing_unknown_metadata (test_week9_evaluation.EvaluationTests.test_legacy_output_can_be_reimported_without_losing_unknown_metadata) ... ok
+test_manifest_snapshots_include_evaluator_and_actual_uninvoked_runtime_config (test_week9_evaluation.EvaluationTests.test_manifest_snapshots_include_evaluator_and_actual_uninvoked_runtime_config) ... ok
+test_offline_prepares_exclusive_unrun_snapshots_without_importing_network_or_agent (test_week9_evaluation.EvaluationTests.test_offline_prepares_exclusive_unrun_snapshots_without_importing_network_or_agent) ... Evaluation failed: ValueError: run directory already exists; overwriting runs is forbidden
+ok
+test_service_authorization_fails_before_output_or_dispatch (test_week9_evaluation.EvaluationTests.test_service_authorization_fails_before_output_or_dispatch) ... Evaluation failed: ValueError: services require --allow-paid-services, --sid and explicit --case subset
+Evaluation failed: ValueError: services require --allow-paid-services, --sid and explicit --case subset
+ok
+test_spoken_scope_keeps_errors_unknown_audio_and_unassessed_in_denominator (test_week9_evaluation.EvaluationTests.test_spoken_scope_keeps_errors_unknown_audio_and_unassessed_in_denominator) ... ok
+test_summary_retains_error_retest_unknown_audio_and_exact_denominators (test_week9_evaluation.EvaluationTests.test_summary_retains_error_retest_unknown_audio_and_exact_denominators) ... ok
+test_technical_knowledge_and_service_errors_never_inflate_content_or_audio_success (test_week9_evaluation.EvaluationTests.test_technical_knowledge_and_service_errors_never_inflate_content_or_audio_success) ... ok
+test_validation_rejects_duplicate_ids_wrong_cases_and_invalid_assessment (test_week9_evaluation.EvaluationTests.test_validation_rejects_duplicate_ids_wrong_cases_and_invalid_assessment) ... ok
+test_default_off_creates_no_acceptance_receipt (test_week9_pipeline_receipt.PipelineReceiptTests.test_default_off_creates_no_acceptance_receipt) ... INFO:utils.logger:latency request_id=e48d13fcf4f44761955fc07d4345662c stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=e48d13fcf4f44761955fc07d4345662c stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=e48d13fcf4f44761955fc07d4345662c stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=e48d13fcf4f44761955fc07d4345662c stage=agent_done elapsed=0.010s duration=0.010s
+INFO:utils.logger:Sales agent status=ok product_ids=['SP001'] elapsed=0.010s
+ok
+test_private_sink_is_exclusive_and_never_overwrites_or_follows_links (test_week9_pipeline_receipt.PipelineReceiptTests.test_private_sink_is_exclusive_and_never_overwrites_or_follows_links) ... WARNING:agent.trace:Private acceptance receipt retention failed; acceptance evidence unavailable
+WARNING:agent.trace:Private acceptance receipt retention failed; acceptance evidence unavailable
+ok
+test_queue_pipeline_retains_same_request_prior_write_receipt_without_public_fields (test_week9_pipeline_receipt.PipelineReceiptTests.test_queue_pipeline_retains_same_request_prior_write_receipt_without_public_fields) ... INFO:utils.logger:latency request_id=66ee0dd965694c1f85c691af2ebda33b stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=66ee0dd965694c1f85c691af2ebda33b stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=66ee0dd965694c1f85c691af2ebda33b stage=agent_start elapsed=0.000s
+INFO:utils.logger:latency request_id=66ee0dd965694c1f85c691af2ebda33b stage=agent_done elapsed=0.013s duration=0.013s
+INFO:utils.logger:Sales agent status=ok product_ids=['SP001'] elapsed=0.013s
+ok
+test_trace_fsync_failure_retained_as_failure_same_request_and_speech_continues (test_week9_pipeline_receipt.PipelineReceiptTests.test_trace_fsync_failure_retained_as_failure_same_request_and_speech_continues) ... INFO:utils.logger:latency request_id=159ab4ee28b140a398c7b8f4804642dc stage=comment_received elapsed=0.000s
+INFO:utils.logger:latency request_id=159ab4ee28b140a398c7b8f4804642dc stage=comment_worker_start elapsed=0.000s duration=0.000s
+INFO:utils.logger:latency request_id=159ab4ee28b140a398c7b8f4804642dc stage=agent_start elapsed=0.000s
+WARNING:agent.trace:Private retrieval trace persistence failed; evidence unavailable
+INFO:utils.logger:latency request_id=159ab4ee28b140a398c7b8f4804642dc stage=agent_done elapsed=0.014s duration=0.014s
+INFO:utils.logger:Sales agent status=ok product_ids=['SP001'] elapsed=0.014s
+ok
+
+----------------------------------------------------------------------
+Ran 390 tests in 8.502s
+
+OK (skipped=2)
+Prepared /tmp/tmppwq10q1y/run: 30 unrun cases, 21 questions, 9 manual actions; no services called.
+Recorded /tmp/tmprxvtf_rq/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmprxvtf_rq/retest; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp0cm21dpb/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpr22t0hrj/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp2trt7bik/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpv9vp67rf/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp5dk2fszz/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp5dk2fszz/imported; acceptance/audio remain independently unverified.
+Recorded /tmp/tmponoc6j7u/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpaseb1egr/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpaseb1egr/roundtrip; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpcnh0xd8t/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpiv1yerjj/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpgj7qdmfu/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpc8ufwomc/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpjeorqdha/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmprlnhj3l_/run; acceptance/audio remain independently unverified.

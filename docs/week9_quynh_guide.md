@@ -1,5 +1,13 @@
 # TUẦN 9 — HƯỚNG DẪN CÔNG VIỆC CỦA QUỲNH
 
+> Cập nhật kỹ thuật 06/12/2026: nhánh hiện tại `feature/week9-live-graph`,
+> mã đã kiểm `20093d3`. Collector/normalizer, graph/retriever, trace/receipt,
+> dispatcher và evaluator đã triển khai. Đọc [bàn giao hiện tại](week10_handoff.md),
+> [graph contract thực tế](week9_graph_contract.md) và [runbook](week9_operator_guide.md).
+> Đây là checkpoint kỹ thuật; Task8/whole-branch review còn PENDING, không phải
+> nghiệm thu LIVE/audio. G1/G4, dữ liệu đã rà/K9/L9/chấm và xác nhận Quỳnh vẫn chờ.
+> Nội dung kế hoạch/baseline bên dưới được giữ như lịch sử, không thay trạng thái hiện tại.
+
 > Cập nhật 06/12: Toản đã xác nhận hoàn tất toàn bộ bài hướng dẫn tuần
 > 7–8 và nền được chấp nhận theo test mã + người vận hành, kèm giới hạn
 > hồ sơ tại `reports/week8/final-review-20261206/user-confirmation.md`.
