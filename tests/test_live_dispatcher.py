@@ -138,6 +138,32 @@ class DispatcherTests(_DispatcherFixture):
         await self.d.dispatch_one(); self.assertEqual(self.transport.calls,[])
         self.assertEqual(self.rows()[-1]['reason_code'],'stale')
 
+    async def test_age_rechecked_after_durable_intent_before_post(self):
+        self.assertEqual(self.d.try_enqueue(event()).outcome, 'admitted')
+        append = self.ledger.append
+
+        def persist_then_advance(record, **kwargs):
+            append(record, **kwargs)
+            if record['phase'] == 'submission_started':
+                self.clock += timedelta(seconds=40)
+
+        with patch.object(self.ledger, 'append', side_effect=persist_then_advance):
+            await self.d.dispatch_one()
+
+        self.assertEqual(self.transport.calls, [])
+        intent, terminal = self.rows()[-2:]
+        self.assertEqual(intent['phase'], 'submission_started')
+        self.assertEqual(intent['outcome'], 'intent')
+        self.assertTrue(intent['attempt_id'])
+        self.assertEqual(terminal['phase'], 'terminal')
+        self.assertEqual(terminal['attempt_id'], intent['attempt_id'])
+        self.assertEqual(terminal['canonical'], intent['canonical'])
+        self.assertEqual((terminal['outcome'], terminal['reason_code']), ('not_sent', 'stale'))
+        self.assertIsNone(terminal['http_status'])
+        self.assertIsNone(terminal['request_id'])
+        self.assertEqual(self.d.status()['counters'].get('accepted', 0), 0)
+        self.assertEqual(self.d.status()['counters']['not_sent'], 1)
+
     async def test_capacity_conflict_duplicate_stop_and_room_change(self):
         for i in range(50): self.assertEqual(self.d.try_enqueue(event(str(i))).outcome,'admitted')
         self.assertEqual(self.d.try_enqueue(event('overflow')).outcome,'buffer_full')

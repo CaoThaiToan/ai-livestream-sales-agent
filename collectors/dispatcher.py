@@ -167,14 +167,20 @@ class Dispatcher:
                 attempt_id=uuid4().hex
                 self._write('submission_started',event=event,canonical=canonical,attempt_id=attempt_id,reservation=reservation,
                     outcome='intent',reason_code='single_post')  # fsync completes before invoke
-                try:
-                    result=await self.transport.submit_once(canonical)
-                except asyncio.CancelledError:
-                    result=SubmissionResult('unknown_delivery','attempt_cancelled',stop_dispatch=True)
-                except Exception:
-                    # Invocation already started; even an unexpected client
-                    # failure cannot safely be classified as not_sent.
-                    result=SubmissionResult('unknown_delivery','transport_incomplete',stop_dispatch=True)
+                # Intent persistence can itself outlast the freshness window.
+                # Keep its durable record, but do not invoke POST after expiry.
+                reason=self._freshness(event)
+                if reason:
+                    result=SubmissionResult('not_sent',reason)
+                else:
+                    try:
+                        result=await self.transport.submit_once(canonical)
+                    except asyncio.CancelledError:
+                        result=SubmissionResult('unknown_delivery','attempt_cancelled',stop_dispatch=True)
+                    except Exception:
+                        # Invocation already started; even an unexpected client
+                        # failure cannot safely be classified as not_sent.
+                        result=SubmissionResult('unknown_delivery','transport_incomplete',stop_dispatch=True)
             self._record_result(event,canonical,result,reservation,attempt_id)
             if result.stop_dispatch: self.stop(result.reason_code)
         except EvidenceFailure:
