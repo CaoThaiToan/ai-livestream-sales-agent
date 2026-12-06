@@ -139,6 +139,43 @@ class GraphRetrieverTests(unittest.TestCase):
         self.assertEqual(unknown.outcome, 'missing_facts')
         self.assertFalse(unknown.subqueries[0].final_ids)
 
+    def test_supported_recommendation_ignores_only_excluded_candidate_unknowns(self):
+        for query in ('Chuột không dây dưới 600k', 'Chuột không dây dưới 600k cho văn phòng'):
+            with self.subTest(query=query):
+                result = self.retrieve(query)
+                self.assertEqual(result.outcome, 'matched')
+                sub = result.subqueries[0]
+                self.assertEqual(sub.final_ids, ('SP001',))
+                self.assertFalse(sub.missing_facts)
+                self.assertTrue(any(c['subject_id'] == 'SP002' and c['outcome'] == 'unknown' for c in sub.checks))
+        for query in ('Tất cả chuột không dây dưới 600k', 'SP002 không dây?',
+                      'Chuột chống nước dưới 600k', 'Chuột bluetooth dưới 100k'):
+            with self.subTest(query=query):
+                self.assertEqual(self.retrieve(query).outcome, 'missing_facts')
+
+    def test_negated_features_never_become_positive_constraints(self):
+        for phrase, expected in (('có dây', ('SP002',)), ('không dây', ('SP001',)),
+                                 ('không có dây', ('SP001',))):
+            with self.subTest(phrase=phrase):
+                result = self.retrieve('Chuột ' + phrase + ' dưới 600k')
+                self.assertEqual(result.subqueries[0].final_ids, expected)
+                self.assertEqual(result.outcome, 'matched')
+        for phrase in ('không bluetooth', 'chưa có dây', 'không cần chống ồn', 'không phải không dây', 'không 1000 dpi'):
+            with self.subTest(phrase=phrase):
+                result = self.retrieve('Chuột ' + phrase + ' dưới 600k')
+                self.assertEqual(result.outcome, 'missing_facts')
+                self.assertFalse(result.subqueries[0].final_ids)
+        for query in ('Chuột không có dây dưới 600k so với tối đa 500k',
+                      'Chuột có dây dưới 600k so với không có dây tối đa 500k'):
+            with self.subTest(query=query):
+                result = self.retrieve(query)
+                self.assertEqual(result.subqueries[1].final_ids, ('SP001',))
+                self.assertEqual(result.outcome, 'matched')
+        result = self.retrieve('Chuột bluetooth dưới 600k so với không bluetooth tối đa 500k')
+        self.assertEqual(result.subqueries[1].outcome, 'missing_facts')
+        self.assertFalse(result.subqueries[1].final_ids)
+
+
     def test_shipping_thresholds_preserve_complete_rules_and_membership(self):
         for context, kind, fee in [({'order_total_vnd':300000, 'delivery_type':'standard'}, 'free_shipping', 0),
                                    ({'order_total_vnd':300000, 'delivery_type':'express', 'destination_zone':'inner_hn_hcm'}, 'express_shipping_inner', 40000),

@@ -167,6 +167,8 @@ def _validate(pack, sources, entity_rows, fact_rows, alias_rows, documents, prof
         predicate = row['predicate']
         object_id = row['object_id']
         literal = row['literal_value']
+        if not isinstance(object_id, str):
+            raise GraphValidationError('object_id must be a string')
         # Empty CSV literals have already become None; object facts never carry values.
         if bool(object_id) == (literal is not None):
             raise GraphValidationError('fact needs exactly one object or literal')
@@ -178,12 +180,12 @@ def _validate(pack, sources, entity_rows, fact_rows, alias_rows, documents, prof
         elif predicate in LITERALS:
             expected_type, unit = LITERALS[predicate]
             actual_type = int if expected_type == 'integer' else str
-            if subject['entity_type'] != 'Product' or field != predicate or object_id or row['value_type'] != expected_type or row['unit'] != unit or type(literal) is not actual_type or type(value) is not actual_type or literal != value:
+            if subject['entity_type'] != 'Product' or field != predicate or object_id != '' or row['value_type'] != expected_type or row['unit'] != unit or type(literal) is not actual_type or type(value) is not actual_type or literal != value:
                 raise GraphValidationError('literal subject/field/type/unit/value mismatch')
             if actual_type is int and literal < 0:
                 raise GraphValidationError('negative integer fact')
         elif predicate == 'policy_rule':
-            if subject['entity_type'] != 'PolicyClause' or field != 'rule' or object_id or row['value_type'] != 'json' or row['unit']:
+            if subject['entity_type'] != 'PolicyClause' or field != 'rule' or object_id != '' or row['value_type'] != 'json' or row['unit']:
                 raise GraphValidationError('invalid policy fact type/field')
             try:
                 rule = canonical_rule(literal); source_rule = canonical_rule(value)

@@ -92,6 +92,22 @@ class RetrievalTraceTests(unittest.TestCase):
         self.assertEqual({k: v for k, v in stored.items() if k not in ('persistence', 'evidence_recorded')},
                          {k: v for k, v in trace.items() if k not in ('persistence', 'evidence_recorded')})
 
+    def test_supported_recommendation_passes_real_service_validation(self):
+        for query in ('Chuột không dây dưới 600k cho văn phòng', 'Chuột không có dây dưới 600k'):
+            with self.subTest(query=query):
+                result, trace = self.answer(question=query)
+                self.assertEqual(result, reply())
+                self.assertEqual(trace['retrieval']['outcome'], 'matched')
+                self.assertTrue(trace['evidence_recorded'])
+                self.assertEqual(trace['reason'], 'provider_response_validated')
+        for query in ('Chuột màu đen dưới 600k', 'Tất cả chuột không dây dưới 600k'):
+            with self.subTest(query=query):
+                result, trace = self.answer(question=query)
+                self.assertEqual(result['status'], 'error')
+                self.assertEqual(trace['reason'], 'invalid_provider_response')
+                self.assertFalse(trace['evidence_recorded'])
+
+
     def test_graph_ids_must_be_retrieved_and_products(self):
         for pid in ('SP002', 'source:products'):
             self.create.return_value = completion(reply(pid))

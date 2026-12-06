@@ -282,6 +282,23 @@ class TikTokProbeTests(unittest.IsolatedAsyncioTestCase):
         provider = TikTokProvider("shop")
         await asyncio.wait_for(provider.close(), timeout=2)
 
+    def test_cli_cleanup_failure_is_nonzero_and_report_retained(self):
+        import contextlib
+        import io
+        from scripts import probe_tiktok_comments as cli
+        for cleanup, expected in ((None, 0), ('ok', 0), ('failed', 1)):
+            report = dict(comment_count=1, status='ended', acceptance='not_verified')
+            if cleanup is not None:
+                report['cleanup_status'] = cleanup
+            async def fake_probe(*args):
+                return report
+            output = io.StringIO()
+            with self.subTest(cleanup=cleanup), patch.object(cli, 'run_probe', fake_probe), contextlib.redirect_stdout(output):
+                code = cli.main(['--target', 'shop', '--output-dir', '/unused'])
+                self.assertEqual(json.loads(output.getvalue()), report)
+                self.assertEqual(code, expected)
+
+
     def test_cli_help_imports_no_application_or_gpu_modules(self):
         result = subprocess.run([sys.executable, "scripts/probe_tiktok_comments.py", "--help"],
                                 capture_output=True, text=True, timeout=5)

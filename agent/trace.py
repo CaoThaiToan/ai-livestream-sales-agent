@@ -111,7 +111,7 @@ def retain_acceptance_receipt(trace):
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             # Explicit capacity failure preserves all earlier evidence, never FIFO eviction.
-            if sum(1 for _ in directory.iterdir()) >= 10002:
+            if sum(1 for _ in directory.iterdir()) >= 10001:
                 raise ValueError('Receipt capacity exhausted')
             name = hashlib.sha256(request_id.encode()).hexdigest() + '.json'
             fd = _private_fd(directory / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL)

@@ -54,12 +54,31 @@ def _contains(text, phrase):
 
 def _product_requirements(text):
     """Parse supported requirement families separately from product/category scope."""
-    requested_features = [(term, options) for term, options in _FEATURES if _contains(text, term)]
+    # This exact equivalent is supported; other explicit negations stay unknown.
+    text = re.sub(r'(?<!\w)không có dây(?!\w)', 'không dây', text)
+    requested_features = []
+    negated = []
+
+    def is_negated(match):
+        return bool(re.search(r'\b(?:không|chưa)(?:\s+(?:cần|muốn|dùng|phải|có))*\s+$',
+                              text[:match.start()]))
+
+    for term, options in _FEATURES:
+        matches = list(re.finditer(r'(?<!\w)' + re.escape(term) + r'(?!\w)', text))
+        if not matches:
+            continue
+        negative = any(is_negated(match) for match in matches)
+        requested_features.append((term, () if negative else options))
+        if negative:
+            negated.append('negated_feature:' + term)
     dpi = re.search(r'\b(\d+)\s*dpi\b', text)
     if dpi:
-        requested_features.append((dpi[0], (dpi[0],)))
+        negative = is_negated(dpi)
+        requested_features.append((dpi[0], () if negative else (dpi[0],)))
+        if negative:
+            negated.append('negated_feature:' + dpi[0])
     requested_uses = [(term, options) for term, options in _USE_CASES if _contains(text, term)]
-    unsupported = []
+    unsupported = list(negated)
     for term in ('chống nước', 'chống bụi', 'sạc không dây', 'wifi'):
         if _contains(text, term):
             unsupported.append('feature:' + term)
@@ -388,6 +407,14 @@ class GraphRetriever:
                 fits = False
             if fits:
                 final.append(pid)
+        # A normal recommendation only asserts evidence for returned products.
+        # Unknowns for rejected candidates remain in checks, but cannot prevent
+        # a fully evidenced match. Exhaustive and named lookups stay conservative.
+        exhaustive = bool(re.search(r'\b(?:tất cả|toàn bộ|mọi)\b', scope + ' ' + text))
+        if recommendation and not named and final and not unsupported and not exhaustive:
+            returned = set(final)
+            ev.required = {key for key in ev.required if key.split(':', 1)[0] in returned}
+            ev.missing = {key for key in ev.missing if key.split(':', 1)[0] in returned}
         outcome = 'missing_facts' if ev.missing else 'matched' if final else 'no_matches'
         reason = 'Required evidence unavailable' if ev.missing else 'Retrieved product facts' if final else 'No proven in-stock matches'
         return ev.result(query, outcome, reason, constraints=tuple(constraints), resolved_entity_ids=named,

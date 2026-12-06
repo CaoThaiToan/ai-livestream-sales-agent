@@ -41,7 +41,8 @@ def main(argv=None) -> int:
         print('{"status":"cancelled","acceptance":"not_verified"}')
         return 130
     print(json.dumps(report, ensure_ascii=False))
-    return 0 if report["comment_count"] and report["status"] in {"ended", "timeout"} else 1
+    return 0 if (report["comment_count"] and report["status"] in {"ended", "timeout"}
+                 and report.get("cleanup_status", "ok") == "ok") else 1
 
 
 if __name__ == "__main__":

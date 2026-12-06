@@ -92,6 +92,24 @@ class PipelineReceiptTests(unittest.TestCase):
         self.run_queue()
         self.assertFalse((self.root / 'receipts').exists())
 
+    def test_receipt_capacity_exact_bound_preserves_existing_bytes(self):
+        from agent.trace import retain_acceptance_receipt
+        directory = self.root / 'receipts'
+        directory.mkdir(mode=0o700)
+        old = directory / ('0' * 64 + '.json')
+        old.write_bytes(b'original evidence')
+        # Only enumeration is synthetic: actual exclusive write/fsync/locking remain real.
+        # One lock plus N receipts, without 10,000 costly fsynced fixture writes.
+        for count, expected in ((9999, True), (10000, False), (10001, False)):
+            entries = [directory / '.receipt-lock'] + [directory / (str(i) + '.json') for i in range(count)]
+            with self.subTest(count=count), patch.object(Path, 'iterdir', return_value=iter(entries)):
+                result = retain_acceptance_receipt(dict(request_id='cap-' + str(count)))
+                self.assertEqual(result, expected)
+                new = directory / (hashlib.sha256(('cap-' + str(count)).encode()).hexdigest() + '.json')
+                self.assertEqual(new.exists(), expected)
+                self.assertEqual(old.read_bytes(), b'original evidence')
+
+
     def test_private_sink_is_exclusive_and_never_overwrites_or_follows_links(self):
         from agent.trace import retain_acceptance_receipt
         trace = dict(request_id='r', persistence={'status': 'written'}, evidence_recorded=True)

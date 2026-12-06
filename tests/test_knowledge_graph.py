@@ -277,6 +277,30 @@ class KnowledgeGraphTests(unittest.TestCase):
             (target/'graph.json').write_bytes(raw); (target/'manifest.json').write_text(json.dumps(changed))
             with self.subTest(version=key), self.assertRaises(self.error): self.load(target,source_root=self.pack)
 
+    def test_load_requires_string_object_ids_in_rehashed_artifacts(self):
+        graph = self.graph()
+        directory = self.artifact(graph)
+        original = json.loads((directory / 'graph.json').read_text())
+        manifest = json.loads((directory / 'manifest.json').read_text())
+        for predicate in ('name', 'policy_rule', 'HAS_FEATURE'):
+            for invalid in (False, None, 0, 1):
+                with self.subTest(predicate=predicate, invalid=invalid):
+                    payload = json.loads(json.dumps(original))
+                    fact = next(f for f in payload['facts'] if f['predicate'] == predicate)
+                    fact['object_id'] = invalid
+                    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+                    version = hashlib.sha256(raw).hexdigest()
+                    target = directory.parent / version
+                    shutil.copytree(directory, target)
+                    (target / 'graph.json').write_bytes(raw)
+                    (target / 'manifest.json').write_text(json.dumps(dict(manifest, graph_version=version)))
+                    with self.assertRaises(self.error):
+                        self.load(target, source_root=self.pack)
+        loaded = self.load(directory, source_root=self.pack)
+        self.assertEqual(loaded.facts[loaded.literals['SP001']['name'][0]]['object_id'], '')
+        self.assertTrue(any(f['object_id'] for f in loaded.facts.values()))
+
+
     def test_expected_source_hashes_and_current_load_observations(self):
         graph=self.graph()
         expected={sid:{key:row[key] for key in ('raw_sha256','lf_sha256')} for sid,row in graph.sources.items()}
