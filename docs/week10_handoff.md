@@ -86,3 +86,16 @@ are requested deliverables, not completed contributions asserted here. Retain
 historical Week 7–8 confirmations with their original scope.
 
 The final fix wave `da78e3d` addressed rejected-candidate recommendation evidence, explicit feature negation, probe cleanup exit, string object-ID validation and exact10,000 receipt capacity. All five are closed after final scoped re-review at `e7d7066`; the service incomplete-evidence guard and public API remain intact. Future Product IDs containing `:` require structured missing-fact association or equivalent hardening and regression tests before that pack is integrated; current technical products use SP IDs. Original Task8 performed no production fixes and its evidence remains unchanged. SDK deprecations, HTTP and Task6 AppKey/slow-task/expected failure diagnostics are retained with attribution; final triage explicitly defers local warning hygiene. No measured LIVE/audio quality or improvement follows from these engineering checks.
+
+---
+
+## Quỳnh Week 9 Data, Cases & Validation Handoff — 2026-12-11
+
+- **Branch:** `feature/quynh-week9-validation` (synced to `115c04eb268a9bc75b4dab25feb0627b626e7b4b`)
+- **Completed Quỳnh deliverables (independent offline track):**
+  - Reconciled Week 7–8 baseline records without altering historical files: [week78_reconciliation.md](../reports/week9/week78_reconciliation.md).
+  - Delivered and strictly validated the reviewed Knowledge Graph pack `data/week9/` (`quynh-week9-catalog-policy-v1`, `data_type=simulated`, `graph_version=4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e`, `131` loaded nodes including `2` `SourceDocument` nodes, `200` facts, `51` aliases with explicit `ALIAS_AMBIGUOUS` entries for `Logitech` and `Baseus`), documented in [week9_data_dictionary.md](week9_data_dictionary.md) and [data_validation.md](../reports/week9/data_validation.md) (including `K9-12` rejection test).
+  - Locked `tests/week9/knowledge_cases.csv` (`K9-01`..`K9-12`) and `tests/week9/live_cases.csv` (`L9-01`..`L9-08`), verified offline retrieval (`json_baseline` vs `graph` across 21 Week 8 + 12 K9 cases) in [knowledge_validation.md](../reports/week9/knowledge_validation.md), and offline normalization (`L9-02/04/05/08`) in [live_source_validation.md](../reports/week9/live_source_validation.md).
+  - Prepared 50-case acceptance run template (`reports/week9/runs/quynh-prep-20261211/`), [reproducibility.md](../reports/week9/reproducibility.md), [evidence_index.csv](../reports/week9/evidence_index.csv), and [week9_quynh_result.md](week9_quynh_result.md).
+- **Still pending before final Week 10 report claims (integrated LIVE / GPU track):**
+  - Integrating `tests/week9/*.csv` schema into `scripts/evaluate_week9.py` (`W9-BUG-003`), Windows/POSIX trace compatibility review (`W9-BUG-002`), and executing real TikTok LIVE (`G1-HUMAN`) → Graph (`4fd24de8...`) → Gemini → Viettel `hn-leyen` → Avatar (`RUNTIME-G4`), 2×25-min soaks, 12 timing samples, audible Week 9 rollback, and 2 demo videos (`not_run`).

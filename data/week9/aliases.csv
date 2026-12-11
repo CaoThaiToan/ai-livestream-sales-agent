@@ -1,0 +1,52 @@
+alias,entity_id,source_id,source_selector,notes
+Chuột không dây Silent Logitech M220,SP001,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP001""}",Tên đầy đủ chính xác trong products.json (simulated)
+Logitech M220,SP001,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP001""}",Tên rút gọn hãng + mã từ name
+M220,SP001,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP001""}",Mã model từ name
+Logitech,SP001,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP001""}",ALIAS_AMBIGUOUS: thương hiệu dùng chung SP001 và SP005; chỉ làm rõ không tự gán
+Chuột chơi game có dây Razer DeathAdder Essential,SP002,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP002""}",Tên đầy đủ chính xác trong products.json (simulated)
+Razer DeathAdder Essential,SP002,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP002""}",Tên rút gọn hãng + dòng từ name
+DeathAdder Essential,SP002,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP002""}",Tên dòng sản phẩm từ name
+DeathAdder,SP002,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP002""}",Tên dòng ngắn từ name
+Chuột công thái học không dây Delux M618 Mini,SP003,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP003""}",Tên đầy đủ chính xác trong products.json (simulated)
+Delux M618 Mini,SP003,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP003""}",Tên rút gọn hãng + mã từ name
+M618 Mini,SP003,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP003""}",Tên mã từ name
+M618,SP003,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP003""}",Mã model từ name
+Bàn phím cơ DareU EK87,SP004,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP004""}",Tên đầy đủ chính xác trong products.json (simulated)
+DareU EK87,SP004,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP004""}",Tên rút gọn hãng + mã từ name
+EK87,SP004,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP004""}",Mã model từ name
+Bàn phím không dây đa thiết bị Logitech K380,SP005,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP005""}",Tên đầy đủ chính xác trong products.json (simulated)
+Logitech K380,SP005,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP005""}",Tên rút gọn hãng + mã từ name
+K380,SP005,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP005""}",Mã model từ name
+Logitech,SP005,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP005""}",ALIAS_AMBIGUOUS: thương hiệu dùng chung SP001 và SP005; chỉ làm rõ không tự gán
+Bàn phím cơ không dây FL-Esports GP75,SP006,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP006""}",Tên đầy đủ chính xác trong products.json (simulated)
+FL-Esports GP75,SP006,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP006""}",Tên rút gọn hãng + mã từ name
+GP75,SP006,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP006""}",Mã model từ name
+Tai nghe chụp tai gaming có dây Havit H2002D,SP007,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP007""}",Tên đầy đủ chính xác trong products.json (simulated)
+Havit H2002D,SP007,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP007""}",Tên rút gọn hãng + mã từ name
+H2002D,SP007,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP007""}",Mã model từ name
+Tai nghe không dây chống ồn Baseus Bowie M2+,SP008,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP008""}",Tên đầy đủ chính xác trong products.json (simulated)
+Baseus Bowie M2+,SP008,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP008""}",Tên rút gọn hãng + mã từ name
+Bowie M2+,SP008,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP008""}",Mã model từ name
+Baseus,SP008,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP008""}","ALIAS_AMBIGUOUS: thương hiệu dùng chung SP008, SP013 và SP015; chỉ làm rõ không tự gán"
+Tai nghe chụp tai chống ồn Sony WH-CH720N,SP009,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP009""}",Tên đầy đủ chính xác trong products.json (simulated)
+Sony WH-CH720N,SP009,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP009""}",Tên rút gọn hãng + mã từ name
+WH-CH720N,SP009,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP009""}",Mã model từ name
+Webcam Full HD 1080P Rapoo C260,SP010,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP010""}",Tên đầy đủ chính xác trong products.json (simulated)
+Rapoo C260,SP010,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP010""}",Tên rút gọn hãng + mã từ name
+C260,SP010,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP010""}",Mã model từ name
+Giá đỡ laptop tản nhiệt hợp kim nhôm Orico LST-2A,SP011,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP011""}",Tên đầy đủ chính xác trong products.json (simulated)
+Orico LST-2A,SP011,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP011""}",Tên rút gọn hãng + mã từ name
+LST-2A,SP011,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP011""}",Mã model từ name
+Hub chuyển đổi USB-C 6 trong 1 Ugreen 70411,SP012,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP012""}",Tên đầy đủ chính xác trong products.json (simulated)
+Ugreen 70411,SP012,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP012""}",Tên rút gọn hãng + mã từ name
+70411,SP012,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP012""}",Mã model từ name
+Hub chuyển đổi USB-C 4 cổng USB 3.0 Baseus Metal Gleam,SP013,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP013""}",Tên đầy đủ chính xác trong products.json (simulated)
+Baseus Metal Gleam,SP013,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP013""}",Tên rút gọn hãng + dòng từ name
+Metal Gleam,SP013,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP013""}",Tên dòng từ name
+Baseus,SP013,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP013""}","ALIAS_AMBIGUOUS: thương hiệu dùng chung SP008, SP013 và SP015; chỉ làm rõ không tự gán"
+Lót chuột cỡ lớn Gaming Speed 80x30cm,SP014,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP014""}",Tên đầy đủ chính xác trong products.json (simulated)
+Gaming Speed 80x30cm,SP014,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP014""}",Tên rút gọn dòng + kích thước từ name
+Đèn treo màn hình bảo vệ mắt Baseus i-wok 3,SP015,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP015""}",Tên đầy đủ chính xác trong products.json (simulated)
+Baseus i-wok 3,SP015,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP015""}",Tên rút gọn hãng + mã từ name
+i-wok 3,SP015,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP015""}",Mã model từ name
+Baseus,SP015,catalog,"{""field"":""name"",""kind"":""product_field"",""product_id"":""SP015""}","ALIAS_AMBIGUOUS: thương hiệu dùng chung SP008, SP013 và SP015; chỉ làm rõ không tự gán"
