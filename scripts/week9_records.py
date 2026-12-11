@@ -89,7 +89,7 @@ def _graded(row, dimension):
     return value
 
 
-def _view(manifest, selected, planned, unit, selection, group):
+def _view(manifest, selected, planned, unit, selection, group, suite=None):
     cases = manifest['cases']
     keys = {r['suite'] + ':' + r['case_id'] for r in selected}
     eligible = [r for r in selected if cases[r['suite'] + ':' + r['case_id']]['role'] == 'content']
@@ -105,9 +105,11 @@ def _view(manifest, selected, planned, unit, selection, group):
                   content=rate(passes, len(eligible), unit, selection),
                   audio={value: audio[value] for value in sorted(AUDIO)})
     for dimension in DIMENSIONS:
-        counts = Counter(_graded(r, dimension) for r in selected)
+        counts = Counter(_graded(r, dimension) for r in (eligible if dimension == 'content' else selected))
         result[dimension + '_verdicts'] = {value: counts[value] for value in sorted(VERDICTS)}
-    result['content'].update(failed=sum(_graded(r, 'content') == 'fail' for r in eligible),
+    result['content'].update(cohort=suite + '_content' if suite else 'combined_content',
+                             n_planned=sum(cases[key]['role'] == 'content' for key in planned),
+                             failed=sum(_graded(r, 'content') == 'fail' for r in eligible),
                              unassessed=sum(_graded(r, 'content') not in {'pass', 'fail'} for r in eligible),
                              system_or_no_answer=sum(bool(r.get('error')) or not r.get('actual_answer') for r in eligible))
     result['attempted_but_unassessed'] = sum(all(_graded(r, d) not in {'pass', 'fail'} for d in DIMENSIONS) for r in selected)
@@ -125,6 +127,17 @@ def _view(manifest, selected, planned, unit, selection, group):
         raise ValueError('invalid measured latency')
     result['latency_ms'] = dict(n=len(samples), missing=len(selected)-len(samples),
                                 errors=result['system_errors'], mean=sum(samples)/len(samples) if samples else None)
+    if suite is None:
+        result['by_suite'] = {
+            name: _view(manifest, [r for r in selected if r['suite'] == name],
+                        {key: row for key, row in planned.items() if key.split(':', 1)[0] == name},
+                        unit, selection, group, name)
+            for name in manifest['suites']
+        }
+    roles = {cases[key]['role'] for key in planned}
+    result['by_role'] = {role: dict(n_planned=sum(cases[key]['role'] == role for key in planned),
+                                   n_attempted=sum(cases[r['suite'] + ':' + r['case_id']]['role'] == role for r in selected))
+                         for role in sorted(roles)}
     return result
 
 
@@ -160,6 +173,8 @@ def compare_runs(bm, br, cm, cr):
     bg, cg = bm['groups'][bm['pinned_group']], cm['groups'][cm['pinned_group']]
     common = ('source_hashes', 'input_mode', 'service_mode', 'origin_platform', 'provider', 'provider_endpoint_identity', 'model', 'generation', 'runtime', 'question_order', 'session_policy', 'speech_scope')
     mismatch = [key for key in common if bg[key] != cg[key]]
+    if bg.get('definition_pack_hashes') != cg.get('definition_pack_hashes'):
+        mismatch.append('definition_pack_hashes')
     changes = [key for key in ('retrieval_mode', 'graph_identity', 'prompt_identity', 'context_identity', 'error_logic_identity', 'code') if bg[key] != cg[key]]
     def latest(manifest, rows):
         selected = {}

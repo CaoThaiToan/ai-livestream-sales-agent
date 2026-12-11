@@ -19,6 +19,12 @@ class EvaluationTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.output = Path(self.tmp.name) / 'run'
+        # These historical tests exercise the optional-suites-absent 30-case
+        # contract. Delivered reviewed suites have their own integration tests.
+        self.empty_suites = Path(self.tmp.name) / 'absent-suites'
+        self.suite_patch = patch.object(self.api(), 'SUITE_DIR', self.empty_suites)
+        self.suite_patch.start()
+        self.addCleanup(self.suite_patch.stop)
 
     def api(self):
         from scripts import evaluate_week9 as ev
@@ -49,7 +55,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(summary['groups'][manifest['pinned_group']]['latest']['n_not_run'], 30)
         with self.assertRaises(SystemExit):
             ev.main(['--output-dir', str(self.output)])
-        code = "import sys; from scripts.evaluate_week9 import main; main(['--output-dir',sys.argv[1]]); assert not any(k in sys.modules for k in ('agent.service','llm','openai','urllib.request','aiortc'))"
+        code = "import sys; from pathlib import Path; from scripts import evaluate_week9 as ev; ev.SUITE_DIR=Path(sys.argv[1]).parent/'absent-suites'; ev.main(['--output-dir',sys.argv[1]]); assert not any(k in sys.modules for k in ('agent.service','llm','openai','urllib.request','aiortc'))"
         result = subprocess.run([sys.executable, '-c', code, str(self.output.parent / 'isolated')], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 

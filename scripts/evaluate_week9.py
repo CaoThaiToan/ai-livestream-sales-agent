@@ -24,8 +24,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.prepare_week78_acceptance import load_cases
 from scripts.week9_records import digest, identity, summarize, compare_runs
+from scripts.week9_case_suites import WEEK8_HEADER, csv_rows, optional_suites, content_keys
 
 VERSION = 'week9-evaluator-v1'
+SUITE_DIR = ROOT / 'tests/week9'
 EXTRA_FIELDS = ['run_id', 'suite', 'case_hash', 'version_group', 'attempt_started_at', 'recorded_at', 'retest_of',
                 'reviewer', 'observation_basis', 'assessment_reason', 'retrieval_verdict', 'error_type',
                 'trace_reference', 'retrieved_evidence_ids', 'sid', 'latency_ms', 'fault_mechanism', 'recovery_observation']
@@ -42,6 +44,7 @@ def _json(raw):
 
 def _suites(cases_path):
     raw = cases_path.read_bytes()
+    csv_rows(raw, WEEK8_HEADER)
     products = json.loads((ROOT / 'data/products.json').read_bytes())
     rows = load_cases(raw, {p['id'] for p in products})
     snapshots = {'suites/week8.csv': raw}
@@ -50,13 +53,10 @@ def _suites(cases_path):
     cases = {}
     for row in rows:
         cases['week8:' + row['case_id']] = dict(row, role='content' if row['group'] in CONTENT_GROUPS else 'behavior', case_hash=identity(row))
-    # Future files require an explicit locked rubric contract, not guessed ID prefixes.
-    for suite, name in [('knowledge', 'knowledge_cases.csv'), ('live', 'live_cases.csv')]:
-        path = ROOT / 'tests/week9' / name
-        if path.exists():
-            raise ValueError(f'{suite} suite exists but requires reviewed schema integration; do not infer acceptance golds')
-        suites[suite] = dict(path=str(path), availability='unavailable', case_count=None, content_count=None,
-                              reason='Quynh locked definitions/golds not supplied; acceptance pending')
+    extra_suites, extra_cases, extra_snapshots = optional_suites(SUITE_DIR, ROOT / 'data/week9')
+    suites.update(extra_suites)
+    cases.update(extra_cases)
+    snapshots.update(extra_snapshots)
     return suites, cases, snapshots
 
 
@@ -65,7 +65,7 @@ def _settings(args, snapshots):
     for name in sorted((ROOT / 'agent').glob('*.py')):
         relative = str(name.relative_to(ROOT))
         snapshots['code/' + relative] = name.read_bytes()
-    for name in ('llm.py', 'scripts/evaluate_week9.py', 'scripts/week9_records.py', 'scripts/prepare_week78_acceptance.py', 'config.yaml'):
+    for name in ('llm.py', 'scripts/evaluate_week9.py', 'scripts/week9_records.py', 'scripts/week9_case_suites.py', 'scripts/prepare_week78_acceptance.py', 'config.yaml'):
         snapshots['code/' + name] = (ROOT / name).read_bytes()
     hashes = {}
     for path in source_paths:
@@ -88,6 +88,9 @@ def _settings(args, snapshots):
                     context_identity=identity({k: digest(v) for k, v in snapshots.items() if k.startswith('code/agent/') and any(n in k for n in ('retrieval', 'catalog', 'query', 'graph'))}),
                     error_logic_identity=digest((ROOT / 'agent/service.py').read_bytes()),
                     question_order=args.case or 'suite_order', session_policy='stateless_agent_no_conversation_history')
+    definition_hashes = {key: digest(raw) for key, raw in snapshots.items() if key.startswith('definition_pack/')}
+    if definition_hashes:
+        settings['definition_pack_hashes'] = definition_hashes
     return settings
 
 
@@ -100,8 +103,7 @@ def _service_config(args, settings, snapshots, cases):
         raise ValueError('cannot import observations while executing services')
     if args.interval < 1 or not math.isfinite(args.interval):
         raise ValueError('services interval must be finite and at least one second')
-    if len(set(args.case)) != len(args.case) or any('week8:' + c not in cases or cases['week8:' + c]['role'] != 'content' for c in args.case):
-        raise ValueError('services subset must contain distinct eligible content IDs; actions are never questions')
+    args.case_keys = content_keys(args.case, cases)
     # All imports below are unreachable in default/offline mode. No .env copying.
     from agent import service
     if (os.getenv('AGENT_RETRIEVAL_MODE') or 'json_baseline').strip() != args.retrieval_mode:
@@ -145,11 +147,20 @@ def _service_config(args, settings, snapshots, cases):
 
 def _blank(manifest, key):
     case = manifest['cases'][key]
-    return dict(run_id=manifest['run_id'], suite='week8', case_id=case['case_id'], case_hash=case['case_hash'],
+    row = dict(run_id=manifest['run_id'], suite=key.split(':', 1)[0], case_id=case['case_id'], case_hash=case['case_hash'],
                 version_group=manifest['pinned_group'], expected_facts=case['expected_facts'],
                 recorded_at=now(), attempt_started_at='', attempt_id='', source=manifest['groups'][manifest['pinned_group']]['input_mode'],
                 commit=manifest['groups'][manifest['pinned_group']]['code']['commit'],
                 content_verdict='not_run', flow_verdict='not_run', retrieval_verdict='not_run', audio_result='not_observed')
+    for field in ('expected_status', 'expected_product_ids', 'required_evidence_ids', 'required_relation_or_rule',
+                  'forbidden_claims', 'source_version', 'expected_canonical'):
+        if field in case:
+            row[field] = case[field]
+    if 'original_row' in case:
+        row['rubric_notes'] = case['notes']
+        row['declared_input_mode'] = case.get('input_mode', '')
+        row['declared_platform'] = case.get('platform', '')
+    return row
 
 
 def _read_run(path):
@@ -180,8 +191,9 @@ def _execute(service, args, manifest, rows, directory):
     # Crash journal is exclusive, flushed before dispatch and after each result.
     # A surviving 'started' event means interrupted/unknown, never safe to retry.
     with (directory / 'attempts.jsonl').open('x', encoding='utf-8') as journal:
-        for index, cid in enumerate(args.case):
-            row = next(r for r in rows if r['case_id'] == cid and r.get('run_id') == manifest['run_id'] and not r.get('attempt_started_at'))
+        for index, key in enumerate(args.case_keys):
+            suite, cid = key.split(':', 1)
+            row = next(r for r in rows if r['suite'] == suite and r['case_id'] == cid and r.get('run_id') == manifest['run_id'] and not r.get('attempt_started_at'))
             row.update(attempt_id=uuid.uuid4().hex, attempt_started_at=now(), sid=args.sid,
                        source=args.input_mode, live_id='', comment_id='', request_id=uuid.uuid4().hex,
                        retest_of=args.retest_of or '',
@@ -193,7 +205,7 @@ def _execute(service, args, manifest, rows, directory):
             record('started')
             start = time.perf_counter()
             try:
-                response, trace = service.answer_question_with_trace(args.sid, manifest['cases']['week8:' + cid]['question_or_action'], request_id=row['request_id'])
+                response, trace = service.answer_question_with_trace(args.sid, manifest['cases'][key]['question_or_action'], request_id=row['request_id'])
                 row.update(actual_answer=response['answer'], actual_ids=json.dumps(response['product_ids']), actual_status=response['status'])
                 # Returned receipt attests its prior ordinary trace write, not this future file.
                 trace_path = directory / 'private' / (row['attempt_id'] + '.json')
@@ -285,7 +297,8 @@ def main(argv=None):
             previous, prior_rows = _read_run(args.retest_run)
             summarize(previous, prior_rows)
             targets = [r for r in prior_rows if r.get('attempt_id') == args.retest_of and r.get('attempt_started_at')]
-            if len(targets) != 1 or args.case != [targets[0]['case_id']] or previous['cases'] != cases:
+            if (len(targets) != 1 or args.case_keys != [targets[0]['suite'] + ':' + targets[0]['case_id']]
+                    or previous['cases'] != cases):
                 raise ValueError('retest target must be one known prior attempt of the exact selected case/rubric')
             manifest['groups'].update(previous['groups'])
             snapshots['prior/original-results.csv'] = (args.retest_run / 'results.csv').read_bytes()
