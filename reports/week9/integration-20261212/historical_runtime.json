@@ -1,0 +1,148 @@
+{
+  "agent_measured_latency_samples": 0,
+  "agent_new_runtime_attempts": 0,
+  "confirmation_date": "2026-12-07",
+  "current_reviewed_graph_acceptance": "not_established; must retest after graph switch",
+  "dispatcher_and_receipt_groups": {
+    "dispatcher": [
+      {
+        "files": [
+          {
+            "bytes": 294912,
+            "sha256": "c3ab2cfb515f7232ee568dfdab9ad73335c6b2501681b72aa84a8a2c0f128236"
+          }
+        ],
+        "outcomes": {
+          "accepted": 1,
+          "intent": 1,
+          "not_sent": 6,
+          "stopped": 1
+        },
+        "phases": {
+          "capture": 7,
+          "run_started": 1,
+          "run_stopped": 1,
+          "submission_started": 1,
+          "summary": 1,
+          "terminal": 7
+        },
+        "reasons": {
+          "ack": 1,
+          "duration": 1,
+          "historical": 6,
+          "single_post": 1
+        },
+        "scope": "historical600s native receive/dispatch using old technical graph; no native IDs/text exported",
+        "summary": [
+          {
+            "cleanup_status": "ok",
+            "counters": {
+              "accepted": 1,
+              "admitted": 1,
+              "not_sent": 6
+            },
+            "duration_limit_seconds": 600.0,
+            "evidence_failed": false,
+            "stop_reason": "duration",
+            "timestamp": "2026-12-06T19:00:38.743615+00:00"
+          }
+        ]
+      }
+    ],
+    "receipt_groups": [
+      {
+        "count": 2,
+        "mode": "graph",
+        "persistence": "written",
+        "response_status": "ok",
+        "retrieval": "matched",
+        "source": "simulated"
+      },
+      {
+        "count": 1,
+        "mode": "graph",
+        "persistence": "written",
+        "response_status": "ok",
+        "retrieval": "matched",
+        "source": "tiktok"
+      }
+    ],
+    "scope": "Dec7 historical technical graph; fresh data/week9 acceptance not established"
+  },
+  "graph_version": "efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957",
+  "manual_steps": [
+    {
+      "basis": "Dec7 user statement all seven manual steps completed with expected results; no instrumented per-step result supplied",
+      "result": "user_reported_pass",
+      "step": 1
+    },
+    {
+      "basis": "Dec7 user statement all seven manual steps completed with expected results; no instrumented per-step result supplied",
+      "result": "user_reported_pass",
+      "step": 2
+    },
+    {
+      "basis": "Dec7 user statement all seven manual steps completed with expected results; no instrumented per-step result supplied",
+      "result": "user_reported_pass",
+      "step": 3
+    },
+    {
+      "basis": "Dec7 user statement all seven manual steps completed with expected results; no instrumented per-step result supplied",
+      "result": "user_reported_pass",
+      "step": 4
+    },
+    {
+      "basis": "Dec7 user statement all seven manual steps completed with expected results; no instrumented per-step result supplied",
+      "result": "user_reported_pass",
+      "step": 5
+    },
+    {
+      "basis": "Dec7 user statement all seven manual steps completed with expected results; no instrumented per-step result supplied",
+      "result": "user_reported_pass",
+      "step": 6
+    },
+    {
+      "basis": "Dec7 user statement all seven manual steps completed with expected results; no instrumented per-step result supplied",
+      "result": "user_reported_pass",
+      "step": 7
+    }
+  ],
+  "receipt_safe_aggregates": [
+    {
+      "evidence_recorded": true,
+      "graph_version": "efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957",
+      "mode": "graph",
+      "persistence": {
+        "status": "written"
+      },
+      "product_ids": [
+        "SP001"
+      ],
+      "receipt_sha256": "fdcf3ce9414122be259fff2a8b73e81af629d753bbf169cda06eaf0a63751ecc",
+      "response_status": "ok",
+      "retrieval_outcome": "matched",
+      "same_request": true,
+      "scope": "historical technical-fixture graph; audio heard reported by user Dec7; private identity/text omitted",
+      "source": "tiktok",
+      "speech_delivery": "not_observed"
+    }
+  ],
+  "source_code_scope": "115c04eb268a9bc75b4dab25feb0627b626e7b4b as recorded in session; technical-fixture graph",
+  "source_hashes": {
+    "catalog": {
+      "lf_sha256": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+      "raw_sha256": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f"
+    },
+    "policy": {
+      "lf_sha256": "6a07d648d2816ef4807f146cfa5aa242669d266297d7b95bccd74a28f0f139e0",
+      "raw_sha256": "6a07d648d2816ef4807f146cfa5aa242669d266297d7b95bccd74a28f0f139e0"
+    }
+  },
+  "user_confirmation": {
+    "basis": "user conversation: all seven manual steps completed with expected results; no per-case measurements/files supplied",
+    "date": "2026-12-07",
+    "demos": "user reports step7 complete; video files not supplied",
+    "latency12": "user reports step7 complete; numeric samples not supplied",
+    "two_soaks": "user reports step7 complete; per-session durations/logs not supplied"
+  }
+}

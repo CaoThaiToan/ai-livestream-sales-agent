@@ -1,0 +1,36 @@
+{
+  "authored_summary_sha256": "6ccc878e7e55ce923384ce627f21c1e82499b2607aa911ef4566a873951f2daa",
+  "delivered_file_count": 12,
+  "delivered_files": [
+    "data/week9/aliases.csv",
+    "data/week9/entities.csv",
+    "data/week9/facts.csv",
+    "data/week9/knowledge_sources.csv",
+    "data/week9/pack.json",
+    "data/week9/policies.json",
+    "data/week9/products.json",
+    "docs/week10_handoff.md",
+    "docs/week9_data_dictionary.md",
+    "docs/week9_quynh_result.md",
+    "tests/week9/knowledge_cases.csv",
+    "tests/week9/live_cases.csv"
+  ],
+  "handoff_commit": "8f019d54ef2811e7de356df9cea493480cdce910",
+  "inherited_unchanged_reports": [
+    "reports/week9/issues.md",
+    "reports/week9/freeze_manifest.md"
+  ],
+  "missing_referenced_paths": [
+    "reports/week9/week78_reconciliation.md",
+    "reports/week9/data_validation.md",
+    "reports/week9/knowledge_validation.md",
+    "reports/week9/live_source_validation.md",
+    "reports/week9/runs/quynh-prep-20261211/results.csv",
+    "reports/week9/runs/quynh-prep-20261211/latency.csv",
+    "reports/week9/runs/quynh-prep-20261211/soak-01.md",
+    "reports/week9/runs/quynh-prep-20261211/soak-02.md",
+    "reports/week9/reproducibility.md",
+    "reports/week9/evidence_index.csv"
+  ],
+  "verification_scope": "Git tree objects; missing reports are not evidence the author never ran a check"
+}

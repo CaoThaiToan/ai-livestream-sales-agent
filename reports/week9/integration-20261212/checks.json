@@ -1,0 +1,338 @@
+{
+  "fresh": [
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "scripts/evaluate_week9.py",
+        "--output-dir",
+        "reports/week9/integration-20261212/offline-prep-50",
+        "--variant",
+        "candidate",
+        "--retrieval-mode",
+        "graph"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/offline-preparation.log",
+      "log_sha256": "fd6cd2de367cc08bea345f88b95f71d0b18c3ae57b269638ee775bf5a489783e",
+      "name": "offline-preparation",
+      "started_at": "2026-12-11T18:17:55.288839+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "scripts/build_week9_graph.py",
+        "--pack",
+        "data/week9",
+        "--source-root",
+        "data/week9",
+        "--artifact-root",
+        "/home/thaitoan/projects/ai-livestream-sales-agent-week9/.week9-build/integration-20261212",
+        "--profile",
+        "current_catalog"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/main-build.log",
+      "log_sha256": "1b4be9b31a927279396f6efab55bcf690a15e9c484e58e2fc89a89cde31c03bd",
+      "name": "main-build",
+      "started_at": "2026-12-11T18:17:55.444949+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "-c",
+        "import hashlib,json,pathlib,sys\nfrom agent.knowledge_graph import load_graph\nroot=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2]); expected=\"4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e\"\npins={k:{\"raw_sha256\":v,\"lf_sha256\":v} for k,v in {\"catalog\":\"2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f\",\"policy\":\"eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323\"}.items()}\ng=load_graph(root/expected,source_root=pathlib.Path(\"data/week9\"),expected_graph_version=expected,expected_source_hashes=pins,transport_mode=\"strict\")\nd={\"graph_version\":g.graph_version,\"nodes\":len(g.entities),\"facts\":len(g.facts),\"aliases\":len(g.aliases),\"source_hashes\":pins,\"review_status\":g.manifest[\"review_status\"],\"graph_json_sha256\":hashlib.sha256((root/expected/\"graph.json\").read_bytes()).hexdigest(),\"manifest_sha256\":hashlib.sha256((root/expected/\"manifest.json\").read_bytes()).hexdigest(),\"scope\":\"offline strict exact-pin load, no runtime/provider/audio\"}\nout.write_text(json.dumps(d,sort_keys=True,indent=2)+\"\\n\"); print(json.dumps(d,sort_keys=True))\n",
+        "/home/thaitoan/projects/ai-livestream-sales-agent-week9/.week9-build/integration-20261212",
+        "/home/thaitoan/projects/ai-livestream-sales-agent-week9/reports/week9/integration-20261212/graph_identity.json"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/main-pin-load.log",
+      "log_sha256": "558384a885588a66c6eded80e7828b6f748f020e05bc2a6836630ac95960e459",
+      "name": "main-pin-load",
+      "started_at": "2026-12-11T18:17:55.511938+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_week9_reviewed_pack.py",
+        "-v"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/main-reviewed-pack.log",
+      "log_sha256": "524e54cb1ea8d79919eebebbc3561c2e28d8fdc0033b4e9737056c6f517528d0",
+      "name": "main-reviewed-pack",
+      "started_at": "2026-12-11T18:17:55.558635+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+        "/tmp/week9-quynh-reproduction-8ba7ea3-20261212"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/clone-create.log",
+      "log_sha256": "3c4a964636321f0eda45f9e5c54f6e78cd1db531b8a9ea2bbf4bae2f4204e604",
+      "name": "clone-create",
+      "started_at": "2026-12-11T18:17:56.118308+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "8ba7ea3d42411b6a242c616d7489ccabcf0abe83"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-detach.log",
+      "log_sha256": "c282bc7e78987016a0af605574479dc70586665fd840a1ab3c5ef60bb62dd6ea",
+      "name": "clone-detach",
+      "started_at": "2026-12-11T18:17:56.336191+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-unit.log",
+      "log_sha256": "4f9ee816b62ae402bd7aa01d7398d3d1bd6622145629a7256a55574b5cb6adb1",
+      "name": "clone-unit",
+      "started_at": "2026-12-11T18:17:56.402817+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "tests/week7/check_data.py"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-data.log",
+      "log_sha256": "a820936a47ede4352c3e1b618455c1991da8272ad2ba0bca180ee9009a0fec25",
+      "name": "clone-data",
+      "started_at": "2026-12-11T18:18:07.988903+00:00"
+    },
+    {
+      "command": [
+        "node",
+        "tests/comment_ui_test.js"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-ui.log",
+      "log_sha256": "9f3055e1bf6bfc38225e8503c815d6b521329bea542dfa8ca1595ccc9703a606",
+      "name": "clone-ui",
+      "started_at": "2026-12-11T18:18:08.008929+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "scripts/replay_comments.py",
+        "--session-id",
+        "validation-only",
+        "--input",
+        "tests/week7/comments_week7.json",
+        "--dry-run"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-dryrun.log",
+      "log_sha256": "d3765dccc7ad5f9201ae24d1168fe08fa267b9ea7524d3716032bf2f886bab8d",
+      "name": "clone-dryrun",
+      "started_at": "2026-12-11T18:18:08.031998+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "scripts/build_week9_graph.py",
+        "--pack",
+        "data/week9",
+        "--source-root",
+        "data/week9",
+        "--artifact-root",
+        "/tmp/week9-quynh-reproduction-8ba7ea3-20261212/.week9-build/integration-20261212",
+        "--profile",
+        "current_catalog"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-build.log",
+      "log_sha256": "e78e3acf974fee3dcfc7666965422c35de23476f57ee4b39dfb2dc6a8f55e26d",
+      "name": "clone-build",
+      "started_at": "2026-12-11T18:18:08.074550+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "-c",
+        "import hashlib,json,pathlib,sys\nfrom agent.knowledge_graph import load_graph\nroot=pathlib.Path(sys.argv[1]); out=pathlib.Path(sys.argv[2]); expected=\"4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e\"\npins={k:{\"raw_sha256\":v,\"lf_sha256\":v} for k,v in {\"catalog\":\"2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f\",\"policy\":\"eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323\"}.items()}\ng=load_graph(root/expected,source_root=pathlib.Path(\"data/week9\"),expected_graph_version=expected,expected_source_hashes=pins,transport_mode=\"strict\")\nd={\"graph_version\":g.graph_version,\"nodes\":len(g.entities),\"facts\":len(g.facts),\"aliases\":len(g.aliases),\"source_hashes\":pins,\"review_status\":g.manifest[\"review_status\"],\"graph_json_sha256\":hashlib.sha256((root/expected/\"graph.json\").read_bytes()).hexdigest(),\"manifest_sha256\":hashlib.sha256((root/expected/\"manifest.json\").read_bytes()).hexdigest(),\"scope\":\"offline strict exact-pin load, no runtime/provider/audio\"}\nout.write_text(json.dumps(d,sort_keys=True,indent=2)+\"\\n\"); print(json.dumps(d,sort_keys=True))\n",
+        "/tmp/week9-quynh-reproduction-8ba7ea3-20261212/.week9-build/integration-20261212",
+        "/home/thaitoan/projects/ai-livestream-sales-agent-week9/reports/week9/integration-20261212/clone_graph_identity.json"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-pin-load.log",
+      "log_sha256": "4d454bb835d4ef819ad428184a77dd7967f8909c6cece48ffefc332b96a972a6",
+      "name": "clone-pin-load",
+      "started_at": "2026-12-11T18:18:08.138926+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+      "exit_code": 0,
+      "log": "logs/clone-clean.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "clone-clean",
+      "started_at": "2026-12-11T18:18:08.185839+00:00"
+    }
+  ],
+  "main_full_suite": "reused hashed Task1 same-source successful log; no Task2 main rerun",
+  "retained_task1": [
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/task1-fixround1-full.log",
+      "log_sha256": "dfff21b305ee878543a2b641cd10b11d34f75d8170e98f271dab2db2cdcaaf12",
+      "name": "fixround1-full",
+      "scope": "retained actual Task1 execution; not rerun in main during Task2",
+      "timestamp": "2026-12-11T18:06:19.394120+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_week9_*.py",
+        "-v"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/task1-fixround1-green.log",
+      "log_sha256": "8160234e4edd3a810075123b5ba8fcc6a6284e2cfe377383866b41b626fcc5f2",
+      "name": "fixround1-green",
+      "scope": "retained actual Task1 execution; not rerun in main during Task2",
+      "timestamp": "2026-12-11T18:05:47.389382+00:00"
+    },
+    {
+      "command": [
+        ".venv-collector/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_tiktok_probe.py",
+        "-v"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/task1-native.log",
+      "log_sha256": "fb825d5024212e98f00ec92d50b2248273f16776d44827ed90b85e0d792da9e5",
+      "name": "native",
+      "scope": "retained actual Task1 execution; not rerun in main during Task2",
+      "timestamp": "2026-12-11T17:48:10.919413+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "tests/run_tests.py",
+        "--mock",
+        "--output",
+        ".superpowers/sdd/2026-12-12-week9-quynh-integration/mock-results.csv"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/task1-mock.log",
+      "log_sha256": "95f28e4c3e857a0c4567634a3b78473d54d84c925f63eae9e66ea606bd0cef2a",
+      "name": "mock",
+      "scope": "retained actual Task1 execution; not rerun in main during Task2",
+      "timestamp": "2026-12-11T17:48:07.281308+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "tests/week7/check_data.py"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/task1-data.log",
+      "log_sha256": "a820936a47ede4352c3e1b618455c1991da8272ad2ba0bca180ee9009a0fec25",
+      "name": "data",
+      "scope": "retained actual Task1 execution; not rerun in main during Task2",
+      "timestamp": "2026-12-11T17:48:07.237833+00:00"
+    },
+    {
+      "command": [
+        "node",
+        "tests/comment_ui_test.js"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/task1-ui.log",
+      "log_sha256": "9f3055e1bf6bfc38225e8503c815d6b521329bea542dfa8ca1595ccc9703a606",
+      "name": "ui",
+      "scope": "retained actual Task1 execution; not rerun in main during Task2",
+      "timestamp": "2026-12-11T17:48:07.238336+00:00"
+    },
+    {
+      "command": [
+        "/home/thaitoan/miniconda3/envs/livetalking/bin/python",
+        "scripts/replay_comments.py",
+        "--session-id",
+        "validation-only",
+        "--input",
+        "tests/week7/comments_week7.json",
+        "--dry-run"
+      ],
+      "cwd": "/home/thaitoan/projects/ai-livestream-sales-agent-week9",
+      "exit_code": 0,
+      "log": "logs/task1-dryrun.log",
+      "log_sha256": "d3765dccc7ad5f9201ae24d1168fe08fa267b9ea7524d3716032bf2f886bab8d",
+      "name": "dryrun",
+      "scope": "retained actual Task1 execution; not rerun in main during Task2",
+      "timestamp": "2026-12-11T17:48:07.258724+00:00"
+    }
+  ],
+  "tested_code_commit": "8ba7ea3d42411b6a242c616d7489ccabcf0abe83"
+}

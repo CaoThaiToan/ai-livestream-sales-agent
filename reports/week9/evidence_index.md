@@ -1,3 +1,25 @@
+# Current evidence index — 2026-12-12
+
+Current tested source8ba7ea3; Task1 review approved; Task2/final whole-branch
+integration review pending; no integration push or final LIVE freeze.
+
+| Evidence | Claim / limit |
+|---|---|
+| [Integration milestone](integration-20261212/README.md),[checks](integration-20261212/checks.json) | retained main421/419/2+47focused/native25/mock20/data15/UI/dryrun10; fresh clone421/419/2,data/UI/dryrun10/build/pins and main10 actual-pack tests |
+| [Reviewed graph](integration-20261212/graph_identity.json),[clone](integration-20261212/reproduction.json) | data/week9 graph4fd24de8,131nodes/200facts/51aliases,exact pins and identical bytes; existing interpreter,not clean dependency install or human semantic review |
+| [New preparation](integration-20261212/offline-prep-50/manifest.json),[results](integration-20261212/offline-prep-50/results.csv),[summary](integration-20261212/offline-prep-50/summary.json) |50planned,0attempted,50not_run,core21/K9content10,combined31; rates null; no measured service/audio success |
+| [Handoff review](integration-20261212/handoff_review.md),[inventory](integration-20261212/handoff_inventory.json),[pure retrieval](integration-20261212/offline_retrieval_observations.json) |12 delivered files,10 missing cited paths; gold conflicts retained; K9-05/09 clarification,K9-07 missingfacts,not10passedanswers |
+| [Dec7 user/receipt record](integration-20261212/historical_runtime.md),[safe JSON](integration-20261212/historical_runtime.json) |7manualsteps user-reported passed; oldtechnicalgraph efa50620,1TikTok/2simulatedreceipts,dispatcher7captures/6historical/1accepted; numeric/video evidence unavailable,no newgraph acceptance |
+| [Sources](integration-20261212/source_hashes.json),[historical](integration-20261212/historical_hashes.json),[artifacts](integration-20261212/artifact_hashes.json),[integrity](integration-20261212/integrity.json) |selected stable inputs and retained historical bytes; own/mutable status docs excluded from circular artifact hashing |
+| [Current gates](integration-20261212/acceptance_gates.json),[operator](../../docs/week9_operator_guide.md),[handoff](../../docs/week10_handoff.md) |remaining rubric/mapping/report/human/newgraph same-request audio acceptance and pending review |
+
+Private native IDs,text,keys,query/receipt bodies and media files are not bundled.
+Original Quỳnh summary/raw CSVs and earlier checkpoint artifacts remain immutable.
+
+---
+
+The following index is the historical Dec6 package,retained with its original scope.
+
 # Week9 public evidence index — 2026-12-06
 
 Current tested code: `da78e3d`; [post-review milestone](post-review-20261206/README.md), [commands/exits/hashes](post-review-20261206/checks.json), [gate state](post-review-20261206/acceptance_gates.json). Task8 review and the final scoped re-review approved; all five whole-branch findings addressed. [Final review resolution](review_resolution_20261206.md) records the engineering push verdict and remaining gates. LIVE/audio freeze not accepted; no main merge. Original Task8 evidence below remains historical at `20093d3`. Paths below are included

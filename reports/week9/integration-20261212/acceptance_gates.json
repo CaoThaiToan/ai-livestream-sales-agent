@@ -1,0 +1,30 @@
+{
+  "damage_mapping": "integration interpretation awaiting Quynh confirmation",
+  "final_live_freeze": "not_accepted",
+  "final_whole_branch_review": "pending",
+  "human_source_review": "declared Quynh; independent human verification not established",
+  "integration_push": "not_performed",
+  "new_capture_attempts": 0,
+  "offline_preparation": {
+    "attempted": 0,
+    "attempted_content_denominator": 0,
+    "combined_content_planned": 31,
+    "core_content_planned": 21,
+    "knowledge_content_planned": 10,
+    "not_run": 50,
+    "planned": 50,
+    "rate": null
+  },
+  "old_graph_manual7": "user_reported_pass Dec7; no numeric timing/video/soak evidence supplied",
+  "pack": "valid strict build and pins",
+  "paid_calls": 0,
+  "quynh_independent_completion": "partially_verifiable; 10 referenced evidence paths missing",
+  "reviewed_graph_runtime_audio": "not_run_in_this_integration; fresh same-request real/audio retest required",
+  "reviewed_graph_version": "4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e",
+  "suite_delivery": "accepted for tooling; original gold/context conflicts open",
+  "task1_quality_review": "approved",
+  "task1_scoped_fix_review": "approved",
+  "task1_spec_review": "approved",
+  "task2_review": "pending",
+  "tested_code_commit": "8ba7ea3d42411b6a242c616d7489ccabcf0abe83"
+}

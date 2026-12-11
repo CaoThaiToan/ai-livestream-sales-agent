@@ -3,7 +3,7 @@
 Phạm vi: sidecar `scripts/run_tiktok_collector.py` gửi bình luận TikTok thật
 đến **SID avatar đã có** qua `/api/comments`. Không tạo avatar, không broadcast
 media về TikTok/Facebook. Nguồn không chính thức, không bảo đảm mọi phòng truy
-cập được. G1 vẫn cần đối chiếu người vận hành; G4 chưa được chứng minh bằng test.
+cập được. Ngày 07/12 người dùng xác nhận 7 bước đã đạt trên graph kỹ thuật cũ; graph reviewed mới cần lượt đối chiếu cùng request/âm thanh riêng.
 
 ## Chuẩn bị và chạy một lượt có giới hạn
 
@@ -120,15 +120,17 @@ Không sửa expected/actual hoặc hash để làm xanh. Các test socket/queue
 chỉ chứng minh transport/dispatch; thiếu khóa/server/avatar/human thì ghi
 **BLOCKED / G4 chưa đạt**, không dùng replay/simulated thay bằng chứng live.
 
-## Checkpoint code và graph thực tế — cập nhật 06/12/2026
+## Checkpoint hiện tại — cập nhật 12/12/2026
 
-Nhánh `feature/week9-live-graph`, mã đã kiểm `20093d3`; xem
-[bàn giao](week10_handoff.md), [manifest](../reports/week9/freeze_manifest.md),
-[graph schema/API](week9_graph_contract.md), [trace](week9_retrieval_trace.md)
-và [evaluator](week9_evaluation.md). Task8/whole-branch review còn PENDING;
-đây chưa phải LIVE freeze. Đã chạy390unit (388pass/2skip),24native môi trường
-riêng,20mock,data15,graph/dry-run10/UI và clone riêng tái lập code+graph.
-Các lệnh dưới là runbook cho lượt **mới**; không phải nhật ký đã chạy dịch vụ.
+Mã đã kiểm `8ba7ea3d42411b6a242c616d7489ccabcf0abe83`, nhánh
+`feature/week9-live-graph`. Task1 spec/quality và scoped fix review approved;
+Task2 và final whole-branch integration review **PENDING**, chưa push mốc này.
+[Milestone](../reports/week9/integration-20261212/README.md) có main 421run/419pass/
+2skip (log Task1 cùng source), clone mới 421run/419pass/2skip, native25/mock20/
+data15/UI/dryrun10 từ Task1; clone mới data/UI/dryrun10/build/exact pins.
+Đây là existing-interpreter reproduction; không phải cài lại dependency mới.
+Pack `data/week9` và K9/L9 đã giao, còn mapping/rubric/chấm nội dung/nghe.
+Các lệnh sau là runbook lượt **mới**, không phải nhật ký đã gọi dịch vụ.
 
 ### Tái lập code không cần gọi dịch vụ
 
@@ -141,7 +143,7 @@ không phải lockfile đầy đủ. Chọn đích clone chưa tồn tại:
 git clone --no-hardlinks --no-checkout \
   /home/thaitoan/projects/ai-livestream-sales-agent-week9 /tmp/week9-reproduce-NEW
 cd /tmp/week9-reproduce-NEW
-git checkout --detach 20093d338666823b261c7aba6b4ac00e298bd062
+git checkout --detach 8ba7ea3d42411b6a242c616d7489ccabcf0abe83
 PY=/home/thaitoan/miniconda3/envs/livetalking/bin/python
 "$PY" -m unittest discover -s tests -p 'test_*.py' -v
 "$PY" tests/week7/check_data.py
@@ -151,38 +153,31 @@ node tests/comment_ui_test.js
 ```
 
 Đọc fixture đã commit, không chạy generator hoặc sửa hash/đáp án để đạt test.
-Build graph ở bước sau. Clone code này chưa có tài liệu Task8 về sau hoặc asset;
-đọc handoff từ nhánh bàn giao. Kết quả thực tế của clone Task8 nằm ở
-[rollback record](../reports/week9/task8-checkpoint-20261206/rollback.md).
+Build graph ở bước sau. Clone code không có asset/private evidence hay tài liệu tích hợp viết sau mã đó; đọc handoff từ nhánh bàn giao. [Clone hiện tại](../reports/week9/integration-20261212/reproduction.json) không chứng minh audible rollback.
 
 ### Build và pin graph đúng artifact/source
 
-Ví dụ này dùng **technical_fixture simulated/pending**, không phải dữ liệu Quỳnh
-đã rà. Với pack được rà về sau, phải chọn pack/trust root có chủ đích, kiểm
-schema/hash và ghi mốc mới. Chạy từ repo/clone; `PY` như trên. Đổi `NEW` cho
-mỗi lượt; giữ mọi lượt lỗi:
+Mặc định vận hành mới dùng **reviewed_handoff simulated** tại `data/week9`.
+Khai báo Quynh review chưa phải độc lập human signoff; đọc coverage trong
+[data dictionary](week9_data_dictionary.md). Chạy từ repo/clone; `PY` như trên.
+Đổi `NEW` mỗi lượt, giữ mọi lượt lỗi:
 
 ```bash
 BUILD_ROOT="$PWD/.week9-build/operator-NEW"
 mkdir -p "$PWD/.week9-build"
 mkdir "$BUILD_ROOT"
 "$PY" scripts/build_week9_graph.py \
-  --pack tests/fixtures/week9/technical_fixture \
+  --pack data/week9 --source-root data/week9 \
   --artifact-root "$BUILD_ROOT" --profile current_catalog > "$BUILD_ROOT/build.json"
 export AGENT_RETRIEVAL_MODE=graph
-export AGENT_GRAPH_SOURCE_ROOT="$PWD/tests/fixtures/week9/technical_fixture"
-export AGENT_GRAPH_VERSION="$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["graph_version"])' "$BUILD_ROOT/build.json")"
+export AGENT_GRAPH_SOURCE_ROOT="$PWD/data/week9"
+export AGENT_GRAPH_VERSION=4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e
 export AGENT_GRAPH_ARTIFACT_DIR="$BUILD_ROOT/$AGENT_GRAPH_VERSION"
-export AGENT_GRAPH_SOURCE_HASHES="$("$PY" - <<'PY'
-import json, os
-from agent.knowledge_graph import load_graph
-g = load_graph(os.environ['AGENT_GRAPH_ARTIFACT_DIR'],
-    source_root=os.environ['AGENT_GRAPH_SOURCE_ROOT'],
-    expected_graph_version=os.environ['AGENT_GRAPH_VERSION'])
-print(json.dumps({k: {n: s[n] for n in ('raw_sha256', 'lf_sha256')}
-    for k, s in g.sources.items()}, sort_keys=True))
+export AGENT_GRAPH_SOURCE_HASHES='{"catalog":{"raw_sha256":"2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f","lf_sha256":"2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f"},"policy":{"raw_sha256":"eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323","lf_sha256":"eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323"}}'
+"$PY" - "$BUILD_ROOT/build.json" <<'PY'
+import json, os, sys
+assert json.load(open(sys.argv[1]))['graph_version'] == os.environ['AGENT_GRAPH_VERSION'], 'unexpected graph version; stop'
 PY
-)"
 "$PY" - <<'PY'
 from agent.service import _runtime_graph
 g = _runtime_graph()  # exact four configured pins; no provider client/call
@@ -192,15 +187,20 @@ PY
 
 `build.json` phải là JSON thành công; nếu build/parse/load lỗi, dừng trước server,
 không tiếp tục bằng cấu hình cũ. Mã ví dụ đã được kiểm offline ở checkpoint.
-Graph kỹ thuật hiện tại có digest
-`efa506207cc018ee00d964d0dd4a4fe74e3a9bce87fd0a6e64578315a928b957`.
-Đối chiếu [graph identity/source pins](../reports/week9/task8-checkpoint-20261206/graph_identity.json)
-và [manifest build thật](../reports/week9/task8-checkpoint-20261206/graph_manifest.json).
+Graph reviewed có digest cố định
+`4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e`; build khác digest này phải dừng và điều tra trước dịch vụ.
+Đối chiếu [graph identity/source pins](../reports/week9/integration-20261212/graph_identity.json)
+và [manifest build thật](../reports/week9/integration-20261212/graph_manifest.json).
 Manifest chứa timestamp build; graph bytes/pins mới là identity tái lập.
 Graph thiếu/stale/pin sai → error; không đổi sang JSON để gọi là graph thành công.
 So baseline phải chọn `AGENT_RETRIEVAL_MODE=json_baseline` rõ ràng và ghi khác biệt.
 
-### Cấu hình riêng cho nghiệm thu thật (chưa chạy ở Task8)
+Technical-fixture fallback chỉ để tái lập mốc cũ: chọn rõ
+`--pack tests/fixtures/week9/technical_fixture`, source root cùng thư mục đó,
+build/pin riêng để thu graph `efa50620…`; ghi technical_fixture/pending. Không
+trộn artifact/source/hash giữa hai pack hoặc dùng fallback thay lượt reviewed.
+
+### Cấu hình riêng cho nghiệm thu thật trên graph mới
 
 Git không mang model/avatar. Đã có identity read-only của model và1101 file avatar
 ở [asset summary](../reports/week9/task8-checkpoint-20261206/asset_identity.json).
@@ -224,7 +224,7 @@ Ví dụ sau chỉ chạy khi người vận hành chủ động bắt đầu b�
 
 ```bash
 export LLM_PROVIDER=gemini
-export LLM_MODEL=gemini-3.5-flash-lite
+# Giữ LLM_MODEL và LLM_BASE_URL hợp lệ của người vận hành; không giả định model mặc định còn sẵn
 read -rs -p 'Gemini API key: ' GEMINI_API_KEY; export GEMINI_API_KEY
 read -rs -p 'Viettel TTS token: ' VIETTEL_TTS_TOKEN; export VIETTEL_TTS_TOKEN
 read -rs -p 'Comment API token: ' COMMENT_API_TOKEN; export COMMENT_API_TOKEN
@@ -247,8 +247,7 @@ SID0 trước Start. Giữ server chỉ loopback/LAN tin cậy, không mở Inte
 
 Trace thường JSONL là prewrite pending/false, rotate2×10MiB. Receipt riêng của
 cùng request mới attests prior write, không tự chứng minh nội dung hoặc audio.
-Receipt private0700/0600, không rotate; tài liệu hiện nói10,000 nhưng minor
-MIN-RECEIPT-CAP có thể cho10,001, chưa sửa. Không dùng cap đó làm kế hoạch lưu
+Receipt private0700/0600, không rotate; hard cap đúng 10,000 đã sửa và qua review tại e7d7066. Không dùng cap đó làm kế hoạch lưu
 bằng chứng; export/bảo toàn trước khi đầy. Thiếu receipt/fsync lỗi → evidence
 unconfirmed, dù speech vẫn có thể tiếp tục. Không xuất raw query/trace/native ID
 qua public API/Git/video; clip công khai phải che danh tính/token và trỏ tới
@@ -277,47 +276,29 @@ model/key hợp lệ và cùng retrieval mode đã pin:
 ```bash
 "$PY" scripts/evaluate_week9.py --output-dir /private/direct-agent-NEW \
   --execution-mode services --allow-paid-services --sid fresh-session-id \
-  --retrieval-mode graph --case P01 --case P02 --interval 2
+  --retrieval-mode graph --case P01 --case knowledge:K9-01 --interval 2
 ```
 
 Chỉ chọn content subset, không đưa action F/E vào câu hỏi; fail đầu dừng, không
 retry ngầm. Retest phải output mới với `--retest-run /private/prior-run` và
-`--retest-of prior-attempt-id`, đúng một case, giữ lịch sử cũ. K9/L9 chưa có schema/
-golds đã rà: evaluator fail-closed khi file mới xuất hiện, không tự đoán. Mẫu số
+`--retest-of prior-attempt-id`, đúng một case, giữ lịch sử cũ. K9/L9 đã tích hợp strict schema; giữ mọi raw rubric. Dùng `knowledge:K9-01` rõ suite; K9-11/12 và toàn bộ L9/F/E bị từ chối ở paid text path. K9-05/09 và L9-08 còn rubric/context conflicts, không đổi gold để chấm đạt. Mẫu số
 content gồm mọi attempted eligible case kể cả lỗi/thiếu đáp; F/E, K9 kỹ thuật,
 L9, audio/retrieval/latency phải tách. Cặp baseline/candidate giữ toàn bộ planned
 cohort và incomplete/mismatch; chưa có chấm/nghe thì không có improvement claim.
 
-### Trình tự nghiệm thu còn chờ
+### Trình tự nghiệm thu hiện tại
 
-1. Controller review Task8 và whole branch/triage minors; giữ mọi finding/fix và
-   retest mốc mã mới nếu có sửa code. Chưa push/freeze từ checkpoint này.
-2. Nhận pack/alias/policy dictionary và K9/L9/golds được Quỳnh rà; build/load
-   từ source thật đúng hash. Không thay technical fixture thành “reviewed”.
-3. Khi người dùng có thể phối hợp: G1 đối chiếu≥5comment bằng native app và
-   private capture, gồm timestamp/ID/text; vẫn ghi not_verified cho tới khi làm.
-4. Cấu hình dịch vụ/graph/receipt, WebRTC/SID mới, kiểm nghe. Chạy collector ở
-   mục đầu trên target tự chọn, private directory mới; bảo toàn native→canonical→
-   attempt/request→private receipt→actual answer→heard full audio cùng lượt.
-   Đây mới là bài G4;202/completed hoặc server audio-end không thay nghe thật.
-5. Hồi quy30ca và K9/L9 khi đã có; chấm riêng content/audio/flow/retrieval; ghi
-   lỗi và retest giữ bản gốc. Lỗi stop/cancel/disconnect/LLM/TTS/no-audio thực tế
-   cần môi trường thử riêng; không có public fault endpoint.
-6. Quỳnh thử runbook từ phiên mới. Kiểm stop có kiểm soát (Ctrl-C intake không
-   drain backlog), SID mới phải run/directory mới; collector404 dừng intake,
-   giữ unresolved intent và kiểm trạng thái trước gửi lại. Graph-stale dừng bài,
-   khôi phục đúng artifact/pins thay vì fallback; restart dịch vụ có chủ đích,
-   lấy SID mới, kiểm câu mới, không replay backlog. Ghi quan sát/nghe thật.
-7. Hai soak riêng20–30phút sau sửa cuối, ít nhất bằng chứng LIVE nguồn chính;
-   không cố restart/đổi khóa giữa phiên dự kiến đạt. Xen câu đơn/đợt5 câu,
-   bảo toàn failed attempts. Timing3câu ngắn×4lượt, queue rỗng/ID mới, tách
-   warm-up/mạng; báo n/median/min–max server và heard audio riêng, missing/errors;
-   không suy p95/SLA từ12mẫu. Hiện n=0, không có thời gian/audio đã đo.
-8. Dùng checkout tuần9 riêng + graph/source manifest đã kiểm, secret cấu hình
-   tại chỗ và asset reuse rõ; nghe giá/hết hàng/duplicate. Muốn nói phục hồi
-   nguồn thật thì chạy collector thật ở checkout đó. Clone Task8 chỉ CODE pass.
-9. Hai diễn tập5–7phút, lượt2sau restart, có ngoài kịch bản/video với tiếng;
-   che token/danh tính, liên kết evidence thật. Tất cả hiện not_run.
-10. Ghi manifest mốc đã kiểm cuối, dirty/dependencies/source/graph/cases/assets,
-    issue/đóng góp/evidence và quyết định reviewer/human thực tế rồi mới quyết
-    định freeze/push nhánh. Không merge main, không tuyên bố Facebook chưa thử.
+Ngày 07/12 người dùng nói **cả 7 bước manual đều đạt**, có nghe câu TikTok cùng
+request trên graph kỹ thuật `efa50620…`/mã `115c04e`. [Xác nhận và aggregate](../reports/week9/integration-20261212/historical_runtime.md)
+giữ đúng phạm vi: 1 native receipt SP001 và 2 simulated, dispatcher 7 captures/
+6 historical không gửi/1 accepted. Số liệu timing, duration từng soak và video
+không được giao; ghi user_reported, không ghi failed hoặc số đo agent. Không
+chuyển nghiệm thu này sang graph reviewed `4fd24de8…`.
+
+1. Hoàn tất Task2/final whole-branch review; giữ finding/fix và evidence. Chưa có quyết định push/freeze cho mốc tích hợp này.
+2. Quỳnh xác nhận mapping loại trừ, coverage policy và revision rubric K9-05/09, L9-08/L9-01; giữ CSV gốc, version/hash riêng cho bản sửa. Bổ sung báo cáo tác giả còn thiếu hoặc giới hạn tuyên bố.
+3. Sau đổi graph, server phải load đúng `data/week9`/artifact/version/hai source pins. Dùng cấu hình model/base URL/key hợp lệ đã có. WebRTC/SID mới, private directory mới.
+4. Chạy lượt thật mới: native TikTok → canonical → attempt/request → graph receipt đúng `4fd24de8…` → Gemini → Viettel `hn-leyen` → `wav2lip256_avatar1`; đối chiếu và nghe đủ **cùng request**. Giữ failed/unknown, không replay backlog hay đổi ID để thử lại. Đối chiếu native ≥5 câu có người phối hợp cho graph mới.
+5. Chấm riêng 21 core + 10 K9 content, flow/technical/live/audio/retrieval. Không gửi operation prose vào paid path. Retest output mới, suite identity và prior attempt rõ ràng. Pure retrieval/fake-provider tests không phải measured service/human pass.
+6. Quỳnh thử runbook phiên mới; kiểm stop/cancel/disconnect/stale pins/controlled recovery và nghe thật ở môi trường vận hành. Ctrl-C intake không drain backlog; SID/room khác cần run mới. Chỉ intentional restart, không auto retry.
+7. Trên candidate cuối, ghi hai soak 20–30 phút, 12 timing samples (3 câu ×4 lượt, warm-up/mạng tách), audible rollback và hai demo 5–7 phút có tiếng, lượt 2 sau restart. Xác nhận Dec7 được giữ như user attestation; số đo/video hiện chưa có, graph mới chưa có lượt đo/nghe. Không suy p95/SLA từ 12 mẫu. Ghi manifest, giới hạn và quyết định reviewer/human thực tế trước final freeze; không merge main hay tuyên bố Facebook.

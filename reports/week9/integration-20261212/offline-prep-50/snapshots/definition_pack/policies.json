@@ -1,0 +1,180 @@
+[
+  {
+    "id": "POLICY-FREE-SHIPPING",
+    "label": "Miễn phí vận chuyển toàn quốc (giao tiêu chuẩn) cho đơn từ 300.000 VNĐ",
+    "rule": {
+      "kind": "free_shipping",
+      "scope": {
+        "kind": "store"
+      },
+      "when": {
+        "all": [
+          {
+            "field": "delivery_type",
+            "op": "eq",
+            "value": "standard"
+          },
+          {
+            "field": "order_total_vnd",
+            "op": "gte",
+            "value": 300000
+          }
+        ]
+      },
+      "then": {
+        "shipping_fee_vnd": 0
+      }
+    }
+  },
+  {
+    "id": "POLICY-STANDARD-INNER",
+    "label": "Phí giao tiêu chuẩn nội thành Hà Nội / TP.HCM cho đơn dưới 300.000 VNĐ",
+    "rule": {
+      "kind": "standard_shipping_inner",
+      "scope": {
+        "kind": "store"
+      },
+      "when": {
+        "all": [
+          {
+            "field": "delivery_type",
+            "op": "eq",
+            "value": "standard"
+          },
+          {
+            "field": "order_total_vnd",
+            "op": "lt",
+            "value": 300000
+          },
+          {
+            "field": "destination_zone",
+            "op": "eq",
+            "value": "inner_hn_hcm"
+          }
+        ]
+      },
+      "then": {
+        "shipping_fee_vnd": 20000
+      }
+    }
+  },
+  {
+    "id": "POLICY-STANDARD-OTHER",
+    "label": "Phí giao tiêu chuẩn ngoại thành và tỉnh khác cho đơn dưới 300.000 VNĐ",
+    "rule": {
+      "kind": "standard_shipping_other",
+      "scope": {
+        "kind": "store"
+      },
+      "when": {
+        "all": [
+          {
+            "field": "delivery_type",
+            "op": "eq",
+            "value": "standard"
+          },
+          {
+            "field": "order_total_vnd",
+            "op": "lt",
+            "value": 300000
+          },
+          {
+            "field": "destination_zone",
+            "op": "eq",
+            "value": "outer_or_other"
+          }
+        ]
+      },
+      "then": {
+        "shipping_fee_vnd": 30000
+      }
+    }
+  },
+  {
+    "id": "POLICY-EXPRESS-INNER",
+    "label": "Phí giao hỏa tốc nội thành Hà Nội / TP.HCM đồng giá 40.000 VNĐ",
+    "rule": {
+      "kind": "express_shipping_inner",
+      "scope": {
+        "kind": "store"
+      },
+      "when": {
+        "all": [
+          {
+            "field": "delivery_type",
+            "op": "eq",
+            "value": "express"
+          },
+          {
+            "field": "destination_zone",
+            "op": "eq",
+            "value": "inner_hn_hcm"
+          }
+        ]
+      },
+      "then": {
+        "shipping_fee_vnd": 40000
+      }
+    }
+  },
+  {
+    "id": "POLICY-MANUFACTURER-RETURN",
+    "label": "Chính sách 1 đổi 1 trong 7 ngày cho lỗi kỹ thuật nhà sản xuất kèm điều kiện loại trừ",
+    "rule": {
+      "kind": "manufacturer_return",
+      "scope": {
+        "kind": "store"
+      },
+      "when": {
+        "all": [
+          {
+            "field": "days_since_receipt",
+            "op": "gte",
+            "value": 0
+          },
+          {
+            "field": "days_since_receipt",
+            "op": "lte",
+            "value": 7
+          },
+          {
+            "field": "manufacturer_fault",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "box_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "accessories_complete",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "manual_present",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "gift_state",
+            "op": "in",
+            "value": [
+              "not_supplied",
+              "all_supplied_present"
+            ]
+          },
+          {
+            "field": "has_excluded_damage",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "then": {
+        "exchange_ratio": "1_to_1"
+      }
+    }
+  }
+]

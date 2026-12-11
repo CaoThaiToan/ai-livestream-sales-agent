@@ -1,0 +1,48 @@
+{
+  "allowed_changed_paths": [
+    "docs/week10_handoff.md",
+    "docs/week9_data_dictionary.md",
+    "docs/week9_evaluation.md",
+    "docs/week9_operator_guide.md",
+    "docs/week9_progress.md",
+    "reports/week9/evidence_index.md",
+    "reports/week9/freeze_manifest.md",
+    "reports/week9/issues.md"
+  ],
+  "authored_summary_raw_pack_and_csvs_unchanged": true,
+  "clone_still_clean": true,
+  "current_report_original_suffixes_unchanged": true,
+  "fresh_and_retained_check_logs_verified": true,
+  "historical_files_byte_identical": true,
+  "historical_files_verified": 166,
+  "link_checks": 100,
+  "link_targets_exist": true,
+  "operator_bash_blocks_parsed": 7,
+  "preparation_attempts": 0,
+  "preparation_cases": 50,
+  "preparation_initial_tree_clean": true,
+  "preparation_snapshots_verified": 31,
+  "privacy_scope": "new public milestone only; no private capture/env/key reads; public fixture identifiers and fake provider values retained",
+  "private_id_and_credential_pattern_scan_findings": [],
+  "review_state": "Task2 and final whole-branch review pending; no integration push",
+  "source_files_verified": 249,
+  "source_matches_commit_and_clone": true,
+  "staged_hygiene": {
+    "immutable_evidence_normalized": false,
+    "ordinary_check_exit": 2,
+    "preserved_bytes": "evaluator-native CRLF results.csv and two inherited whitespace-only lines in hashed agent/catalog.py snapshot",
+    "scoped_command": [
+      "git",
+      "-c",
+      "core.whitespace=cr-at-eol",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)reports/week9/integration-20261212/offline-prep-50/snapshots/**"
+    ],
+    "scoped_exit": 0
+  },
+  "tested_code_commit": "8ba7ea3d42411b6a242c616d7489ccabcf0abe83"
+}

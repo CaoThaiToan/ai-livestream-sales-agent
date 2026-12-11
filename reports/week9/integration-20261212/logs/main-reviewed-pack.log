@@ -1,0 +1,16 @@
+test_exact_build_identity_counts_sources_and_catalog_preservation (test_week9_reviewed_pack.ReviewedPackTests.test_exact_build_identity_counts_sources_and_catalog_preservation) ... ok
+test_k9_12_wrong_subject_source_selector_rejects_actual_pack_copy (test_week9_reviewed_pack.ReviewedPackTests.test_k9_12_wrong_subject_source_selector_rejects_actual_pack_copy) ... ok
+test_l9_08_preserved_gold_conflict_received_at_fallback_and_bad_timestamps (test_week9_reviewed_pack.ReviewedPackTests.test_l9_08_preserved_gold_conflict_received_at_fallback_and_bad_timestamps) ... ok
+test_qualified_content_real_graph_and_fake_provider_keep_exact_runtime_pins (test_week9_reviewed_pack.ReviewedPackTests.test_qualified_content_real_graph_and_fake_provider_keep_exact_runtime_pins) ... ok
+test_real_fact_bindings_and_aliases_are_not_fixture_assumptions (test_week9_reviewed_pack.ReviewedPackTests.test_real_fact_bindings_and_aliases_are_not_fixture_assumptions) ... ok
+test_return_typed_conditions_never_close_k9_09_natural_prose_conflict (test_week9_reviewed_pack.ReviewedPackTests.test_return_typed_conditions_never_close_k9_09_natural_prose_conflict) ... ok
+test_shipping_boundaries_and_k9_05_conditional_rubric_stay_honest (test_week9_reviewed_pack.ReviewedPackTests.test_shipping_boundaries_and_k9_05_conditional_rubric_stay_honest) ... ok
+test_stale_graph_source_pin_and_partial_pin_reject (test_week9_reviewed_pack.ReviewedPackTests.test_stale_graph_source_pin_and_partial_pin_reject) ... ok
+test_stdlib_definition_provenance_rejects_unknown_pack_and_stale_source (test_week9_reviewed_pack.ReviewedPackTests.test_stdlib_definition_provenance_rejects_unknown_pack_and_stale_source) ... ok
+test_thresholds_stock_filter_and_missing_attribute_remain_distinct (test_week9_reviewed_pack.ReviewedPackTests.test_thresholds_stock_filter_and_missing_attribute_remain_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.446s
+
+OK
+Recorded /tmp/tmphklps9vq/run; acceptance/audio remain independently unverified.

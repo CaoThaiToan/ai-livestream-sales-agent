@@ -1,0 +1,1364 @@
+{
+  "audio_note": "completed/HTTP/server end is never independent full audio evidence",
+  "groups": {
+    "60491a52d6346b3551106ca4d57049d825169a363d3a768adba9eef8614321c6": {
+      "all_attempts": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "by_role": {
+          "behavior": {
+            "n_attempted": 0,
+            "n_planned": 9
+          },
+          "content": {
+            "n_attempted": 0,
+            "n_planned": 31
+          },
+          "live": {
+            "n_attempted": 0,
+            "n_planned": 8
+          },
+          "technical": {
+            "n_attempted": 0,
+            "n_planned": 2
+          }
+        },
+        "by_suite": {
+          "knowledge": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 10
+              },
+              "technical": {
+                "n_attempted": 0,
+                "n_planned": 2
+              }
+            },
+            "content": {
+              "cohort": "knowledge_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 10,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "all_attempts within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "attempts"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "all_attempts within exact version/settings group",
+              "unit": "attempts"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 12,
+            "n_planned": 12,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "live": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "live": {
+                "n_attempted": 0,
+                "n_planned": 8
+              }
+            },
+            "content": {
+              "cohort": "live_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 0,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "all_attempts within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "attempts"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "all_attempts within exact version/settings group",
+              "unit": "attempts"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 8,
+            "n_planned": 8,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "week8": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "behavior": {
+                "n_attempted": 0,
+                "n_planned": 9
+              },
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 21
+              }
+            },
+            "content": {
+              "cohort": "week8_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 21,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "all_attempts within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "attempts"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "all_attempts within exact version/settings group",
+              "unit": "attempts"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 30,
+            "n_planned": 30,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          }
+        },
+        "content": {
+          "cohort": "combined_content",
+          "denominator": 0,
+          "failed": 0,
+          "n_planned": 31,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "all_attempts within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "attempts"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "all_attempts within exact version/settings group",
+          "unit": "attempts"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 50,
+        "n_planned": 50,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      },
+      "first": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "by_role": {
+          "behavior": {
+            "n_attempted": 0,
+            "n_planned": 9
+          },
+          "content": {
+            "n_attempted": 0,
+            "n_planned": 31
+          },
+          "live": {
+            "n_attempted": 0,
+            "n_planned": 8
+          },
+          "technical": {
+            "n_attempted": 0,
+            "n_planned": 2
+          }
+        },
+        "by_suite": {
+          "knowledge": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 10
+              },
+              "technical": {
+                "n_attempted": 0,
+                "n_planned": 2
+              }
+            },
+            "content": {
+              "cohort": "knowledge_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 10,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "first within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "unique_cases"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "first within exact version/settings group",
+              "unit": "unique_cases"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 12,
+            "n_planned": 12,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "live": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "live": {
+                "n_attempted": 0,
+                "n_planned": 8
+              }
+            },
+            "content": {
+              "cohort": "live_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 0,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "first within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "unique_cases"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "first within exact version/settings group",
+              "unit": "unique_cases"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 8,
+            "n_planned": 8,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "week8": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "behavior": {
+                "n_attempted": 0,
+                "n_planned": 9
+              },
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 21
+              }
+            },
+            "content": {
+              "cohort": "week8_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 21,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "first within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "unique_cases"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "first within exact version/settings group",
+              "unit": "unique_cases"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 30,
+            "n_planned": 30,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          }
+        },
+        "content": {
+          "cohort": "combined_content",
+          "denominator": 0,
+          "failed": 0,
+          "n_planned": 31,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "first within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "unique_cases"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "first within exact version/settings group",
+          "unit": "unique_cases"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 50,
+        "n_planned": 50,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      },
+      "latest": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "by_role": {
+          "behavior": {
+            "n_attempted": 0,
+            "n_planned": 9
+          },
+          "content": {
+            "n_attempted": 0,
+            "n_planned": 31
+          },
+          "live": {
+            "n_attempted": 0,
+            "n_planned": 8
+          },
+          "technical": {
+            "n_attempted": 0,
+            "n_planned": 2
+          }
+        },
+        "by_suite": {
+          "knowledge": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 10
+              },
+              "technical": {
+                "n_attempted": 0,
+                "n_planned": 2
+              }
+            },
+            "content": {
+              "cohort": "knowledge_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 10,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "latest within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "unique_cases"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "latest within exact version/settings group",
+              "unit": "unique_cases"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 12,
+            "n_planned": 12,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "live": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "live": {
+                "n_attempted": 0,
+                "n_planned": 8
+              }
+            },
+            "content": {
+              "cohort": "live_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 0,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "latest within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "unique_cases"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "latest within exact version/settings group",
+              "unit": "unique_cases"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 8,
+            "n_planned": 8,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "week8": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "behavior": {
+                "n_attempted": 0,
+                "n_planned": 9
+              },
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 21
+              }
+            },
+            "content": {
+              "cohort": "week8_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 21,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "latest within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "unique_cases"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "latest within exact version/settings group",
+              "unit": "unique_cases"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 30,
+            "n_planned": 30,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          }
+        },
+        "content": {
+          "cohort": "combined_content",
+          "denominator": 0,
+          "failed": 0,
+          "n_planned": 31,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "latest within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "unique_cases"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "latest within exact version/settings group",
+          "unit": "unique_cases"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 50,
+        "n_planned": 50,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      },
+      "resolved_settings": {
+        "code": {
+          "commit": "8ba7ea3d42411b6a242c616d7489ccabcf0abe83",
+          "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "dirty": false,
+          "source_sha256": {
+            "code/agent/__init__.py": "c3c53279ea7c56c8cb7c8f2ff17d849a67341635a2a2c09fcc36256b3a226eee",
+            "code/agent/catalog.py": "ea216088e9d8386a0828554c6635d281ac100715844efbfba82108a003b145dc",
+            "code/agent/cli.py": "c34a7c05d5a0cda93528f297db24c1251382394e9ed780ba276f579c2ac6990e",
+            "code/agent/graph_retriever.py": "5f8dd50a3c42b1085bfa9492f3805f62536c00c9d83fd755ed67542d87e8d638",
+            "code/agent/knowledge_graph.py": "4fca14690541e45b875f1956ba25caf762ca811fc93a45a0da24019a7015ef06",
+            "code/agent/knowledge_sources.py": "63ab32e20a20eab4b6d5751a806a85421f217a4480d76e7aaba3bf9a1d400d69",
+            "code/agent/policy_rules.py": "b153cab77cda2298449d5a6c64960a39d562eefae756e8aeee9d8611f37e30a3",
+            "code/agent/prompts.py": "0dace58110e5db9673758de2e08eca20b024fbf81254e94a9314aae44efa84c7",
+            "code/agent/query.py": "3662bfafe9f1c1e32149bec3f43148aedfaddd3a9c67e6421abb25ef68ea0f2e",
+            "code/agent/retrieval.py": "8032ed8991e45227b238bfceb30c0aafe763c11f018ce611434999c2c6be7acf",
+            "code/agent/service.py": "b12e0c1131f59616d1e0dc53ac464c6b7247930d67172b08320cb9d1f1ec0183",
+            "code/agent/trace.py": "6f374f776ea2a3d978fcfa62f290d834ae3e5b589fc7aade26aa144a64ccd718",
+            "code/config.yaml": "92291180c49a9484523c21062d91bf795c931b06ed6d09340de785714814f07a",
+            "code/llm.py": "3f354e8726a399ce66bf627c5f64b697b390124a595773186e2cc8416ff8b604",
+            "code/scripts/evaluate_week9.py": "ed9261f145da499c1e4333217aaebed3e1e7ba6a7ed4b47228c92e0c8c7ddc1d",
+            "code/scripts/prepare_week78_acceptance.py": "fda1943c3f8ad017446eb6531221502ba0cd05607c9ae11a11e6a4331ff90d58",
+            "code/scripts/week9_case_suites.py": "ccf4b29626bb8d1127d231c9ac3cc4623089f9ea334adcc9f833c662e06262eb",
+            "code/scripts/week9_records.py": "bbfb305d674c0faed38a5ae4672e91e19f64a2ddeb751c136d8f27dc622284cc",
+            "code/working-tree.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "context_identity": "7556b1f6d9373d5df92a346e1b148741fa8d86c9a93217aac7bc314fb5fce34a",
+        "definition_pack_hashes": {
+          "definition_pack/aliases.csv": "50ce024117458a1bf14eb02edf77ce6e09b840b647b74cae2d0ac8e3076999a2",
+          "definition_pack/entities.csv": "15ecf0374d22ee192401eb56101aeb92adf24331d26cf2f93b72f246ee3c9ba3",
+          "definition_pack/facts.csv": "b93eea5ca8f27125ab024239d531534064072c15c6ce4c30bf80548db5bf1622",
+          "definition_pack/knowledge_sources.csv": "803c796dbe2b05f85d59a2b24a1707712f3a681a42a77807989bc74e54b1b011",
+          "definition_pack/pack.json": "c625a079db72112a71486b78347ec8c7099ede32c675b7c77d1d694342608350",
+          "definition_pack/policies.json": "eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323",
+          "definition_pack/products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f"
+        },
+        "error_logic_identity": "b12e0c1131f59616d1e0dc53ac464c6b7247930d67172b08320cb9d1f1ec0183",
+        "generation": {
+          "temperature": 0.2
+        },
+        "graph_identity": null,
+        "input_mode": "simulated",
+        "model": "unconfigured",
+        "origin_platform": "simulated",
+        "prompt_identity": "0dace58110e5db9673758de2e08eca20b024fbf81254e94a9314aae44efa84c7",
+        "provider": "unconfigured",
+        "provider_endpoint_identity": null,
+        "question_order": "suite_order",
+        "retrieval_mode": "graph",
+        "runtime": {
+          "config_sha256": "92291180c49a9484523c21062d91bf795c931b06ed6d09340de785714814f07a",
+          "invoked": false,
+          "scope": "direct_agent_or_offline_no_media_runtime"
+        },
+        "service_mode": "mock",
+        "session_policy": "stateless_agent_no_conversation_history",
+        "source_hashes": {
+          "data/products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+          "data/store_policy.md": "1c86bc23bf91b1474379b835225b0154dd5b5661c0c9b858eba042df0c6a4656"
+        },
+        "speech_scope": "text_only"
+      },
+      "retests": {
+        "attempted_but_unassessed": 0,
+        "audio": {
+          "cut": 0,
+          "full": 0,
+          "not_applicable": 0,
+          "not_observed": 0,
+          "silent": 0
+        },
+        "behavior": [],
+        "by_role": {
+          "behavior": {
+            "n_attempted": 0,
+            "n_planned": 9
+          },
+          "content": {
+            "n_attempted": 0,
+            "n_planned": 31
+          },
+          "live": {
+            "n_attempted": 0,
+            "n_planned": 8
+          },
+          "technical": {
+            "n_attempted": 0,
+            "n_planned": 2
+          }
+        },
+        "by_suite": {
+          "knowledge": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 10
+              },
+              "technical": {
+                "n_attempted": 0,
+                "n_planned": 2
+              }
+            },
+            "content": {
+              "cohort": "knowledge_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 10,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "retests within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "attempts"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "retests within exact version/settings group",
+              "unit": "attempts"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 12,
+            "n_planned": 12,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "live": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "live": {
+                "n_attempted": 0,
+                "n_planned": 8
+              }
+            },
+            "content": {
+              "cohort": "live_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 0,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "retests within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "attempts"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "retests within exact version/settings group",
+              "unit": "attempts"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 8,
+            "n_planned": 8,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          },
+          "week8": {
+            "attempted_but_unassessed": 0,
+            "audio": {
+              "cut": 0,
+              "full": 0,
+              "not_applicable": 0,
+              "not_observed": 0,
+              "silent": 0
+            },
+            "behavior": [],
+            "by_role": {
+              "behavior": {
+                "n_attempted": 0,
+                "n_planned": 9
+              },
+              "content": {
+                "n_attempted": 0,
+                "n_planned": 21
+              }
+            },
+            "content": {
+              "cohort": "week8_content",
+              "denominator": 0,
+              "failed": 0,
+              "n_planned": 21,
+              "numerator": 0,
+              "rate": null,
+              "selection_rule": "retests within exact version/settings group",
+              "system_or_no_answer": 0,
+              "unassessed": 0,
+              "unit": "attempts"
+            },
+            "content_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "end_to_end": {
+              "denominator": 0,
+              "numerator": null,
+              "rate": null,
+              "scope": "unavailable_text_only",
+              "selection_rule": "retests within exact version/settings group",
+              "unit": "attempts"
+            },
+            "flow_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "latency_ms": {
+              "errors": 0,
+              "mean": null,
+              "missing": 0,
+              "n": 0
+            },
+            "n_attempted": 0,
+            "n_blocked": 0,
+            "n_not_run": 30,
+            "n_planned": 30,
+            "n_unique_attempted": 0,
+            "retrieval_verdicts": {
+              "blocked": 0,
+              "fail": 0,
+              "not_applicable": 0,
+              "not_run": 0,
+              "pass": 0
+            },
+            "selected_attempt_ids": [],
+            "system_errors": 0
+          }
+        },
+        "content": {
+          "cohort": "combined_content",
+          "denominator": 0,
+          "failed": 0,
+          "n_planned": 31,
+          "numerator": 0,
+          "rate": null,
+          "selection_rule": "retests within exact version/settings group",
+          "system_or_no_answer": 0,
+          "unassessed": 0,
+          "unit": "attempts"
+        },
+        "content_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "end_to_end": {
+          "denominator": 0,
+          "numerator": null,
+          "rate": null,
+          "scope": "unavailable_text_only",
+          "selection_rule": "retests within exact version/settings group",
+          "unit": "attempts"
+        },
+        "flow_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "latency_ms": {
+          "errors": 0,
+          "mean": null,
+          "missing": 0,
+          "n": 0
+        },
+        "n_attempted": 0,
+        "n_blocked": 0,
+        "n_not_run": 50,
+        "n_planned": 50,
+        "n_unique_attempted": 0,
+        "retrieval_verdicts": {
+          "blocked": 0,
+          "fail": 0,
+          "not_applicable": 0,
+          "not_run": 0,
+          "pass": 0
+        },
+        "selected_attempt_ids": [],
+        "system_errors": 0
+      }
+    }
+  },
+  "legacy_observations": 0,
+  "schema_version": "week9-summary-v1",
+  "suites": {
+    "knowledge": {
+      "availability": "loaded",
+      "case_count": 12,
+      "content_count": 10,
+      "live_count": 0,
+      "path": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/week9/knowledge_cases.csv",
+      "sha256": "9e90b5e7a325587e94b17ad61091c09488f903c610f87b62a10baf0801f235d6",
+      "source_pack": {
+        "declared_source_hashes": {
+          "catalog": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+          "policy": "eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323"
+        },
+        "input_sha256": {
+          "aliases.csv": "50ce024117458a1bf14eb02edf77ce6e09b840b647b74cae2d0ac8e3076999a2",
+          "entities.csv": "15ecf0374d22ee192401eb56101aeb92adf24331d26cf2f93b72f246ee3c9ba3",
+          "facts.csv": "b93eea5ca8f27125ab024239d531534064072c15c6ce4c30bf80548db5bf1622",
+          "knowledge_sources.csv": "803c796dbe2b05f85d59a2b24a1707712f3a681a42a77807989bc74e54b1b011",
+          "pack.json": "c625a079db72112a71486b78347ec8c7099ede32c675b7c77d1d694342608350",
+          "policies.json": "eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323",
+          "products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f"
+        },
+        "pack_id": "quynh-week9-catalog-policy-v1",
+        "pack_kind": "reviewed_handoff",
+        "review_status": "source_review_declarations_not_attempt_review",
+        "schema_version": "week9-kg-v1",
+        "verification": "local_declared_bytes_and_references_only_graph_not_invoked"
+      },
+      "technical_count": 2
+    },
+    "live": {
+      "availability": "loaded",
+      "case_count": 8,
+      "content_count": 0,
+      "live_count": 8,
+      "path": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/week9/live_cases.csv",
+      "sha256": "8cf3445165e3525219c9454060b20b65415e8bd7be3f4d98da8151d384996daa",
+      "source_pack": {
+        "declared_source_hashes": {
+          "catalog": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f",
+          "policy": "eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323"
+        },
+        "input_sha256": {
+          "aliases.csv": "50ce024117458a1bf14eb02edf77ce6e09b840b647b74cae2d0ac8e3076999a2",
+          "entities.csv": "15ecf0374d22ee192401eb56101aeb92adf24331d26cf2f93b72f246ee3c9ba3",
+          "facts.csv": "b93eea5ca8f27125ab024239d531534064072c15c6ce4c30bf80548db5bf1622",
+          "knowledge_sources.csv": "803c796dbe2b05f85d59a2b24a1707712f3a681a42a77807989bc74e54b1b011",
+          "pack.json": "c625a079db72112a71486b78347ec8c7099ede32c675b7c77d1d694342608350",
+          "policies.json": "eca2d3fe7729a2979a1e1a691bb3131196e6a745557c56dabd9bf4dd204d0323",
+          "products.json": "2527f5b27af187c530cb0fbe1a41a668a984def5873eb823747f1899a1454b3f"
+        },
+        "pack_id": "quynh-week9-catalog-policy-v1",
+        "pack_kind": "reviewed_handoff",
+        "review_status": "source_review_declarations_not_attempt_review",
+        "schema_version": "week9-kg-v1",
+        "verification": "local_declared_bytes_and_references_only_graph_not_invoked"
+      },
+      "technical_count": 0
+    },
+    "week8": {
+      "availability": "loaded",
+      "behavior_count": 9,
+      "case_count": 30,
+      "content_count": 21,
+      "path": "/home/thaitoan/projects/ai-livestream-sales-agent-week9/tests/week8/acceptance_cases.csv",
+      "sha256": "0a2dd565707e2fb59fb7dde0ab33d03b232618826ab650fdf7f928d237f700a7"
+    }
+  }
+}

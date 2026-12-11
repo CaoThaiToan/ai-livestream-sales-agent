@@ -1,0 +1,10 @@
+{
+  "clone_clean": true,
+  "clone_path": "/tmp/week9-quynh-reproduction-8ba7ea3-20261212",
+  "graph_version": "4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e",
+  "identical_graph_bytes": true,
+  "scope": "CODE-only separate clean local clone; existing absolute media interpreter reused, no fresh dependency installation, .env/assets copying or services",
+  "source_file_count": 249,
+  "source_hashes_match_clone": true,
+  "tested_code_commit": "8ba7ea3d42411b6a242c616d7489ccabcf0abe83"
+}

@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "case_id": "K9-01",
+      "declared_expected_status": "ok",
+      "evidence_count": 13,
+      "missing_facts": [
+        []
+      ],
+      "product_ids": [
+        "SP001"
+      ],
+      "retrieval_outcome": "matched",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-02",
+      "declared_expected_status": "ok",
+      "evidence_count": 13,
+      "missing_facts": [
+        []
+      ],
+      "product_ids": [
+        "SP001"
+      ],
+      "retrieval_outcome": "matched",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-03",
+      "declared_expected_status": "ok",
+      "evidence_count": 39,
+      "missing_facts": [
+        []
+      ],
+      "product_ids": [
+        "SP001",
+        "SP002"
+      ],
+      "retrieval_outcome": "matched",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-04",
+      "declared_expected_status": "ok",
+      "evidence_count": 39,
+      "missing_facts": [
+        [],
+        []
+      ],
+      "product_ids": [
+        "SP001"
+      ],
+      "retrieval_outcome": "matched",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-05",
+      "declared_expected_status": "ok",
+      "evidence_count": 4,
+      "missing_facts": [
+        [
+          "POLICY-EXPRESS-INNER:destination_zone",
+          "POLICY-STANDARD-INNER:destination_zone",
+          "POLICY-STANDARD-OTHER:destination_zone"
+        ]
+      ],
+      "product_ids": [],
+      "retrieval_outcome": "need_clarification",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-06",
+      "declared_expected_status": "ok",
+      "evidence_count": 4,
+      "missing_facts": [
+        []
+      ],
+      "product_ids": [],
+      "retrieval_outcome": "matched",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-07",
+      "declared_expected_status": "no_data",
+      "evidence_count": 13,
+      "missing_facts": [
+        [
+          "SP001:color",
+          "SP001:color_stock"
+        ]
+      ],
+      "product_ids": [
+        "SP001"
+      ],
+      "retrieval_outcome": "missing_facts",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-08",
+      "declared_expected_status": "no_data",
+      "evidence_count": 0,
+      "missing_facts": [
+        []
+      ],
+      "product_ids": [],
+      "retrieval_outcome": "no_data",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-09",
+      "declared_expected_status": "ok",
+      "evidence_count": 1,
+      "missing_facts": [
+        [
+          "POLICY-MANUFACTURER-RETURN:accessories_complete",
+          "POLICY-MANUFACTURER-RETURN:box_present",
+          "POLICY-MANUFACTURER-RETURN:days_since_receipt",
+          "POLICY-MANUFACTURER-RETURN:gift_state",
+          "POLICY-MANUFACTURER-RETURN:has_excluded_damage",
+          "POLICY-MANUFACTURER-RETURN:manual_present",
+          "POLICY-MANUFACTURER-RETURN:manufacturer_fault"
+        ]
+      ],
+      "product_ids": [],
+      "retrieval_outcome": "need_clarification",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    },
+    {
+      "case_id": "K9-10",
+      "declared_expected_status": "ok",
+      "evidence_count": 13,
+      "missing_facts": [
+        []
+      ],
+      "product_ids": [
+        "SP003"
+      ],
+      "retrieval_outcome": "matched",
+      "scope": "actual offline retrieval only, no Gemini/public-response/audio acceptance"
+    }
+  ],
+  "counts": {
+    "aliases": 51,
+    "facts": 200,
+    "nodes": 131
+  },
+  "graph_version": "4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e"
+}

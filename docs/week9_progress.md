@@ -1,56 +1,29 @@
-# Tuần 9 — tiến độ triển khai và các cổng kiểm tra
+# Tuần 9 — tiến độ tích hợp 12/12/2026
 
-Cập nhật bắt đầu 06/12/2026; nhánh `feature/week9-live-graph`, worktree
-`ai-livestream-sales-agent-week9`, tách từ `e089af9` và đã push trước sửa mã.
-Không sửa bản tuần 7–8; không coi test offline là nghiệm thu LIVE/audio.
+Mã đã kiểm `8ba7ea3d42411b6a242c616d7489ccabcf0abe83`, nhánh `feature/week9-live-graph`.
+Task1 spec/quality và scoped fix rereview approved. **Task2/final whole-branch
+integration review pending; chưa push mốc này; chưa final LIVE freeze.**
 
-| Mốc | Mã/kiểm thử | Điều kiện thực tế | Trạng thái |
-|---|---|---|---|
-| D0 | Baseline220unit/20mock/data15 đã kiểm | Có log dưới reports/week9/d0-baseline-20261206 | Đạt |
-| D1/G1 | Probe đã commit `4328c53`; collector24/24, media suite244 lượt (2skip native), review chấp thuận | Probe600giây thật:9 bình luận (6cũ/3mới); chưa đối chiếu5 câu với người xem | Chưa qua G1 |
-| D2 | Chuẩn hóa `1d9b913` và generic graph importer `c01eb31` đã qua review; các suite tương ứng263 và284 lượt, mỗi suite2skip | Gói dữ liệu/điều kiện policy cuối từ Quỳnh chưa có | Mã đạt; chờ dữ liệu thật được rà |
-| D3 | Retriever `995770a` + fix `3a38b26`, trace/agent `e8b245f` đã qua review;332 lượt/2skip. Dùng fixture kỹ thuật rõ nhãn | Chưa có graph được Quỳnh rà hoặc dịch vụ cấu hình | Mã đạt; chưa nghiệm thu đầu cuối |
-| D4/G4 | Dispatcher `ec48db0` + fix `ee0e404` qua review;368 lượt/2skip trước fix,37 kiểm thử dispatcher sau fix;24 native SDK tại môi trường riêng | Chờ nguồn thật qua queue, Gemini/Viettel và avatar đang chạy, người nghe đối chiếu | Mã đạt; chưa qua G4 |
-| D5 | Evaluator/receipt `0da117d` + fix `20093d3` đã qua review từng task; giữ full planned cohort và artifact allowlist | Quỳnh chưa chấm/giao K9/L9 cuối | Mã đạt; chờ nghiệm thu |
-| Final fix | `da78e3d`:396unit/394pass/2skip main+clone;25native;20mock;data15;graph/pins/dry-run10/UI | I1/I2/M1/M2/M3 đã sửa và qua scoped review tại `e7d7066`; Task8 review approved | Mã đã qua review; nghiệm thu thực tế còn chờ |
-| D6–D7 | Task8 checkpoint mã `20093d3`:390unit/2skip,24native,20mock,data15,graph/dry-run10/UI; clone riêng tái lập code+graph | Hai soak/nghe12mẫu/rollback có tiếng/2demo/Quỳnh runbook chưa thực hiện | Bàn giao kỹ thuật đã qua review; nghiệm thu thực tế còn chờ |
+| Mảng | Kết quả và giới hạn hiện tại |
+|---|---|
+| Quỳnh handoff `8f019d5` | 12 tệp: pack 7, dictionary, K9/L9 CSV, summary, handoff addition. Pack hợp lệ; suite definitions được nhận cho tooling, rubric conflicts còn mở; independent completion chỉ xác minh một phần |
+| Reviewed graph | `4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e`; 131 nodes/200 facts/51 aliases; strict build/load exact pins main + clone, simulated và human review unverified |
+| Engineering | Main retained Task1 421run/419pass/2skip +47 focused; native25/mock20/data15/UI/dryrun10. Clone mới đúng commit:421run/419pass/2skip, data15/UI/dryrun10/build/pins; thêm 10 reviewed-pack tests main |
+| Evaluation | 50 planned (30 Week8 +12 K9 +8 L9),0 attempted/50 not_run; content planned21/10,combined31; rates null, không cải thiện giả tạo |
+| Dec7 user confirmation | Cả7 bước manual đạt theo người dùng, nghe native cùng request; graph cũ `efa50620…`/115c04e. Safe receipt1 TikTok SP001 +2 simulated; không chuyển sang graph mới |
+| Còn thiếu | 10 đường dẫn evidence tác giả không có trong handoff, mapping/excluded terms chờ Quỳnh, K9-05/09 và L9-08/L9-01 rubric revision, scoring/signoff; timing/soak/video chưa giao số liệu. Graph mới cần cùng-request real/audio retest |
 
-## Phần được để lại theo yêu cầu Toản
+[Milestone và exact commands](../reports/week9/integration-20261212/README.md),
+[audit](../reports/week9/integration-20261212/handoff_review.md),
+[historical user/receipt evidence](../reports/week9/integration-20261212/historical_runtime.md),
+[operator sequence](week9_operator_guide.md), [Week10 handoff](week10_handoff.md).
+Không đọc khóa/copy .env, cài dependency, gọi paid/network provider, capture mới
+hay chạy media/server trong tích hợp offline này. Clone dùng interpreter đã có.
 
-- Gói nguồn/CSV graph/alias/policy dictionary tuần9 đã rà của Quỳnh.
-- Bộ K9/L9/đáp án evidence cuối, chấm nội dung/âm thanh/luồng và chữ ký Quỳnh.
-- Trước khi nhận các đầu vào đó, Toản chỉ xây genericbackend và test fixtures
-  gắn nhãn, không tạo sản phẩm thay Quỳnh rồi ghi là đã được Quỳnh xác nhận.
-
-## Điều kiện môi trường đã kiểm khi bắt đầu
-
-Tool environment chưa có GEMINI_API_KEY/LLM_API_KEY, VIETTEL_TTS_TOKEN hay
-COMMENT_API_TOKEN; localhost8010 chưa có server nghe. Chỉ kiểm sự hiện diện,
-không đọc khóa hoặc sao chép .env từ nơi khác. Bài thật/âm thanh cần vận
-hành trên cấu hình riêng sau khi mã được kiểm, không thể suy từ unit test.
-
-Chi tiết thực hiện trong kế hoạch Toản và các report từng mốc. Mỗi cổng
-phải ghi riêng implementation_tests và live_human_acceptance; blocked
-không được đánh dấu thành pass để chuyển tên ngày.
-
-## Phạm vi chọn phiên LIVE
-
-G1 chỉ kiểm khả năng nhận bình luận thật: không bắt buộc phiên bán hàng.
-Nên có người phối hợp gửi và đối chiếu ít nhất5 bình luận trong khoảng10phút.
-Kiểm thử trả lời sản phẩm đầu-cuối về sau dùng câu hỏi khớp catalog/policy
-của đồ án; không suy dữ liệu kho hàng của một chủ live khác.
-
-## Quan sát nguồn thật đã lưu
-
-- Lượt600giây:9 bình luận/9 ID;6 có thời điểm trước kết nối,3 sau kết nối.
-- Lượt reconnect120giây:6 ID trùng trước đó, nội dung/payload chuẩn hóa giữ nguyên; registry nhận duplicate. Không POST vào queue/không audio.
-- Người vận hành chưa thể phối hợp5 câu lúc này; theo yêu cầu tiếp tục mã trước. G1 vẫn chờ đối chiếu, không chốt từ số lượng capture.
-- Tóm tắt công khai và hash dưới reports/week9/d1-source-20261206-*; bản gốc riêng tư không đưa lên Git.
-
-## Bàn giao kỹ thuật 06/12/2026
-
-[Bàn giao tuần10](week10_handoff.md), [manifest checkpoint](../reports/week9/freeze_manifest.md)
-và [evidence index](../reports/week9/evidence_index.md) ghi mã/dirty/hash/lệnh thật.
-390 là checkpoint Task8 lịch sử (388pass +2skip). [Mốc sau review](../reports/week9/post-review-20261206/README.md) tại `da78e3d` có396lượt (394pass +2skip),25native. Không đổi log/hash/checkpoint cũ.
-Clone riêng chỉ chứng minh tái lập code, chưa nghe hay khôi phục nguồn thật.
-Task8 review và scoped re-review cuối đã chấp thuận. Cả 2 Important/3 Minor đã sửa trong `da78e3d`, được rà tại `e7d7066`; không còn lỗi chặn push nhánh kỹ thuật. Xem [kết luận review](../reports/week9/review_resolution_20261206.md). Warning hygiene để lại rõ theo triage; chưa chốt LIVE freeze. G1/G4/Quỳnh/K9L9/audio/soak/timing/demo vẫn chờ như trên. Gói Product ID tương lai có dấu `:` cần xử lý và kiểm thử trước khi tích hợp.
+Mốc cũ được giữ nguyên ở [D0](../reports/week9/d0-baseline-20261206/unit-tests.txt),
+[D1 capture](../reports/week9/d1-source-20261206-01/README.md),
+[Task8](../reports/week9/task8-checkpoint-20261206/README.md),
+[post-review396](../reports/week9/post-review-20261206/README.md) và
+[review resolution e7d7066](../reports/week9/review_resolution_20261206.md).
+Các trạng thái pending/not_run trong snapshot cũ là lịch sử, không ghi đè xác nhận
+Dec7. Không có số đo agent mới về latency, soak, playback hoặc GPU inference.

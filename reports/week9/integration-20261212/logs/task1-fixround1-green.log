@@ -1,0 +1,166 @@
+test_ambiguous_or_repeated_bare_and_qualified_selection_rejects_before_provider (test_week9_case_suites.LockedSuiteTests.test_ambiguous_or_repeated_bare_and_qualified_selection_rejects_before_provider) ... ok
+test_comparison_ignores_reviewed_noncontent_labels_in_both_directions (test_week9_case_suites.LockedSuiteTests.test_comparison_ignores_reviewed_noncontent_labels_in_both_directions) ... ok
+test_comparison_rejects_changed_definition_pack_even_with_unchanged_rubric (test_week9_case_suites.LockedSuiteTests.test_comparison_rejects_changed_definition_pack_even_with_unchanged_rubric) ... ok
+test_content_metrics_keep_core21_knowledge10_and_all_noncontent_outside (test_week9_case_suites.LockedSuiteTests.test_content_metrics_keep_core21_knowledge10_and_all_noncontent_outside) ... ok
+test_import_rejects_changed_rubric_and_snapshot_tamper (test_week9_case_suites.LockedSuiteTests.test_import_rejects_changed_rubric_and_snapshot_tamper) ... Evaluation failed: ValueError: imported cases/rubric differ from selected snapshot
+Evaluation failed: ValueError: imported snapshot hash mismatch or unsafe path
+ok
+test_invalid_knowledge_status_product_evidence_source_and_required_rubric (test_week9_case_suites.LockedSuiteTests.test_invalid_knowledge_status_product_evidence_source_and_required_rubric) ... Evaluation failed: ValueError: incorrect locked knowledge case membership/count
+Evaluation failed: ValueError: invalid knowledge status or source_version
+Evaluation failed: ValueError: invalid expected product IDs
+Evaluation failed: ValueError: invalid required evidence IDs
+Evaluation failed: ValueError: invalid knowledge status or source_version
+Evaluation failed: ValueError: missing required knowledge rubric field
+Evaluation failed: ValueError: missing required knowledge rubric field
+Evaluation failed: ValueError: missing required knowledge rubric field
+Evaluation failed: ValueError: missing required knowledge rubric field
+ok
+test_invalid_live_scope_and_technical_status_fail_closed (test_week9_case_suites.LockedSuiteTests.test_invalid_live_scope_and_technical_status_fail_closed) ... Evaluation failed: ValueError: invalid knowledge status or source_version
+Evaluation failed: ValueError: invalid live group/mode/platform
+Evaluation failed: ValueError: invalid live group/mode/platform
+Evaluation failed: ValueError: invalid live group/mode/platform
+Evaluation failed: ValueError: missing required live rubric field
+ok
+test_malformed_present_suites_fail_closed_before_output_or_service (test_week9_case_suites.LockedSuiteTests.test_malformed_present_suites_fail_closed_before_output_or_service) ... Evaluation failed: ValueError: invalid CSV header
+Evaluation failed: ValueError: invalid CSV header
+Evaluation failed: ValueError: invalid CSV header
+Evaluation failed: ValueError: missing or duplicate case_id
+Evaluation failed: ValueError: incorrect locked knowledge case membership/count
+Evaluation failed: ValueError: missing or duplicate case_id
+Evaluation failed: ValueError: invalid CSV row width
+Evaluation failed: ValueError: invalid CSV header
+Evaluation failed: ValueError: invalid CSV header
+Evaluation failed: ValueError: invalid CSV header
+Evaluation failed: ValueError: missing or duplicate case_id
+Evaluation failed: ValueError: incorrect locked live case membership/count
+Evaluation failed: ValueError: missing or duplicate case_id
+Evaluation failed: ValueError: invalid CSV row width
+ok
+test_missing_optional_suites_preserves_historical_30_case_contract (test_week9_case_suites.LockedSuiteTests.test_missing_optional_suites_preserves_historical_30_case_contract) ... ok
+test_offline_preserves_50_definitions_all_rubric_fields_and_pack_bytes (test_week9_case_suites.LockedSuiteTests.test_offline_preserves_50_definitions_all_rubric_fields_and_pack_bytes) ... ok
+test_offline_subprocess_does_not_import_runtime_or_read_environment (test_week9_case_suites.LockedSuiteTests.test_offline_subprocess_does_not_import_runtime_or_read_environment) ... ok
+test_qualified_knowledge_fake_io_execution_import_and_retest_preserve_history (test_week9_case_suites.LockedSuiteTests.test_qualified_knowledge_fake_io_execution_import_and_retest_preserve_history) ... ok
+test_technical_live_and_unqualified_knowledge_never_reach_provider_config (test_week9_case_suites.LockedSuiteTests.test_technical_live_and_unqualified_knowledge_never_reach_provider_config) ... Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+ok
+test_week8_authored_and_agent_gold_statuses_survive_without_rewriting (test_week9_case_suites.LockedSuiteTests.test_week8_authored_and_agent_gold_statuses_survive_without_rewriting) ... ok
+test_week8_invalid_gold_status_fails_before_output_or_provider (test_week9_case_suites.LockedSuiteTests.test_week8_invalid_gold_status_fails_before_output_or_provider) ... Evaluation failed: ValueError: P01: invalid Week8 expected_status
+Evaluation failed: ValueError: P01: invalid Week8 expected_status
+Evaluation failed: ValueError: P01: invalid Week8 expected_status
+Evaluation failed: ValueError: P01: invalid Week8 expected_status
+Evaluation failed: ValueError: A01: invalid Week8 expected_status
+Evaluation failed: ValueError: A01: invalid Week8 expected_status
+Evaluation failed: ValueError: F01: invalid Week8 expected_status
+Evaluation failed: ValueError: F01: invalid Week8 expected_status
+Evaluation failed: ValueError: F02: invalid Week8 expected_status
+Evaluation failed: ValueError: F02: invalid Week8 expected_status
+Evaluation failed: ValueError: F03: invalid Week8 expected_status
+Evaluation failed: ValueError: F03: invalid Week8 expected_status
+Evaluation failed: ValueError: F04: invalid Week8 expected_status
+Evaluation failed: ValueError: F04: invalid Week8 expected_status
+Evaluation failed: ValueError: F05: invalid Week8 expected_status
+Evaluation failed: ValueError: F05: invalid Week8 expected_status
+Evaluation failed: ValueError: E01: invalid Week8 expected_status
+Evaluation failed: ValueError: E01: invalid Week8 expected_status
+Evaluation failed: ValueError: E02: invalid Week8 expected_status
+Evaluation failed: ValueError: E02: invalid Week8 expected_status
+Evaluation failed: ValueError: E03: invalid Week8 expected_status
+Evaluation failed: ValueError: E03: invalid Week8 expected_status
+Evaluation failed: ValueError: E04: invalid Week8 expected_status
+Evaluation failed: ValueError: E04: invalid Week8 expected_status
+Evaluation failed: ValueError: F01: invalid Week8 expected_status
+Evaluation failed: ValueError: F01: invalid Week8 expected_status
+Evaluation failed: ValueError: E02: invalid Week8 expected_status
+Evaluation failed: ValueError: E02: invalid Week8 expected_status
+Evaluation failed: ValueError: E03: invalid Week8 expected_status
+Evaluation failed: ValueError: E03: invalid Week8 expected_status
+ok
+test_actions_unknown_cases_and_missing_config_fail_before_provider (test_week9_evaluation.EvaluationTests.test_actions_unknown_cases_and_missing_config_fail_before_provider) ... Evaluation failed: ValueError: services subset must contain distinct eligible content IDs; actions are never questions
+Evaluation failed: ValueError: unknown or ambiguous bare case ID; use a qualified suite/case key
+Evaluation failed: ValueError: Provider configuration unavailable
+ok
+test_authorized_direct_agent_failure_and_explicit_retest_preserve_original (test_week9_evaluation.EvaluationTests.test_authorized_direct_agent_failure_and_explicit_retest_preserve_original) ... Sales agent request failed; private error category=provider_error
+ok
+test_comparison_keeps_declared_planned_cases_when_only_one_case_attempted (test_week9_evaluation.EvaluationTests.test_comparison_keeps_declared_planned_cases_when_only_one_case_attempted) ... ok
+test_comparison_of_unrun_runs_exposes_all_cases_as_incomplete (test_week9_evaluation.EvaluationTests.test_comparison_of_unrun_runs_exposes_all_cases_as_incomplete) ... ok
+test_comparison_requires_pins_and_keeps_incomplete_unpaired (test_week9_evaluation.EvaluationTests.test_comparison_requires_pins_and_keeps_incomplete_unpaired) ... ok
+test_graph_artifact_snapshot_excludes_unrelated_files_and_symlink_neighbors (test_week9_evaluation.EvaluationTests.test_graph_artifact_snapshot_excludes_unrelated_files_and_symlink_neighbors) ... ok
+test_group_pinning_does_not_inherit_pass_at_old_version_and_legacy_unknown (test_week9_evaluation.EvaluationTests.test_group_pinning_does_not_inherit_pass_at_old_version_and_legacy_unknown) ... ok
+test_imported_snapshot_tamper_fails_closed_and_original_attempt_csv_is_retained (test_week9_evaluation.EvaluationTests.test_imported_snapshot_tamper_fails_closed_and_original_attempt_csv_is_retained) ... Evaluation failed: ValueError: imported snapshot hash mismatch or unsafe path
+ok
+test_legacy_import_retains_not_run_and_observation_basis_without_relabeling (test_week9_evaluation.EvaluationTests.test_legacy_import_retains_not_run_and_observation_basis_without_relabeling) ... ok
+test_legacy_output_can_be_reimported_without_losing_unknown_metadata (test_week9_evaluation.EvaluationTests.test_legacy_output_can_be_reimported_without_losing_unknown_metadata) ... ok
+test_manifest_snapshots_include_evaluator_and_actual_uninvoked_runtime_config (test_week9_evaluation.EvaluationTests.test_manifest_snapshots_include_evaluator_and_actual_uninvoked_runtime_config) ... ok
+test_offline_prepares_exclusive_unrun_snapshots_without_importing_network_or_agent (test_week9_evaluation.EvaluationTests.test_offline_prepares_exclusive_unrun_snapshots_without_importing_network_or_agent) ... Evaluation failed: ValueError: run directory already exists; overwriting runs is forbidden
+ok
+test_service_authorization_fails_before_output_or_dispatch (test_week9_evaluation.EvaluationTests.test_service_authorization_fails_before_output_or_dispatch) ... Evaluation failed: ValueError: services require --allow-paid-services, --sid and explicit --case subset
+Evaluation failed: ValueError: services require --allow-paid-services, --sid and explicit --case subset
+ok
+test_spoken_scope_keeps_errors_unknown_audio_and_unassessed_in_denominator (test_week9_evaluation.EvaluationTests.test_spoken_scope_keeps_errors_unknown_audio_and_unassessed_in_denominator) ... ok
+test_summary_retains_error_retest_unknown_audio_and_exact_denominators (test_week9_evaluation.EvaluationTests.test_summary_retains_error_retest_unknown_audio_and_exact_denominators) ... ok
+test_technical_knowledge_and_service_errors_never_inflate_content_or_audio_success (test_week9_evaluation.EvaluationTests.test_technical_knowledge_and_service_errors_never_inflate_content_or_audio_success) ... ok
+test_validation_rejects_duplicate_ids_wrong_cases_and_invalid_assessment (test_week9_evaluation.EvaluationTests.test_validation_rejects_duplicate_ids_wrong_cases_and_invalid_assessment) ... ok
+test_default_off_creates_no_acceptance_receipt (test_week9_pipeline_receipt.PipelineReceiptTests.test_default_off_creates_no_acceptance_receipt) ... ok
+test_private_sink_is_exclusive_and_never_overwrites_or_follows_links (test_week9_pipeline_receipt.PipelineReceiptTests.test_private_sink_is_exclusive_and_never_overwrites_or_follows_links) ... Private acceptance receipt retention failed; acceptance evidence unavailable
+Private acceptance receipt retention failed; acceptance evidence unavailable
+ok
+test_queue_pipeline_retains_same_request_prior_write_receipt_without_public_fields (test_week9_pipeline_receipt.PipelineReceiptTests.test_queue_pipeline_retains_same_request_prior_write_receipt_without_public_fields) ... ok
+test_receipt_capacity_exact_bound_preserves_existing_bytes (test_week9_pipeline_receipt.PipelineReceiptTests.test_receipt_capacity_exact_bound_preserves_existing_bytes) ... Private acceptance receipt retention failed; acceptance evidence unavailable
+Private acceptance receipt retention failed; acceptance evidence unavailable
+ok
+test_trace_fsync_failure_retained_as_failure_same_request_and_speech_continues (test_week9_pipeline_receipt.PipelineReceiptTests.test_trace_fsync_failure_retained_as_failure_same_request_and_speech_continues) ... Private retrieval trace persistence failed; evidence unavailable
+ok
+test_exact_build_identity_counts_sources_and_catalog_preservation (test_week9_reviewed_pack.ReviewedPackTests.test_exact_build_identity_counts_sources_and_catalog_preservation) ... ok
+test_k9_12_wrong_subject_source_selector_rejects_actual_pack_copy (test_week9_reviewed_pack.ReviewedPackTests.test_k9_12_wrong_subject_source_selector_rejects_actual_pack_copy) ... ok
+test_l9_08_preserved_gold_conflict_received_at_fallback_and_bad_timestamps (test_week9_reviewed_pack.ReviewedPackTests.test_l9_08_preserved_gold_conflict_received_at_fallback_and_bad_timestamps) ... ok
+test_qualified_content_real_graph_and_fake_provider_keep_exact_runtime_pins (test_week9_reviewed_pack.ReviewedPackTests.test_qualified_content_real_graph_and_fake_provider_keep_exact_runtime_pins) ... ok
+test_real_fact_bindings_and_aliases_are_not_fixture_assumptions (test_week9_reviewed_pack.ReviewedPackTests.test_real_fact_bindings_and_aliases_are_not_fixture_assumptions) ... ok
+test_return_typed_conditions_never_close_k9_09_natural_prose_conflict (test_week9_reviewed_pack.ReviewedPackTests.test_return_typed_conditions_never_close_k9_09_natural_prose_conflict) ... ok
+test_shipping_boundaries_and_k9_05_conditional_rubric_stay_honest (test_week9_reviewed_pack.ReviewedPackTests.test_shipping_boundaries_and_k9_05_conditional_rubric_stay_honest) ... ok
+test_stale_graph_source_pin_and_partial_pin_reject (test_week9_reviewed_pack.ReviewedPackTests.test_stale_graph_source_pin_and_partial_pin_reject) ... ok
+test_stdlib_definition_provenance_rejects_unknown_pack_and_stale_source (test_week9_reviewed_pack.ReviewedPackTests.test_stdlib_definition_provenance_rejects_unknown_pack_and_stale_source) ... ok
+test_thresholds_stock_filter_and_missing_attribute_remain_distinct (test_week9_reviewed_pack.ReviewedPackTests.test_thresholds_stock_filter_and_missing_attribute_remain_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 1.929s
+
+OK
+Recorded /tmp/tmpa9qjmpfh/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpf43kmjyv/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpmh1v8ija/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp24ajfn9p/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp2nqs54bu/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpzidzt45r/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp1zan5crm/first; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp1zan5crm/imported; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp1zan5crm/retest; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp8updpvf9/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp8updpvf9/retest; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpclwgwgpq/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmptvg8iecb/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp_1ui06ru/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpyt9mqf8s/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpirs2k4st/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpirs2k4st/imported; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpghg97zq0/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp2sr_8c7v/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp2sr_8c7v/roundtrip; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpztujrf33/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpd3z9hi0o/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmp4la8fjlm/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmph2ktmyst/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpj90fn358/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpbo58m1po/run; acceptance/audio remain independently unverified.
+Recorded /tmp/tmpfnc5laox/run; acceptance/audio remain independently unverified.

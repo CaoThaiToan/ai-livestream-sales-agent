@@ -1,3 +1,29 @@
+# Current integration manifest — 2026-12-12
+
+**Task1 review approved; Task2 and final whole-branch integration review PENDING.**
+No integration push,main merge or final LIVE freeze is claimed.
+
+| Identity / gate | Current value |
+|---|---|
+| Tested source |8ba7ea3d42411b6a242c616d7489ccabcf0abe83; documentation commit resolved via git history,no self-referential future SHA |
+| Handoff |8f019d54ef2811e7de356df9cea493480cdce910;12files,valid pack/suite definitions with open gold conflicts and missing author evidence |
+| Reviewed graph |4fd24de8cfb200507490c4a178571b96855f636b15bf8a7e9250c24f93c7d36e;data/week9,131nodes/200facts/51aliases;[identity/pins](integration-20261212/graph_identity.json),[manifest](integration-20261212/graph_manifest.json) |
+| Source declarations |reviewed_handoff,simulated,declared Quynh review;provenance_validated_human_review_unverified |
+| Verification |retained main421run/419pass/2skip+47focused/native25/mock20/data15/UI/dryrun10;fresh clean exact-source clone421/419/2+data/UI/dryrun10/build/pins;main10 actual-pack tests |
+| Preparation |single50case run,0attempted/50not_run,planned content21core/10knowledge,attempted denominator0/nullrates;[manifest](integration-20261212/offline-prep-50/manifest.json) |
+| Prior user acceptance |Dec7 all7steps user-reported passed on oldtechnicalgraph115c04e/efa50620;one native SP001+two simulated receipts;numeric timing/soak/video evidence not supplied;not transferred to reviewed graph |
+| Remaining |missing author reports,human semantic/damage mapping/rubric confirmation and scoring/signoff;fresh reviewed-graph same-request native/Gemini/Viettel/full heard avatar acceptance;[gates](integration-20261212/acceptance_gates.json) |
+| Reproduction/integrity |existing media interpreter;no dependency install,.env/assets copy or service startup;[clone](integration-20261212/reproduction.json),[sources](integration-20261212/source_hashes.json),[historical](integration-20261212/historical_hashes.json),[artifacts](integration-20261212/artifact_hashes.json),[integrity](integration-20261212/integrity.json) |
+
+[Evidence index](evidence_index.md),[milestone](integration-20261212/README.md),
+[audit](integration-20261212/handoff_review.md),[historical runtime](integration-20261212/historical_runtime.md).
+Earlier snapshots below are immutable dated records; their old pending/data/not_run
+states do not erase Dec7 user attestation or imply acceptance of the new graph.
+
+---
+
+The following manifest is the historical Dec6 engineering checkpoint.
+
 # Week 9 checkpoint manifest — 2026-12-06
 
 **Current status: ENGINEERING REVIEW APPROVED; LIVE freeze NOT ACCEPTED.**

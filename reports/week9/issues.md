@@ -1,3 +1,30 @@
+# Current integration issue disposition — 2026-12-12
+
+Tested code8ba7ea3; [milestone](integration-20261212/README.md).
+Task1 spec/quality/fix review approved; Task2/final whole-branch integration
+review pending. No integration push or final LIVE freeze.
+
+| Issue / gate | Current disposition |
+|---|---|
+| DATA-QUYNH | Pack/dictionary/K9/L9 delivered in8f019d5,strict graph/pins valid. Definitions accepted for tooling; human source review declared,not independently established. Independent completion only partially verifiable:10 cited report paths absent |
+| W9-BUG-003 / locked-suite tooling | Implemented and Task1 review approved in8ba7ea3.50 planned,strict validation,raw rubrics,qualified paid content,per-suite content metrics/import/retest preserved |
+| W9-BUG-002 | Referenced issue/report not supplied; no Windows media port performed. Exact-source POSIX existing-interpreter clone reproduced; broader portability not inferred |
+| POLICY-MAPPING / K9-09 | Integration damage-flag interpretation and explicit coverage documented; awaiting Quỳnh confirmation; natural prose still needs typed context. Typed tests do not close it |
+| K9-05 | Authored ok/40000 conflict with missing city destination; original gold retained,reviewed revision/context required |
+| L9-08 / L9-01 | Original missing-platform-time rule conflicts with valid canonical received_at fallback; reserved namespace hash wording incomplete; reviewer-approved rubric revision needed,originals retained |
+| G1-HUMAN / RUNTIME-G4 / STABILITY | Dec7 user reports all7 manual steps passed on old technical graph115c04e/efa50620,including heard TikTok response. Safe aggregate supports1native+2simulated receipts. Numeric timings,soak durations/logs and videos not supplied. New reviewed graph needs fresh same-request real/audio retest; no absent-evidence failed label or agent-measured completion |
+| Receipt cap / probe exit / load types | Earlier da78e3d fixes approved ate7d7066 remain closed; cap exactly10,000 |
+| Warnings / future colon Product IDs | Known diagnostics retained,warning hygiene deferred. Actual delivered SP IDs contain no colons; future generic colon IDs remain conditional integration gate |
+
+[Detailed audit/remaining acceptance](integration-20261212/handoff_review.md),
+[historical user confirmation](integration-20261212/historical_runtime.md),
+[current gates](integration-20261212/acceptance_gates.json).
+
+---
+
+The following is the retained dated issue history. Its old pending/data/not_run
+statements describe their original checkpoints and are superseded above.
+
 # Week 9 — issues and acceptance dependencies
 
 Started 2026-12-06. This is an execution log, not a completed acceptance sheet.

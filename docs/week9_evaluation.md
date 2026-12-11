@@ -1,11 +1,22 @@
 # Week9 evaluation tooling
 
 This tooling prepares technical records. It does not establish Quynh acceptance,
-G1/G4, live delivery, browser playback, or audible full speech. The current locked
-Week8 CSV contains **21 content questions and 9 flow/error actions**. K9/L9 files,
-reviewed golds, real services and human scoring remain pending; unavailable suites
-retain null counts. The runner refuses newly appearing K9/L9 files until their
-reviewed schema is explicitly integrated instead of guessing groups or golds.
+G1/G4, live delivery, browser playback, or audible full speech. The integrated locked cohort has **50 cases**: Week8 30
+(21 content + 9 behavior), knowledge 12 (10 content + 2 technical), and live 8.
+Planned content denominators are **21 core / 10 knowledge**; combined content is
+31. Attempted denominators remain zero until actual attempts. Technical K9-11/12
+and all live/behavior actions stay outside content accuracy. The stdlib offline
+loader accepts the explicit K9/L9 schemas, preserves every grading field and raw
+suite bytes, and rejects malformed/unknown present suites before output/provider.
+Missing optional suites remain supported for old fixtures.
+
+Tested source: `8ba7ea3d42411b6a242c616d7489ccabcf0abe83`.
+[Fresh integration preparation](../reports/week9/integration-20261212/offline-prep-50/summary.json)
+has 50 planned, 0 attempted, 50 not_run and null content/audio/latency rates.
+It records definition-pack hashes and all raw rubrics, but offline mode does not
+load a runtime graph: `graph_identity=null` even with `--retrieval-mode graph`.
+The separate [strict graph load](../reports/week9/integration-20261212/graph_identity.json)
+proves the reviewed pack build, without implying a service attempt.
 
 ## Safe local preparation
 
@@ -56,7 +67,7 @@ executed acceptance run**:
 ```bash
 python scripts/evaluate_week9.py --output-dir /private/runs/services-unique-id \
   --execution-mode services --allow-paid-services --sid fresh-session-id \
-  --retrieval-mode json_baseline --case P01 --case P02 --interval 2
+  --retrieval-mode graph --case P01 --case knowledge:K9-01 --interval 2
 ```
 
 This path calls the existing stateless `answer_question_with_trace` directly. It
@@ -67,7 +78,11 @@ LIVE is rejected. Captured replay requires both `--input-mode replay` and
 `--origin-platform captured_replay`; this label alone does not prove a capture.
 The native dispatcher owns actual live input. Task6's TikTok transport is unchanged.
 
-Only an explicit distinct content subset is accepted. Flow/error action prose is
+Only an explicit distinct content subset is accepted. `P01` retains its Week8
+meaning; `week8:P01` and `knowledge:K9-01` are explicit suite-qualified identities.
+Bare K9 IDs, ambiguous/unknown selections, K9-11/12 and every L9/F/E action are
+rejected before provider configuration. Retests use the exact suite-qualified
+identity and preserve prior case/rubric hashes. Flow/error action prose is
 never sent as a question. Missing authorization/config, mismatched retrieval mode,
 invalid graph/source pins, and invalid subsets fail before provider execution.
 Only validated `graph.json` and `manifest.json` artifact files are snapshotted;
@@ -147,3 +162,18 @@ trace sink with fake provider I/O. It proves engineering integration and same
 request identity, not paid service or human audio acceptance. Literal service
 fault injection, stop/cancel/disconnect/restart under actual media and K9/L9 human
 review remain operator work; no public fault hook is installed.
+
+
+## Locked rubric limitations — 2026-12-12
+
+K9-05 still expects `ok`/40000 for unqualified “nội thành”; retrieval needs the
+city-qualified destination. K9-09 still expects prose damage classification;
+typed return context remains required. K9-07 correctly exposes missing color and
+color-stock facts. These are content cases and remain in their content cohort.
+L9-08's blanket rejection of missing platform time conflicts with canonical valid
+`received_at` fallback; live dispatcher freshness is a separate stricter policy.
+L9-01 also omits reserved-prefix hashing. Original golds are unchanged. A revised
+question/context/rubric needs reviewer agreement and a new hash/version, retaining
+the old run. See [audit and exact observations](../reports/week9/integration-20261212/handoff_review.md).
+No technical test, pure retrieval outcome or user attestation is an automatically
+graded content/audio pass or an improvement claim.
