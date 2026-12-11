@@ -220,7 +220,12 @@ assert not any(k in sys.modules for k in ('agent.service','llm','openai','urllib
         output, _, manifest, rows, _ = self.run_eval()
         compared = ev.compare_runs(manifest, rows, manifest, rows)
         self.assertEqual(compared['coverage']['n_planned'], 50)
-        self.assertEqual(compared['counts']['content'], {'incomplete': 50})
+        self.assertEqual(compared['counts']['content'], {'incomplete': 31})
+        self.assertEqual(compared['coverage']['incomplete']['content'], 31)
+        self.assertEqual(len(compared['pairs']), 50)
+        for pair in compared['pairs']:
+            if manifest['cases'][pair['case']]['role'] != 'content':
+                self.assertIsNone(pair['content'])
         path = self.suites / 'knowledge_cases.csv'
         path.write_text(path.read_text().replace('Khoá từ mục 7.1; khớp SP001', 'Reviewed rubric revision'))
         with self.assertRaises(SystemExit):
@@ -244,3 +249,69 @@ assert not any(k in sys.modules for k in ('agent.service','llm','openai','urllib
         self.assertEqual(pair['comparability'], 'unmatched')
         self.assertIn('definition_pack_hashes', pair['reasons'])
         self.assertEqual(pair['content'], 'incomplete')
+
+    def test_comparison_ignores_reviewed_noncontent_labels_in_both_directions(self):
+        _, _, manifest, rows, _ = self.run_eval()
+        for before_verdict, after_verdict, expected in [('fail', 'pass', 'improved'), ('pass', 'fail', 'regressed')]:
+            before = [dict(row, attempt_id='before-' + str(n), attempt_started_at='2026-12-12T10:00:00+07:00',
+                           recorded_at='2026-12-12T10:01:00+07:00', reviewer='fixture', observation_basis='fixture',
+                           actual_answer='fixture', content_verdict=before_verdict,
+                           flow_verdict=before_verdict, retrieval_verdict=before_verdict) for n, row in enumerate(rows)]
+            after = [dict(row, attempt_id='after-' + str(n), content_verdict=after_verdict,
+                          flow_verdict=after_verdict, retrieval_verdict=after_verdict) for n, row in enumerate(before)]
+            compared = ev.compare_runs(manifest, before, manifest, after)
+            with self.subTest(expected=expected):
+                self.assertEqual(len(compared['pairs']), 50)
+                self.assertEqual(compared['coverage']['n_both_attempted'], 50)
+                self.assertEqual(compared['counts']['content'], {expected: 31})
+                self.assertEqual(compared['coverage']['incomplete']['content'], 0)
+                self.assertEqual(compared['counts']['flow'], {expected: 50})
+                self.assertEqual(compared['counts']['retrieval'], {expected: 50})
+                self.assertEqual(compared['counts']['audio'], {'incomplete': 50})
+                for pair in compared['pairs']:
+                    if manifest['cases'][pair['case']]['role'] != 'content':
+                        self.assertIsNone(pair['content'])
+
+    def test_week8_invalid_gold_status_fails_before_output_or_provider(self):
+        originals = list(csv.DictReader(io.StringIO((ROOT / 'tests/week8/acceptance_cases.csv').read_text())))
+        path = self.root / 'week8.csv'
+        changes = [('P01', 'unknown_invalid_status'), ('P01', 'accepted'), ('A01', 'ok / success')]
+        changes += [(row['case_id'], 'ok') for row in originals if row['case_id'][0] in 'FE']
+        changes += [('F01', 'accepted'), ('E02', 'tts_error'), ('E03', 'failed')]
+        for index, (case_id, invalid_status) in enumerate(changes):
+            changed = copy.deepcopy(originals)
+            next(row for row in changed if row['case_id'] == case_id)['expected_status'] = invalid_status
+            with path.open('w', newline='') as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(changed[0]))
+                writer.writeheader()
+                writer.writerows(changed)
+            for execution_mode in ('offline', 'services'):
+                output = self.root / f'invalid-{index}-{execution_mode}'
+                with self.subTest(case_id=case_id, status=invalid_status, mode=execution_mode), \
+                        patch.dict(os.environ, {'AGENT_RETRIEVAL_MODE': 'json_baseline'}, clear=True), \
+                        patch('agent.service._provider_config', return_value=()) as provider:
+                    with self.assertRaises(SystemExit):
+                        ev.main(['--output-dir', str(output), '--cases', str(path),
+                                 '--execution-mode', execution_mode, '--allow-paid-services', '--sid', 'fixture', '--case', 'P01'])
+                    self.assertFalse(output.exists())
+                    provider.assert_not_called()
+
+    def test_week8_authored_and_agent_gold_statuses_survive_without_rewriting(self):
+        _, cases, snapshots = ev._suites(ROOT / 'tests/week8/acceptance_cases.csv')
+        raw = (ROOT / 'tests/week8/acceptance_cases.csv').read_bytes()
+        self.assertEqual(snapshots['suites/week8.csv'], raw)
+        for original in csv.DictReader(io.StringIO(raw.decode())):
+            case = cases['week8:' + original['case_id']]
+            self.assertEqual(case['case_hash'], identity(original))
+            self.assertEqual(case['expected_status'], original['expected_status'])
+        originals = list(csv.DictReader(io.StringIO(raw.decode())))
+        path = self.root / 'week8.csv'
+        for status in ('ok', 'no_data', 'need_clarification', 'error', 'ok / no_data'):
+            changed = copy.deepcopy(originals)
+            changed[0]['expected_status'] = status
+            with path.open('w', newline='') as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(changed[0]))
+                writer.writeheader()
+                writer.writerows(changed)
+            _, adapted, _ = ev._suites(path)
+            self.assertEqual(adapted['week8:P01']['expected_status'], status)

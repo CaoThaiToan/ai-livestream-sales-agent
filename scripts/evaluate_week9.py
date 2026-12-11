@@ -24,7 +24,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.prepare_week78_acceptance import load_cases
 from scripts.week9_records import digest, identity, summarize, compare_runs
-from scripts.week9_case_suites import WEEK8_HEADER, csv_rows, optional_suites, content_keys
+from scripts.week9_case_suites import WEEK8_HEADER, csv_rows, validate_week8_statuses, optional_suites, content_keys
 
 VERSION = 'week9-evaluator-v1'
 SUITE_DIR = ROOT / 'tests/week9'
@@ -47,6 +47,7 @@ def _suites(cases_path):
     csv_rows(raw, WEEK8_HEADER)
     products = json.loads((ROOT / 'data/products.json').read_bytes())
     rows = load_cases(raw, {p['id'] for p in products})
+    validate_week8_statuses(rows)
     snapshots = {'suites/week8.csv': raw}
     suites = {'week8': dict(path=str(cases_path.resolve()), sha256=digest(raw), availability='loaded',
                            case_count=30, content_count=21, behavior_count=9)}

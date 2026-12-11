@@ -11,6 +11,13 @@ from pathlib import Path
 from scripts.week9_records import digest, identity
 
 WEEK8_HEADER = 'case_id,group,question_or_action,expected_status,expected_product_ids,expected_facts,evidence,is_critical'
+AGENT_STATUSES = {'ok', 'no_data', 'need_clarification', 'error'}
+WEEK8_OPERATION_STATUSES = {
+    'F01': 'accepted -> duplicate', 'F02': 'accepted x2',
+    'F03': 'accepted x5 -> completed FIFO', 'F04': 'accepted xL -> rejected/full ở L+1',
+    'F05': 'cancelled', 'E01': 'error', 'E02': 'tts_error / tts_no_audio',
+    'E03': 'session_disconnected / failed', 'E04': 'stopped -> recovered',
+}
 KNOWLEDGE_HEADER = 'case_id,question,expected_status,expected_product_ids,required_facts,required_evidence_ids,required_relation_or_rule,forbidden_claims,source_version,notes'
 LIVE_HEADER = 'case_id,group,input_mode,platform,operation_or_input,expected_canonical,expected_outcome,notes'
 PACK_HEADERS = {
@@ -43,6 +50,15 @@ def csv_rows(raw, header):
         return rows
     except (UnicodeError, csv.Error) as exc:
         raise ValueError('invalid CSV encoding or syntax') from exc
+
+
+def validate_week8_statuses(rows):
+    """Validate loaded Week8 golds without normalizing authored composites."""
+    for row in rows:
+        operation = WEEK8_OPERATION_STATUSES.get(row['case_id'])
+        allowed = {operation} if operation is not None else AGENT_STATUSES | {'ok / no_data'}
+        if row['expected_status'] not in allowed:
+            raise ValueError(row['case_id'] + ': invalid Week8 expected_status')
 
 
 def _unique(rows, key):
@@ -128,7 +144,7 @@ def optional_suites(directory, pack_directory):
             case = dict(row, original_row=dict(row), case_hash=identity(row))
             if suite == 'knowledge':
                 role = 'content' if number <= 10 else 'technical'
-                statuses = {'ok', 'no_data', 'need_clarification', 'error'} if role == 'content' else {'technical_validation'}
+                statuses = AGENT_STATUSES if role == 'content' else {'technical_validation'}
                 if row['expected_status'] not in statuses or row['source_version'] != provenance['pack_id']:
                     raise ValueError('invalid knowledge status or source_version')
                 if role == 'content' and len(row['question']) > 500:

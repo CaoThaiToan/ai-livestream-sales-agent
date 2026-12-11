@@ -186,6 +186,8 @@ def compare_runs(bm, br, cm, cr):
     before, after = latest(bm, br), latest(cm, cr)
     pairs = []
     cohort = set(bm['cases']) | set(cm['cases'])
+    content_cohort = {key for manifest in (bm, cm) for key, case in manifest['cases'].items()
+                      if case['role'] == 'content'}
     for key in sorted(cohort):
         b, c = before.get(key), after.get(key)
         reasons = list(mismatch)
@@ -197,6 +199,9 @@ def compare_runs(bm, br, cm, cr):
                     baseline_attempt_id=b.get('attempt_id') if b else None, candidate_attempt_id=c.get('attempt_id') if c else None,
                     baseline_observation=b, candidate_observation=c)
         for dim in (*DIMENSIONS, 'audio'):
+            if dim == 'content' and key not in content_cohort:
+                pair[dim] = None
+                continue
             bv = b.get('audio_result') if dim == 'audio' and b else _graded(b, dim) if b else None
             cv = c.get('audio_result') if dim == 'audio' and c else _graded(c, dim) if c else None
             if dim == 'audio':
@@ -205,7 +210,7 @@ def compare_runs(bm, br, cm, cr):
             pair[dim] = ('incomplete' if reasons or bv not in {'pass', 'fail'} or cv not in {'pass', 'fail'} else
                          'improved' if (bv, cv) == ('fail', 'pass') else 'regressed' if (bv, cv) == ('pass', 'fail') else 'unchanged_' + bv)
         pairs.append(pair)
-    counts = {d: dict(Counter(p[d] for p in pairs)) for d in (*DIMENSIONS, 'audio')}
+    counts = {d: dict(Counter(p[d] for p in pairs if p[d] is not None)) for d in (*DIMENSIONS, 'audio')}
     coverage = dict(n_planned=len(cohort),
                     baseline=dict(n_planned=len(bm['cases']), n_attempted=len(before),
                                   n_unattempted=len(bm['cases'])-len(before)),

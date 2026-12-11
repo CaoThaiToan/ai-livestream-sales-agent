@@ -253,7 +253,10 @@ class EvaluationTests(unittest.TestCase):
             if case != 'week8:P01':
                 self.assertEqual(pair['comparability'], 'unmatched')
                 self.assertIn('missing_attempt', pair['reasons'])
-                self.assertEqual(pair['content'], 'incomplete')
+                if manifest['cases'][case]['role'] == 'content':
+                    self.assertEqual(pair['content'], 'incomplete')
+                else:
+                    self.assertIsNone(pair['content'])
                 self.assertIsNone(pair['baseline_attempt_id'])
                 self.assertIsNone(pair['candidate_attempt_id'])
         self.assertEqual(compared['coverage']['n_planned'], 30)
@@ -261,7 +264,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(compared['coverage']['candidate'], dict(n_planned=30, n_attempted=1, n_unattempted=29))
         self.assertEqual(compared['coverage']['n_both_attempted'], 1)
         self.assertEqual(compared['coverage']['n_missing_attempt'], 29)
-        self.assertEqual(compared['coverage']['incomplete']['content'], 29)
+        self.assertEqual(compared['coverage']['incomplete']['content'], 20)
 
     def test_comparison_of_unrun_runs_exposes_all_cases_as_incomplete(self):
         ev = self.api()
@@ -272,8 +275,9 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(compared['coverage']['n_both_attempted'], 0)
         self.assertEqual(compared['coverage']['n_missing_attempt'], 30)
         for dimension in ('content', 'flow', 'retrieval', 'audio'):
-            self.assertEqual(compared['counts'][dimension], {'incomplete': 30})
-            self.assertEqual(compared['coverage']['incomplete'][dimension], 30)
+            expected = 21 if dimension == 'content' else 30
+            self.assertEqual(compared['counts'][dimension], {'incomplete': expected})
+            self.assertEqual(compared['coverage']['incomplete'][dimension], expected)
 
     def test_graph_artifact_snapshot_excludes_unrelated_files_and_symlink_neighbors(self):
         ev = self.api()
