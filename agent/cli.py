@@ -154,7 +154,7 @@ def main():
                 response = mock_answer_question(args.session_id, user_q)
             except Exception as e:
                 response = {
-                    "answer": "Dạ kết nối của hệ thống đang bảo trì, bạn thử lại sau nhé!",
+                    "answer": "Dạ, em chưa kiểm tra được thông tin này. Bạn thử lại giúp em nhé.",
                     "product_ids": [],
                     "status": "error"
                 }

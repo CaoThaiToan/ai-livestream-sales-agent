@@ -1,3 +1,5 @@
+**[KOL Studio · Đồ án chuyên ngành · Hướng dẫn cài đặt và kiểm thử tuần 10](README_DACN.md)**
+
 <p align="center">
     <img src="./assets/LiveTalking-logo.png" align="middle" width="600"/>
 </p>

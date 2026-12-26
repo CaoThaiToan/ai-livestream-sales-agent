@@ -1,4 +1,42 @@
-# Tuần 9 — vận hành nguồn TikTok và dispatcher
+# Tuần 9 — vận hành KOL Studio và nguồn TikTok
+
+## Mở phòng trên máy của Toản
+
+1. Nhấp đúp **KOL Studio** trên Desktop hoặc tìm ứng dụng trong trình đơn Ubuntu. Studio mở máy chủ trên máy này rồi mở một cửa sổ Chrome riêng. Không cần Terminal, mã phiên hay mật khẩu API bình luận.
+2. Nếu thiếu khóa, điền vào hộp thoại trên máy. Studio đọc `GEMINI_API_KEY` và `VIETTEL_TTS_TOKEN` từ môi trường hoặc tệp `.env` ở gốc dự án. Hộp thoại chỉ hỏi phần còn thiếu và không lưu các giá trị đã nhập.
+3. Để thử **không cần TikTok**, để trống tên kênh, bấm **Bắt đầu phiên** rồi gửi bình luận mô phỏng, chẳng hạn “Xin chào shop” hoặc “M220 giá bao nhiêu?”. Lượt thử trong ứng dụng vẫn dùng dịch vụ AI và giọng nói đã cấu hình.
+4. Để nhận bình luận, nhập `@tài_khoản` hoặc đường dẫn dạng `https://www.tiktok.com/@tài_khoản/live` rồi bấm **Kết nối**. Studio không tự ngắt theo thời lượng. Đồng hồ cạnh tên kênh tính từ lúc kết nối TikTok thành công, dừng khi ngắt và tính lại từ 00:00:00 khi kết nối lại. Nếu chưa mở phiên, Studio sẽ mở và quản lý mã phiên tự động. Đợi **Đã kết nối**. Chỉ báo **Đang nhận LIVE** cho biết Studio đang nhận bình luận từ một phòng TikTok đã phát. Studio chưa phát hình và tiếng lên TikTok.
+5. Theo dõi câu hỏi, câu trả lời, cử chỉ và hàng chờ trong cùng cửa sổ. Nút bong bóng trên video bật hoặc ẩn câu hỏi. Hai nút bên cạnh điều khiển âm thanh và toàn màn hình. Cửa sổ hẹp có các thẻ **Bình luận**, **Hàng chờ** và **Thống kê**. Trong hàng chờ có thể tạm ngừng nhận, tạm ngừng xử lý sau lượt đang nói, hủy lượt chờ hoặc dừng nói.
+6. **Ngắt kết nối** dừng thu TikTok và giữ phiên avatar cùng các lượt đã nhận. **Kết thúc phiên** đóng cả kết nối TikTok và avatar. Đóng cửa sổ mở từ biểu tượng để dừng máy chủ. Có thể bắt đầu lại với mã phiên mới.
+
+Nếu cổng 8010 đang bận, đóng máy chủ cũ trước khi mở ứng dụng. Cách mở dự phòng trên máy này là chạy `~/chay-kol-tuan9 studio` trong một Terminal, giữ cửa sổ đó suốt phiên rồi nhấn Ctrl+C để dừng. Để tạo biểu tượng ứng dụng theo đường dẫn hiện tại, chạy `python -m scripts.install_studio_shortcut` từ môi trường máy chủ.
+
+Nếu Studio đang mở khi cập nhật V11, hãy kết thúc phiên và mở lại ứng dụng để nạp video mới.
+
+[Thử tư thế cầm bìa, 13 cử chỉ tay và 12 chuyển động đầu](week9_gestures_vi.md) · [Xem từng cử chỉ có nhãn](../.week9-build/kol-gestures-v11-actions.mp4) · [Nghe sáu câu thử](../.week9-build/kol-studio-v11.mp4).
+
+## Chọn MC và giọng nói trước phiên
+
+1. Bấm **MC & giọng nói** phía trên TikTok LIVE. Minh Anh là MC mặc định, có 13 cử chỉ tay và 12 chuyển động đầu V11. Thu Hà và Hoàng Nam dùng video chân dung AI ngắn phát lặp, có đồng bộ khẩu hình.
+2. Chọn ảnh MC trước, sau đó chọn một trong sáu giọng và tốc độ từ 0,8× đến 1,2×. Mỗi lần đổi MC, Studio gợi ý lại giọng cho MC đó. Bạn có thể ghép bất kỳ giọng nào với từng MC.
+3. Nhập tối đa 180 ký tự rồi bấm **Nghe thử**. Thao tác này gửi câu vừa nhập tới Viettel và dùng hạn mức của tài khoản. Bấm **Dừng** để ngừng phát.
+4. Muốn dùng lại nhiều tổ hợp, đặt tên riêng cho từng cấu hình trước khi bấm **Áp dụng**. Lựa chọn gần nhất và các cấu hình được lưu trên trình duyệt của máy này. **Mặc định** rồi **Áp dụng** đưa MC về Minh Anh, giọng Lê Yến, tốc độ 1×.
+5. Bấm **Bắt đầu phiên**. Muốn đổi MC hoặc giọng, chọn **Kết thúc phiên** trước. Tất cả MC dùng chung dữ liệu sản phẩm và chính sách cửa hàng.
+
+### Khi Viettel gặp lỗi
+
+Tùy chọn dự phòng trong **MC & giọng nói** được bật mặc định cho cả nghe thử và trả lời bình luận. Nếu Viettel gặp lỗi hoặc không trả âm thanh trong khoảng 8 giây, Studio gửi câu cần đọc tới Microsoft Edge. Nếu Edge cũng lỗi hoặc quá 7 giây, Studio dùng eSpeak NG trên máy. Giọng ngoại tuyến có thể nghe kém tự nhiên hơn. Lượt tiếp theo sẽ thử lại Viettel. Bỏ chọn dự phòng rồi bấm **Áp dụng** để chỉ dùng Viettel.
+
+Trong danh sách bình luận, **Viettel HTTP 500** cho biết yêu cầu tổng hợp giọng gặp lỗi phía dịch vụ. Mã này chưa đủ để kết luận tài khoản hết hạn mức. Xem nhãn **Dự phòng Edge** hoặc **Giọng máy ngoại tuyến** và trạng thái **Đã phát xong** để biết kết quả. Trên máy mới, cần cài gói Ubuntu `espeak-ng` để dùng giọng ngoại tuyến.
+
+## Phân biệt lỗi trong Studio
+
+- **Không tạo được câu trả lời** cho biết bình luận đã tới Studio. Kiểm tra dữ liệu và dịch vụ AI. **Không phát được giọng** cho biết đã có câu trả lời nhưng bước giọng nói gặp lỗi. Kiểm tra Viettel. **Quá hạn phát âm thanh** nghĩa là Studio chưa nhận được tín hiệu kết thúc đúng hạn.
+- Studio tự trả lời các lời chào đơn giản như “Xin chào shop”, câu “ok rồi shop”, một số câu giới thiệu, hỏi danh mục, tư vấn chung và lời báo đã mua. Câu chào kèm yêu cầu như “Chào shop, M220 giá bao nhiêu?” vẫn được xử lý theo sản phẩm. Các câu khác có thể cần Gemini. Mọi lượt có tiếng vẫn cần dịch vụ tạo giọng.
+- Studio đặt thời gian chờ 6 giây cho mỗi lần gọi AI, có thể thử lại một lần khi máy chủ lỗi nhanh hoặc phản hồi sai định dạng. Khi dịch vụ tạm gián đoạn, Studio có thể hỏi rõ nhu cầu hoặc trả lời từ danh mục đã xác minh cho câu hỏi giá hoặc tồn kho của đúng một mã. Trạng thái lỗi dịch vụ vẫn được ghi trong nhật ký riêng. Studio không dùng dữ liệu bị lỗi để khẳng định thông tin sản phẩm.
+- Dòng trạng thái TikTok chỉ mô tả bộ thu bình luận. Trước khi vào phòng và trước bình luận đầu tiên, Studio tự thử lại một lần sau 2 giây nếu gặp lỗi mạng hoặc hết thời gian chờ. Nếu kênh chưa LIVE, hãy chờ. Khi sai tên kênh, sửa lại tên rồi chọn **Kết nối lại**. Nếu mất kết nối giữa phiên, kiểm tra đúng phòng trước khi kết nối lại.
+
+## Chạy bộ thu riêng để kiểm tra kỹ thuật
 
 Phạm vi: sidecar `scripts/run_tiktok_collector.py` gửi bình luận TikTok thật
 đến **SID avatar đã có** qua `/api/comments`. Không tạo avatar, không broadcast
@@ -41,7 +79,30 @@ Internet/public/link-local/metadata IP. Không nhận DNS LAN tùy ý, userinfo,
 query/fragment (kể cả rỗng), prefix path, scope ID, backslash, whitespace.
 HTTPS vẫn kiểm certificate. Client tắt proxy environment và mọi redirect.
 
-`duration` >0 và ≤3600 giây, mặc định 600. Chạy foreground; Ctrl-C dừng intake,
+`--duration 600` cho phép chạy tối đa **10 phút**, tính cả thời gian kết nối.
+Dùng `--duration unlimited` để chạy không hẹn giờ như trong Studio. Nếu cần hẹn giờ, thay bằng `--duration 1800` (30 phút) hoặc `--duration 3600` (1 giờ,
+mức tối đa). Khi hết giờ, bộ thu tự dừng với `stop_reason=duration`. Avatar có thể
+vẫn chạy. Muốn tiếp tục, chạy lại lệnh với thư mục mới và SID đang hoạt động.
+
+Terminal báo khi kết nối và in thời gian còn lại cùng các bộ đếm mỗi 30 giây
+qua `stderr`. `stdout` trả JSON cuối phiên. Trong lần đầu dùng bản mới, khởi động
+lại backend và bộ thu, tải lại `/comments.html` bằng Ctrl+Shift+R rồi kết nối
+SID mới. Có hai nhóm số liệu cập nhật khoảng 2 giây một lần khi trang đang mở.
+
+- **Bộ thu TikTok** đếm những sự kiện bình luận bộ thu thực sự nhận trong lần chạy
+  hiện tại. **Không gửi** gồm câu cũ, trùng ID, quá hạn, vượt dung lượng và các
+  lượt dừng trước khi gửi. **Chưa rõ kết quả** cần đối chiếu với máy chủ.
+  Sau hơn 10 giây thiếu cập nhật, trang báo mất tín hiệu. Xem terminal nếu chưa
+  kết nối được, vì bộ thu bắt đầu báo trạng thái sau khi vào phòng thành công.
+- **Phiên avatar** tính theo SID, gồm cả nguồn TikTok và mô phỏng. **Đã nhận**
+  bằng số lượt vào hàng đợi cộng số đã gộp và đã lọc. **Đã xử lý** tăng khi
+  máy chủ báo kết thúc âm thanh. Cần nghe trên WebRTC để xác nhận người xem
+  nghe được. Danh sách gần đây chỉ hiện 20 lượt, tổng số vẫn được giữ theo SID.
+
+Ví dụ, với một SID mới chỉ dùng TikTok, 15 câu đến bộ thu và một câu cũ bị
+bỏ qua thì máy chủ có thể nhận 14. Nếu gộp 1 và lọc 2 sẽ còn 11 lượt cần trả lời.
+
+Chạy foreground. Ctrl-C dừng intake,
 không drain backlog. Cleanup provider có deadline riêng 2 giây. JSON cuối là
 status với counters, tối đa 20 kết quả gần nhất, buffered/in-flight, stop reason,
 cleanup/evidence flags. Mã thoát 0 chỉ là kết thúc hữu hạn sạch, 1 là dừng cần
@@ -62,8 +123,8 @@ không phải SLA đo được. Giá trị policy/arm time/normalization version
 Quan sát thật trước đó trả 6 comment lịch sử trong 9 capture; reconnect trả lại
 đúng 6 ID cũ. Vì vậy SDK flag không đủ làm freshness gate. Disconnect/reconnect,
 room khác, SID mất đều dừng run và ghi backlog `not_sent`. Chọn room/SID mới:
-dừng, mở run/directory mới; không có auto reconnect, auto avatar, replay hay
-retry. `IdentityRegistry` tối đa 2000 identity/run, không evict; duplicate không
+dừng và mở lượt chạy trong thư mục mới. Bộ thu không tự nối lại phòng hay phát
+lại dữ liệu từ lần chạy trước. `IdentityRegistry` tối đa 2000 identity/run, không evict; duplicate không
 POST lại, conflict không POST và quarantine cả bản gốc còn pending. Bản đã
 in-flight không thể thu hồi; dùng evidence/status để đối chiếu.
 
@@ -72,14 +133,40 @@ sao chép câu thật vào ô simulated rồi dùng kết quả đó làm bằng
 
 ## Certainty và hàng đợi
 
-Buffer local tối đa 50, **bao gồm in-flight**; `admitted` chỉ là buffered. Mỗi
-attempt đúng một POST sáu chuỗi, tối đa 8192 UTF-8 bytes, không truncate text/IDs.
-Deadline toàn attempt 10 giây bao gồm connect/header/body/close. Response tối đa
-64KiB, JSON/schema/framing chặt. Chỉ 202 accepted và 200 duplicate đúng envelope
-mới là queue acknowledgement; duplicate có thể là record failed/cancelled cũ.
-Cả hai không chứng minh Gemini/graph/TTS/audio đã thành công.
+Một SID có **1 lượt đang xử lý và tối đa 10 lượt chờ**. Khi máy chủ trả HTTP
+429 kèm trạng thái `full` hợp lệ, bộ thu chờ 1 giây, 2 giây rồi mỗi 4 giây để
+thử lại với nguyên ID và nội dung. Khi còn chỗ, bộ thu tự tiếp tục. Nếu đã bấm
+**Tạm ngừng xử lý**, bấm **Tiếp tục xử lý** để hàng đợi chạy. Nếu bình luận
+quá `--max-age` trước lần gửi tiếp theo, bộ thu ghi `not_sent/stale` và chuyển
+sang câu tiếp theo. Bộ đếm `queue_full` đếm số lần bị báo đầy, một câu có thể
+gặp nhiều lần. Hết giờ chạy vẫn dừng bình thường.
 
-429 full / 409 paused,busy,unsupported: rejection và dừng, backlog `not_sent`.
+Bộ đệm của bộ thu có **50 chỗ**, tính cả lượt đang gửi. Khi tắc nghẽn, lượt đang
+chờ thử lại giữ vị trí đầu. Các câu sau được xếp theo nhu cầu mua hàng. Nếu hết
+chỗ, câu mới có ưu tiên cao hơn có thể thay câu gần nhất ở mức thấp nhất chưa
+gửi (`displaced_by_priority`). Nếu không có câu nào ưu tiên thấp hơn, câu mới
+được ghi `buffer_full`. Cả hai trường hợp đều tính vào **Không gửi**.
+
+Các quy tắc dưới đây dành cho bình luận **TikTok**. Gửi tay và replay vẫn
+dùng quy trình kiểm thử cũ.
+
+1. Ưu tiên yêu cầu mua hoặc chốt đơn, tiếp đến là hỏi giá hoặc tồn kho, rồi mới
+   đến các câu thường. Giữ thứ tự trong cùng mức. Mỗi câu trong hàng đợi máy chủ
+   bị vượt tối đa 5 lần. Câu đang phát được nói hết.
+2. Trong 15 giây kể từ lúc máy chủ nhận câu đầu, các câu hỏi đơn giản cùng sản
+   phẩm và cùng ý có thể dùng chung một lượt đang chờ hoặc đang xử lý. Ví dụ
+   “Giá M220?” và “SP001 giá bao nhiêu?” dùng chung câu trả lời. Hỏi còn hàng,
+   hỏi kèm điều kiện hoặc chốt đơn được xử lý riêng. Tra `grouped_into` để tìm
+   mã lượt chính và kiểm tra kết quả thực tế của lượt đó.
+3. Lọc câu chỉ có biểu tượng, đường dẫn đơn lẻ, quảng cáo tăng tương tác và một
+   số mẫu rõ ràng ngoài chủ đề. Xem `skip_reason` trên lượt bị lọc. Bộ lọc dùng
+   quy tắc tiếng Việt nên câu mơ hồ vẫn có thể qua bước tư vấn.
+
+Mỗi lần gửi dùng một POST sáu chuỗi, tối đa 8192 byte UTF-8, thời hạn 10 giây,
+phản hồi tối đa 64 KiB. HTTP 202 `accepted` xác nhận xếp hàng. HTTP 200 có thể
+là `duplicate`, `grouped` hoặc `filtered`. Ba trạng thái này không tạo lượt nói mới.
+HTTP 409 (tạm ngừng nhận, avatar bận, phương thức không hỗ trợ) và 503 (máy chủ
+chưa sẵn sàng, lỗi dọn âm thanh) dừng bộ thu. Các lượt chưa gửi ghi `not_sent`.
 401/403/404 dừng kể cả body hỏng; body hỏng vẫn `unknown_delivery`. HTTP chưa
 nhận diện, redirect, timeout, body quá lớn/sai schema/cụt hoặc server nhận rồi
 mất response đều `unknown_delivery`, không tự retry. Các rejection hợp lệ khác
@@ -89,11 +176,29 @@ Muốn đối chiếu: lấy validated request_id từ terminal; dùng API statu
 với SID và token. Request-not-found có thể do pruning, không chứng minh chưa
 nhận. Nếu người vận hành quyết định retry, giữ nguyên **toàn bộ canonical sáu
 field và native identity** trong capture/intent, tạo attempt evidence riêng và
-đối chiếu trước khi POST có chủ đích. CLI không có nút retry hay tự phục hồi;
-không gửi lại cả directory/backlog. `PostTransport.submit_once` là primitive
-một lần cho tooling operator, không có retry ngầm.
+đối chiếu trước khi POST có chủ đích. Bộ thu chỉ tự thử lại khi xác nhận hàng
+đợi đầy. Mỗi lần thử có `attempt_id` riêng. Các lần bị từ chối trước khi thử lại
+có dòng `attempt_rejected`. Xem `terminal` để biết kết quả cuối của từng bình luận.
+
+## Thử nhanh trên phòng TikTok của nhóm
+
+1. Dùng SID mới, đợi **Bộ thu TikTok** báo **Đã kết nối** và hàng chờ trống.
+   Nhấn **Tạm ngừng xử lý**, giữ chế độ nhận bình luận mở.
+2. Từ ứng dụng TikTok, gửi lần lượt “Bảo hành bao lâu?”, “M220 giá bao nhiêu?”,
+   “Giá SP001?”, “M220 còn hàng không?”, “Chốt M220”, “Tỷ số bóng đá hôm nay?”.
+   Gửi hai câu hỏi giá cách nhau dưới 15 giây. Đợi từng câu xuất hiện trên bảng.
+3. Nếu bộ thu nhận đủ cả sáu câu và không có bình luận khác, phiên avatar sẽ có
+   **6 đã nhận, 1 đã gộp, 1 đã lọc và 4 đang chờ**. Hai câu hỏi giá có mã riêng
+   và cùng trỏ đến một lượt phát. Thứ tự trả lời dự kiến là chốt đơn, giá, còn
+   hàng, bảo hành. Nhấn **Tiếp tục xử lý** và nghe từng lượt qua WebRTC.
+4. Để thử khi đầy, đợi hết lượt, tạm ngừng xử lý rồi gửi 11 câu khác ý, thuộc
+   danh mục của shop. Khi thấy **10/10** và **Chờ gửi 1**, bấm **Tiếp tục xử lý**
+   ngay để câu thứ 11 còn hạn. Kiểm tra bộ thu tự gửi tiếp khi có chỗ, bộ đệm về
+   0 và mỗi mã chỉ tạo một lượt. Nếu bộ thu hết giờ, chạy lại trong thư mục mới.
 
 ## Evidence và lỗi đĩa
+
+Chế độ Studio không đặt thời lượng dùng JSONL gọn, vẫn tối đa 5 tệp 10 MiB và 20.000 mã mỗi kết nối. Khi đạt giới hạn, bộ thu dừng để bảo toàn bằng chứng. Kiểm tra dung lượng rồi nhấn **Kết nối lại**. Quy cách dòng cố định bên dưới áp dụng cho lượt nghiệm thu có thời lượng.
 
 `evidence-001.jsonl`…`005`: append-only, tối đa 5 ×10MiB/run. Mỗi dòng chiếm slot
 16KiB, JSON được padding whitespace; dung lượng hữu ích nhỏ hơn 50MiB. Slot cố
@@ -300,5 +405,5 @@ chuyển nghiệm thu này sang graph reviewed `4fd24de8…`.
 3. Sau đổi graph, server phải load đúng `data/week9`/artifact/version/hai source pins. Dùng cấu hình model/base URL/key hợp lệ đã có. WebRTC/SID mới, private directory mới.
 4. Chạy lượt thật mới: native TikTok → canonical → attempt/request → graph receipt đúng `4fd24de8…` → Gemini → Viettel `hn-leyen` → `wav2lip256_avatar1`; đối chiếu và nghe đủ **cùng request**. Giữ failed/unknown, không replay backlog hay đổi ID để thử lại. Đối chiếu native ≥5 câu có người phối hợp cho graph mới.
 5. Chấm riêng 21 core + 10 K9 content, flow/technical/live/audio/retrieval. Không gửi operation prose vào paid path. Retest output mới, suite identity và prior attempt rõ ràng. Pure retrieval/fake-provider tests không phải measured service/human pass.
-6. Quỳnh thử runbook phiên mới; kiểm stop/cancel/disconnect/stale pins/controlled recovery và nghe thật ở môi trường vận hành. Ctrl-C intake không drain backlog; SID/room khác cần run mới. Chỉ intentional restart, không auto retry.
+6. Quỳnh thử hướng dẫn phiên mới, kiểm tra dừng, hủy, mất kết nối, sai phiên bản graph và nghe thật. Ctrl+C dừng bộ thu. Đổi SID hoặc phòng cần chạy lại. Khi hàng đợi đầy, kiểm tra bộ thu tự tiếp tục ngay khi có chỗ và bình luận còn hạn.
 7. Trên candidate cuối, ghi hai soak 20–30 phút, 12 timing samples (3 câu ×4 lượt, warm-up/mạng tách), audible rollback và hai demo 5–7 phút có tiếng, lượt 2 sau restart. Xác nhận Dec7 được giữ như user attestation; số đo/video hiện chưa có, graph mới chưa có lượt đo/nghe. Không suy p95/SLA từ 12 mẫu. Ghi manifest, giới hạn và quyết định reviewer/human thực tế trước final freeze; không merge main hay tuyên bố Facebook.

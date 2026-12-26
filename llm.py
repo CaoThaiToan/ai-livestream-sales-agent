@@ -71,6 +71,10 @@ def llm_response(message, avatar_session: 'BaseAvatar', datainfo: dict = None):
             report_error('agent error' if status == 'error' else 'empty agent answer', error_callback)
             return
         if answer:
+            if getattr(avatar_session, 'gestures', None) is not None:
+                from avatars.gestures import select_gesture
+                choose = getattr(avatar_session.gestures, 'select', select_gesture)
+                datainfo = dict(datainfo, _gesture=choose(message, answer, status))
             avatar_session.put_msg_txt(answer, datainfo)
         else:
             report_error('empty agent answer', manual_error_callback)

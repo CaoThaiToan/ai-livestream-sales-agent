@@ -339,7 +339,9 @@ class CommentControlTests(unittest.TestCase):
         self.assertEqual(snapshot["cleanup_error"], "audio cleanup failed")
         self.assertEqual(snapshot["waiting"], [])
         self.assertNotIn("sensitive raw provider detail", repr(snapshot))
-        self.assertEqual(self.manager.submit(payload("after-failure"))["status"], "full")
+        blocked = self.manager.submit(payload("after-failure"))
+        self.assertEqual(blocked["status"], "full")
+        self.assertFalse(blocked.get("retryable", True))
         release_processor.set()
         deadline = time.monotonic() + 1
         while time.monotonic() < deadline and not late_callback_results:

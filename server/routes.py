@@ -5,12 +5,15 @@
 import json
 import asyncio
 import ipaddress
+import os
+from server import studio_hosts
 import secrets
 from aiohttp import web
 
 from utils.logger import logger
 from utils.request_timing import log_timing, new_timing
 from server.comment_events import normalize_fixture_event
+from server.collector_status import read_status, record_status
 from server.speech_ownership import speech_ownership
 
 
@@ -60,9 +63,29 @@ def _comment_error(status, message, queue_status=None):
     return web.json_response(body, status=status)
 
 
-def _comment_access_error(request):
-    """New comment endpoints are loopback-only unless a shared token is set."""
+def studio_access_error(request):
+    """Accept browser requests only from this local Studio instance."""
+    expected = request.app.get('studio_origin')
+    if not expected:
+        return _comment_error(403, 'studio_disabled')
+    origin = request.headers.get('Origin')
+    if (request.remote != '127.0.0.1'
+            or f'{request.scheme}://{request.host}' != expected
+            or request.headers.get('X-KOL-Studio') != '1'
+            or request.headers.get('Sec-Fetch-Site') != 'same-origin'
+            or ((request.method == 'POST' or origin is not None) and origin != expected)):
+        return _comment_error(403, 'studio_access_denied')
+    return None
+
+
+def _comment_access_error(request, *, allow_studio=True):
+    """A Studio browser never receives the worker's bearer token."""
     token = request.app.get("comment_api_token", "")
+    if request.app.get('studio_origin'):
+        if allow_studio and 'Authorization' not in request.headers:
+            return studio_access_error(request)
+        if not token:
+            return _comment_error(401, "comment API authentication required")
     if token:
         supplied = request.headers.get("Authorization", "")
         if not secrets.compare_digest(supplied.encode("utf-8"), ("Bearer " + token).encode("utf-8")):
@@ -200,10 +223,15 @@ async def api_comment(request):
         if speaking is not None and speaking():
             return _comment_error(409, "avatar is speaking outside comment queue", "busy")
     result = manager.submit(normalized)
+    _wake_studio(avatar_session)
     status = result["status"]
+    if status == "full" and result.get("retryable") is False:
+        return _comment_error(503, "comment queue unavailable", "unavailable")
     http_status = {
         "accepted": 202,
         "duplicate": 200,
+        "filtered": 200,
+        "grouped": 200,
         "full": 429,
         "invalid": 400,
         "paused": 409,
@@ -216,6 +244,9 @@ async def api_comment(request):
     if record:
         data["comment_id"] = record["comment_id"]
         data["record_status"] = record["status"]
+        for field in ("grouped_into", "skip_reason"):
+            if field in record:
+                data[field] = record[field]
     if "error" in result:
         data["error"] = result["error"]
     return web.json_response(
@@ -244,15 +275,165 @@ async def api_comment_status(request):
     data = {"request_id": request_id, "comment_id": record["comment_id"], "status": record["status"]}
     if "error" in record:
         data["error"] = record["error"]
-    for field in ("answer", "product_ids", "agent_status"):
+    for field in ("answer", "product_ids", "agent_status", "grouped_into", "skip_reason", "group_size", "priority"):
         if field in record:
             data[field] = record[field]
     return web.json_response({"code": 0, "msg": "ok", "data": data})
 
 
+async def _collector_payload(request, limit=2048):
+    """Bound both chunked and fixed-length collector messages."""
+    raw = bytearray()
+    try:
+        async for chunk in request.content.iter_chunked(1024):
+            raw.extend(chunk)
+            if len(raw) > limit:
+                return _comment_error(413, 'collector payload too large')
+        payload = json.loads(raw)
+    except (ValueError, UnicodeError, ConnectionError, RecursionError):
+        return _comment_error(400, 'invalid collector payload')
+    sid = payload.get('sessionid') if isinstance(payload, dict) else None
+    if not isinstance(sid, str) or not 1 <= len(sid) <= 128 or sid != sid.strip():
+        return _comment_error(400, 'invalid_sessionid')
+    return payload
+
+
+async def api_collector_status(request):
+    """Receive only bounded counts and health for the running collector."""
+    access_error = _comment_access_error(request, allow_studio=False)
+    if access_error is not None:
+        return access_error
+    payload = await _collector_payload(request)
+    if isinstance(payload, web.Response):
+        return payload
+    avatar = get_session(request, payload['sessionid'])
+    if avatar is None:
+        return _comment_error(404, 'session not found')
+    if not record_status(avatar, payload):
+        return _comment_error(400, 'invalid or outdated collector status')
+    _wake_studio(avatar)
+    return web.Response(status=204)
+
+
+async def api_studio_config(request):
+    enabled = bool(request.app.get('studio_origin'))
+    if enabled:
+        access_error = studio_access_error(request)
+        if access_error is not None:
+            return access_error
+    return json_ok({'enabled': enabled})
+
+
+async def api_studio_hosts(request):
+    denied = studio_access_error(request)
+    if denied is not None:
+        return denied
+    return json_ok(studio_hosts.catalog(request.app['opt']))
+
+
+async def api_voice_sample(request):
+    denied = studio_access_error(request)
+    if denied is not None:
+        return denied
+    if request.content_length is None or request.content_length > 2048:
+        return _comment_error(413, 'sample_too_large')
+    try:
+        data = await request.json()
+        voice, speed = studio_hosts.voice_settings(data)
+        fallback = studio_hosts.fallback_enabled(data)
+        text = data.get('text')
+        if not isinstance(text, str) or not 1 <= len(text.strip()) <= 180:
+            raise ValueError
+    except (ValueError, UnicodeError):
+        return _comment_error(400, 'invalid_sample')
+    from tts.viettel import studio_voice, ViettelTTSError
+    headers = {'Cache-Control': 'no-store'}
+
+    def report(code, backup):
+        headers['X-Studio-Viettel'] = code
+        if backup:
+            headers['X-Studio-Voice'] = backup
+
+    try:
+        audio = await asyncio.to_thread(studio_voice, text.strip(), os.getenv('VIETTEL_TTS_TOKEN', '').strip(),
+                                        voice, speed=speed, fallback=fallback, notify=report)
+    except ViettelTTSError:
+        response = _comment_error(502, 'sample_unavailable')
+        response.headers.update(headers)
+        return response
+    return web.Response(body=audio, content_type='audio/wav', headers=headers)
+
+
+async def api_studio_preview(request):
+    access_error = studio_access_error(request)
+    if access_error is not None:
+        return access_error
+    avatar_id = request.app['opt'].avatar_id
+    if 'host' in request.query:
+        avatar_id = request.query['host']
+        if avatar_id not in [h['id'] for h in studio_hosts.catalog(request.app['opt'])['hosts']]:
+            return _comment_error(404, 'preview_unavailable')
+    if avatar_id in studio_hosts.SAMPLE_IDS:
+        preview = studio_hosts.SAMPLES / f'{avatar_id}.jpg'
+    else:
+        preview = studio_hosts.AVATARS / avatar_id / 'full_imgs' / '00000000.png'
+    if not preview.is_file():
+        return _comment_error(404, 'preview_unavailable')
+    return web.FileResponse(preview)
+
+
+async def api_studio_collector(request):
+    """Start one collector for an active WebRTC session or stop its worker."""
+    access_error = studio_access_error(request)
+    if access_error is not None:
+        return access_error
+    # Leave room for the share URL (up to 4096 characters) and its envelope.
+    payload = await _collector_payload(request, limit=8192)
+    if isinstance(payload, web.Response):
+        return payload
+    sid, action = payload['sessionid'], payload.get('action')
+    if action not in ('start', 'stop'):
+        return _comment_error(400, 'invalid_action')
+    required = {'sessionid', 'action'}
+    if action == 'start':
+        required.add('target')
+        if 'minutes' in payload:  # Older Studio clients request a timed run.
+            required.add('minutes')
+    if payload.keys() != required:
+        return _comment_error(400, 'invalid_fields')
+    avatar = get_session(request, sid)
+    if avatar is None:
+        return _comment_error(404, 'session_not_found')
+    manager = request.app.get('studio_collector')
+    if manager is None:
+        return _comment_error(503, 'collector_unavailable')
+    try:
+        if action == 'start':
+            # A manually launched collector also reports to this session.
+            status = read_status(avatar)
+            if status and status['state'] in ('connected', 'backpressure'):
+                return _comment_error(409, 'collector_busy')
+            previous = getattr(avatar, '_collector_status', None)
+            result = await manager.start(sid, payload['target'], payload.get('minutes'))
+            # Preserve any heartbeat received while starting the new worker.
+            if previous is not None and getattr(avatar, '_collector_status', None) is previous:
+                avatar._collector_status = None
+        else:
+            result = await manager.stop(sid)
+        _wake_studio(avatar)
+    except (ValueError, RuntimeError) as exc:
+        status = {'invalid_sessionid': 400, 'invalid_target': 400, 'invalid_minutes': 400,
+                  'collector_busy': 409, 'session_not_found': 404}.get(str(exc))
+        if status is None:
+            return _comment_error(503, 'collector_unavailable')
+        return _comment_error(status, str(exc))
+    return web.json_response({'code': 0, 'msg': 'ok', 'data': result})
+
+
 async def api_comment_queue(request):
     """Return a bounded snapshot for one live avatar session."""
-    access_error = _comment_access_error(request)
+    streaming = request.query.get('stream') == '1'
+    access_error = studio_access_error(request) if streaming else _comment_access_error(request)
     if access_error is not None:
         return access_error
     sessionid = request.query.get("sessionid", "").strip()
@@ -268,10 +449,67 @@ async def api_comment_queue(request):
         return web.json_response({"code": 503, "msg": "comment queue unavailable"}, status=503)
     if not manager.register_session(sessionid, avatar_session):
         return _comment_error(503, "comment queue unavailable", "unavailable")
+    if streaming:
+        return await _stream_studio(request, manager, sessionid, avatar_session)
+    snapshot = _queue_snapshot(request, manager, sessionid, avatar_session)
+    if snapshot is None:
+        return _comment_error(404, "comment queue not found")
+    return json_ok(snapshot)
+
+
+def _queue_snapshot(request, manager, sessionid, avatar):
     snapshot = manager.snapshot(sessionid)
     if snapshot is None:
-        return web.json_response({"code": 404, "msg": "comment queue not found"}, status=404)
-    return web.json_response({"code": 0, "msg": "ok", "data": snapshot})
+        return None
+    snapshot['collector'] = read_status(avatar)
+    studio = request.app.get('studio_collector')
+    snapshot['studio'] = studio.snapshot(sessionid) if studio is not None else None
+    snapshot['gesture'] = getattr(avatar, 'current_gesture', None) or None
+    return snapshot
+
+
+def _wake_studio(avatar):
+    for event in getattr(avatar, '_studio_listeners', ()):
+        event.set()
+
+
+async def _stream_studio(request, manager, sessionid, avatar):
+    """Publish bounded snapshots over one authenticated, session-scoped response."""
+    response = web.StreamResponse(headers={
+        'Content-Type': 'application/x-ndjson', 'Cache-Control': 'no-store',
+    })
+    await response.prepare(request)
+    event = asyncio.Event()
+    if not hasattr(avatar, '_studio_listeners'):
+        avatar._studio_listeners = set()
+    avatar._studio_listeners.add(event)
+    last = None
+    loop = asyncio.get_running_loop()
+    heartbeat = loop.time()
+    try:
+        while request.transport and not request.transport.is_closing():
+            if get_session(request, sessionid) is not avatar:
+                break
+            event.clear()
+            data = _queue_snapshot(request, manager, sessionid, avatar)
+            if data is None:
+                break
+            if data != last or loop.time() >= heartbeat:
+                packet = json.dumps(data, ensure_ascii=False).encode() if data != last else b''
+                await response.write(packet + b'\n')
+                last = data
+                heartbeat = loop.time() + 4
+            # HTTP comments and controls wake us immediately. Audio, collector
+            # and agent state may change in workers outside the HTTP loop.
+            try:
+                await asyncio.wait_for(event.wait(), 0.2)
+            except asyncio.TimeoutError:
+                pass
+    except ConnectionError:
+        pass
+    finally:
+        avatar._studio_listeners.discard(event)
+    return response
 
 
 async def api_comment_control(request):
@@ -322,6 +560,7 @@ async def api_comment_control(request):
         return _comment_error(503, "comment queue unavailable", "unavailable")
 
     result = manager.apply_control(sessionid, action, request_id)
+    _wake_studio(avatar_session)
     if result.get("status") != "error":
         return web.json_response({"code": 0, "msg": "ok", "data": result})
     error = result.get("error", "control_failed")
@@ -514,6 +753,8 @@ async def admin_sessions(request):
 
 async def index(request):
     """默认首页重定向"""
+    if request.app.get('studio_origin'):
+        raise web.HTTPFound('/studio.html')
     opt = request.app.get("opt")
     pagename = 'index.html'
     if opt and opt.transport == 'rtmp':
@@ -530,6 +771,12 @@ def setup_routes(app):
     app.router.add_post("/api/comments", api_comment)
     app.router.add_get("/api/comments/{request_id}", api_comment_status)
     app.router.add_get("/api/comment-queue", api_comment_queue)
+    app.router.add_post("/api/collector-status", api_collector_status)
+    app.router.add_get('/api/studio/config', api_studio_config)
+    app.router.add_get('/api/studio/preview', api_studio_preview)
+    app.router.add_get('/api/studio/hosts', api_studio_hosts)
+    app.router.add_post('/api/studio/voice-sample', api_voice_sample)
+    app.router.add_post('/api/studio/collector', api_studio_collector)
     app.router.add_post("/api/comment-controls", api_comment_control)
     app.router.add_post("/humanaudio", humanaudio)
     app.router.add_post("/set_audiotype", set_audiotype)

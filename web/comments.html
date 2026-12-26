@@ -4,20 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Điều phối bình luận mô phỏng</title>
+  <title>Điều phối bình luận</title>
   <style>
     :root { color-scheme: light; --ink:#173b40; --muted:#475569; --paper:#fff; --base:#edf5f5; --line:#bdcfd1; --teal:#126b70; --danger:#a52828; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--base); color:var(--ink); font:16px/1.55 "Segoe UI",Tahoma,sans-serif; }
-    main { max-width:1000px; padding:24px 16px 48px; margin:auto; }
-    header { padding:12px 0 24px; border-bottom:3px solid var(--teal); }
-    h1 { font-size:clamp(1.7rem,5vw,2.5rem); line-height:1.2; margin:8px 0 12px; letter-spacing:-.025em; }
-    h2 { margin:0 0 16px; font-size:1.3rem; }
-    h3 { font-size:1.1rem; margin:22px 0 8px; }
+    body { margin:0; background:var(--base); color:var(--ink); font:16px/1.5 "Noto Sans", "Segoe UI",sans-serif; }
+    main { max-width:1120px; padding:24px 20px 48px; margin:auto; }
+    header { padding:4px 0 20px; border-bottom:3px solid var(--teal); }
+    h1, h2, h3, dd { font-family:"Noto Sans Display", "Segoe UI", sans-serif; line-height:1.25; }
+    h1 { font-size:clamp(1.7rem,5vw,2.45rem); margin:0; letter-spacing:-.025em; }
+    h2 { margin:0; font-size:1.25rem; }
+    h3 { font-size:1.05rem; margin:16px 0 8px; }
     p { margin:8px 0; max-width:75ch; overflow-wrap:anywhere; }
     .badge { display:inline-block; padding:4px 10px; border:1px solid var(--teal); color:var(--teal); font-weight:700; font-size:.85rem; }
-    .intro, .help { color:var(--muted); }
-    section { padding:24px 0; border-bottom:1px solid var(--line); min-width:0; }
+    .help { color:var(--muted); font-size:.89rem; }
+    section { padding:20px 0; border-bottom:1px solid var(--line); min-width:0; }
+    section:last-of-type { border:none; }
+    #dashboard { background:white; padding:0; border:none; border-radius:14px; overflow:hidden; }
+    #dashboard h2 { font-size:1.15rem; }
+    #dashboard p { max-width:none; font-size:.875rem; margin:6px 0 0; }
+    #dashboard .meter-row { padding:20px 24px; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,5fr); align-items:center; gap:16px; }
+    .collector { background:#103140; color:white; }
+    #collector-hint { color:#cee5e9; }
+    #collector-state { display:block; font-size:.98rem; font-weight:650; margin-top:4px; }
+    #collector-state::before { content:""; display:inline-block; width:9px; height:9px; margin-right:7px; border-radius:50%; background:currentColor; }
+    .online { color:#8ae4d2; }
+    .warning { color:#ffda89; }
+    .measurements { min-width:0; }
+    dl { display:grid; margin:0; gap:10px; grid-template-columns:repeat(4, minmax(0,1fr)); }
+    .collector dl { grid-template-columns:1.25fr repeat(4, minmax(0,1fr)); }
+    dt { font-size:.88rem; font-weight:500; }
+    dd { margin:3px 0 0; font-weight:700; font-size:clamp(1.45rem,3vw,2rem); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color:var(--teal); }
+    .collector dd { color:white; }
+    #collector-clock { color:#8ae4d2; }
+    #occupancy { width:100%; height:12px; accent-color:var(--teal); }
+    #occupancy.full { accent-color:#a55a00; }
     label { display:block; margin:12px 0 6px; font-weight:600; }
     input, textarea, button { font:inherit; }
     input, textarea { width:100%; border:1px solid #6b8589; border-radius:4px; padding:10px 12px; min-height:46px; background:var(--paper); color:var(--ink); }
@@ -31,40 +52,125 @@
     button:disabled { opacity:.55; cursor:default; }
     :focus-visible { outline:3px solid #925400; outline-offset:3px; }
     .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    .feedback { min-height:1.6em; margin-top:12px; }
+    .feedback { margin:10px 0 0; max-width:none; }
+    .feedback:empty { margin:0; }
+    .connection { border:none; padding-block:12px; }
+    summary { cursor:pointer; font-weight:700; padding-block:8px; }
+    .connection-info { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; }
+    .connection-info .feedback { margin:0; }
+    #disconnect:disabled { display:none; }
+    .connection-fields { display:grid; gap:0 14px; }
+    .connection-fields input { min-width:0; }
+    .connection-fields .actions { margin:14px 0 0; align-self:end; }
     .columns { display:grid; grid-template-columns:1fr; gap:0 32px; }
     .record { border-left:3px solid var(--line); background:var(--paper); padding:12px; margin:12px 0; overflow-wrap:anywhere; }
     .record p { white-space:pre-wrap; }
     .record-status { font-weight:700; color:var(--teal); }
+    .record .comment { font-size:1.07rem; font-weight:600; }
+    .priority { display:inline-block; padding:3px 8px; background:#dcecee; border-radius:6px; font-size:.875rem; font-weight:600; }
+    .priority.order { background:#ffefc7; color:#743909; }
+    .group { color:var(--teal); font-size:.94rem; }
     .identifier { color:var(--muted); font-size:.875rem; }
     .record button { margin-top:8px; }
-    #queue-status { padding:12px; background:#dcecee; border-left:3px solid var(--teal); }
-    @media(min-width:760px) { .columns { grid-template-columns:1fr 1fr; } .connection-fields { display:grid; grid-template-columns:1fr 1fr; gap:20px; } }
-    @media(max-width:380px) { main { padding-inline:12px; } .actions button { flex:1 1 100%; } }
+    #queue-status { font-weight:600; margin-bottom:0; }
+    #active .record { border-color:var(--teal); }
+    #waiting { max-height:min(60vh,36rem); overflow:auto; padding:4px; }
+    #waiting .record:first-child { margin-top:8px; }
+    @media(min-width:760px) {
+      header, .queue-top { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+      .queue-top .actions { margin-top:0; flex-shrink:0; }
+      .columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .connection-fields { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto; }
+    }
+    @media(max-width:950px) {
+      #dashboard .meter-row { grid-template-columns:1fr; padding:18px; }
+      #dashboard h2, #collector-state { display:inline; }
+      #collector-state { margin-left:12px; }
+    }
+    @media(max-width:640px) {
+      main { padding:14px 12px 32px; }
+      #dashboard .meter-row { padding:14px; }
+      dt { font-size:.82rem; }
+      dl, .collector dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .collector dl div:first-child { grid-column:1 / -1; display:flex; align-items:center; gap:12px; }
+      .collector dl div:first-child dd { margin:0; }
+      #dashboard h2, #collector-state { display:block; }
+      #collector-state { margin-left:0; }
+    }
+    @media(max-width:470px) { .actions button { flex:1 1 100%; } }
   </style>
   <script src="comments.js" defer></script>
 </head>
 <body>
 <main>
   <header>
-    <span class="badge">MÔ PHỎNG</span>
     <h1>Điều phối bình luận</h1>
-    <p class="intro">Gửi câu hỏi thử, theo dõi câu trả lời và điều khiển hàng đợi của một phiên avatar.</p>
-    <p class="help">Chỉ dùng trên LAN tin cậy. Bình luận ở đây là dữ liệu mô phỏng.</p>
+    <p class="help">KOL AI · Livestream bán hàng</p>
   </header>
-  <section aria-labelledby="connection-heading">
-    <h2 id="connection-heading">Kết nối phiên</h2>
-    <form id="connection-form" autocomplete="off">
-      <div class="connection-fields">
-        <div><label for="sessionid">SID đang hoạt động</label><input id="sessionid" name="sessionid" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="sid-help"><p id="sid-help" class="help">Lấy SID từ phiên avatar đang mở trên máy chính.</p></div>
-        <div><label for="token">Token truy cập</label><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="token-help"><p id="token-help" class="help">Nhập COMMENT_API_TOKEN do người vận hành cung cấp. Token chỉ giữ trong trang và được xóa khi rời trang. LAN dùng HTTP không mã hóa.</p></div>
+  <section class="connection" aria-label="Kết nối phiên avatar">
+    <details id="connection-settings" open>
+      <summary>SID và token của phiên avatar</summary>
+      <form id="connection-form" class="connection-fields" autocomplete="off">
+        <div><label for="sessionid">SID đang hoạt động</label><input id="sessionid" name="sessionid" maxlength="128" required autocapitalize="none" spellcheck="false" aria-describedby="sid-help"></div>
+        <div><label for="token">Token truy cập</label><input id="token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="token-help"></div>
+        <div class="actions"><button type="submit">Kết nối SID</button></div>
+      </form>
+      <p class="help"><span id="sid-help">Lấy SID từ tab WebRTC sau khi bấm Start.</span> <span id="token-help">Dùng COMMENT_API_TOKEN của máy chủ. Chỉ dùng trên LAN tin cậy vì HTTP không mã hóa.</span></p>
+    </details>
+    <div class="connection-info">
+      <p id="connection-status" class="feedback" role="status" aria-live="polite"></p>
+      <button id="disconnect" type="button" class="secondary" disabled>Ngắt kết nối, xóa token</button>
+    </div>
+  </section>
+  <section id="dashboard" aria-label="Thống kê bình luận" hidden>
+    <div class="meter-row collector">
+      <div>
+        <h2>Bộ thu TikTok</h2>
+        <span id="collector-state" role="status"></span>
+        <p id="collector-hint"></p>
       </div>
-      <div class="actions"><button type="submit">Kết nối SID</button><button id="disconnect" type="button" class="secondary" disabled>Ngắt kết nối, xóa token</button></div>
-    </form>
-    <p id="connection-status" class="feedback" role="status" aria-live="polite"></p>
+      <dl>
+        <div><dt>Thời gian còn lại</dt><dd id="collector-clock">—</dd></div>
+        <div><dt>Đã thu</dt><dd id="collector-received">—</dd></div>
+        <div><dt>Chờ gửi</dt><dd id="collector-buffered">—</dd></div>
+        <div><dt>Không gửi</dt><dd id="collector-not-sent">—</dd></div>
+        <div><dt>Chưa rõ kết quả</dt><dd id="collector-unknown">—</dd></div>
+      </dl>
+    </div>
+    <div class="meter-row">
+      <div>
+        <h2>Phiên avatar</h2>
+        <p class="help">Tổng từ mọi nguồn, gồm cả bình luận mô phỏng.</p>
+      </div>
+      <div class="measurements">
+        <dl>
+          <div><dt>Đã nhận</dt><dd id="stats-received">—</dd></div>
+          <div><dt>Đã xử lý</dt><dd id="stats-completed">—</dd></div>
+          <div><dt>Đã gộp</dt><dd id="stats-grouped">—</dd></div>
+          <div><dt>Đã lọc</dt><dd id="stats-filtered">—</dd></div>
+        </dl>
+        <p class="help">Vào hàng đợi <b id="stats-accepted">—</b> · Lỗi <b id="stats-failed">—</b> · Đã hủy <b id="stats-cancelled">—</b> · Thư rác <b id="stats-spam">—</b> · Ngoài chủ đề <b id="stats-off_topic">—</b></p>
+        <p class="help">“Đã xử lý” đếm số lượt máy chủ phát xong âm thanh.</p>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="queue-heading">
+    <div class="queue-top">
+      <div>
+        <h2 id="queue-heading">Hàng đợi máy chủ</h2>
+        <p id="queue-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="actions"><button id="pause-intake" type="button" class="secondary" disabled>Tạm ngừng nhận</button><button id="pause-processing" type="button" class="secondary" disabled>Tạm ngừng xử lý</button></div>
+    </div>
+    <progress id="occupancy" aria-label="Số vị trí chờ đã dùng" hidden></progress>
+    <p class="help">Tạm ngừng xử lý để avatar nói hết câu hiện tại và giữ các lượt đang chờ.</p>
+    <div class="columns">
+      <div><h3>Đang chạy</h3><div id="active"></div></div>
+      <div><h3 id="waiting-heading">Đang chờ theo thứ tự ưu tiên</h3><div id="waiting" role="region" aria-labelledby="waiting-heading" tabindex="0"></div></div>
+    </div>
   </section>
   <section aria-labelledby="composer-heading">
-    <h2 id="composer-heading">Gửi bình luận thử</h2>
+    <h2 id="composer-heading">Gửi bình luận thử <span class="badge">MÔ PHỎNG</span></h2>
     <form id="comment-form">
       <label for="comment">Nội dung bình luận</label>
       <textarea id="comment" name="comment" maxlength="500" required aria-describedby="comment-help"></textarea>
@@ -73,17 +179,9 @@
     </form>
     <p id="send-status" class="feedback" role="status" aria-live="polite"></p>
   </section>
-  <section aria-labelledby="queue-heading">
-    <h2 id="queue-heading">Hàng đợi phiên</h2>
-    <p id="queue-status" role="status" aria-live="polite"></p>
-    <div class="actions"><button id="pause-intake" type="button" class="secondary" disabled>Tạm ngừng nhận</button><button id="pause-processing" type="button" class="secondary" disabled>Tạm ngừng xử lý</button></div>
-    <p class="help">Tạm ngừng xử lý để lượt hiện tại kết thúc và giữ các mục chờ. Dừng một lượt bằng nút ngay trong lượt đó. Trang cập nhật mỗi 2 giây khi đang hiển thị.</p>
-    <div class="columns">
-      <div><h3>Đang chạy</h3><div id="active"></div></div>
-      <div><h3>Đang chờ · theo thứ tự nhận</h3><div id="waiting"></div></div>
-    </div>
-    <h3>Lượt gần đây · tối đa 20</h3>
-    <p class="help">Server kết thúc audio chưa chứng minh người nghe đã nghe thấy. Ghi nhận nghe thực tế ở phiếu kiểm thử riêng.</p>
+  <section aria-labelledby="history-heading">
+    <h2 id="history-heading">Lượt gần đây · tối đa 20</h2>
+    <p class="help">Khi kiểm thử, hãy ghi riêng các câu bạn thực sự nghe được ở trình duyệt.</p>
     <div id="recent"></div>
   </section>
   <noscript><p>Trang vận hành cần JavaScript để gửi bình luận và xem hàng đợi.</p></noscript>

@@ -57,6 +57,14 @@ class ViettelClientTests(unittest.TestCase):
             result = synthesize_wav('Xin chào.', 'fake-private-token', **kwargs)
             return result, session.post.call_args, factory.call_args
 
+    def test_presenter_speed_reaches_provider(self):
+        _, call, _ = self.call(voice='hue-baoquoc', speed=1.1)
+        body = json.loads(call.kwargs['data'])
+        self.assertEqual((body['voice'], body['speed']), ('hue-baoquoc', 1.1))
+        for speed in (True, '1', 1.5):
+            with self.assertRaises(ViettelTTSError):
+                self.call(speed=speed)
+
     def test_sends_selected_voice_and_token_only_in_https_body(self):
         data, call, factory_call = self.call()
         self.assertEqual(call.args[0], 'https://viettelai.vn/tts/speech_synthesis')

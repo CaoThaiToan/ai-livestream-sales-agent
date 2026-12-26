@@ -15,6 +15,11 @@ data_utils/face_parsing/79999_iter.pth
 
 pretrained
 *.mp4
+!data/gestures/wav2lip256_avatar1/v7/*.mp4
+!data/gestures/wav2lip256_avatar1/v8/*.mp4
+!data/gestures/wav2lip256_avatar1/v10/*.mp4
+!data/gestures/wav2lip256_avatar1/v11/*.mp4
+!data/studio_hosts/*.mp4
 .DS_Store
 workspace/log_ngp.txt
 .idea

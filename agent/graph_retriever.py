@@ -7,6 +7,7 @@ sets return-condition booleans. No policy default or JSON catalog fallback.
 from collections.abc import Mapping
 import re
 
+from agent.conversation import introduction
 from agent.knowledge_graph import normalize_alias
 from agent.policy_rules import canonical_rule, evaluate_rule
 from agent.query import BUDGET_PATTERN, CATEGORY_NAMES, _models, _read_budget
@@ -359,7 +360,7 @@ class GraphRetriever:
                             if name is None or phrase not in normalize_alias(name):
                                 continue
                         candidates.add(pid)
-        if not named and not categories and budget:
+        if not named and not categories and (budget or introduction(query) == 'catalog'):
             candidates = {eid for eid, entity in self.graph.entities.items() if entity['entity_type'] == 'Product'}
         if not candidates and not categories and not budget:
             return ev.result(query, 'need_clarification', 'Specify a product ID, alias, category or budget')

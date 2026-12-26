@@ -231,6 +231,10 @@ class BaseAvatar:
             q.put(msg)
 
     def notify(self, eventpoint:dict):
+        # WebRTC notifies at playout, potentially several frames after rendering.
+        if eventpoint and '_video_gesture' in eventpoint:
+            self.current_gesture = eventpoint['_video_gesture']
+            return
         if eventpoint and eventpoint.get('status'):
             cancel_event = eventpoint.get('_cancel_event')
             if cancel_event is not None and cancel_event.is_set():
@@ -440,6 +444,7 @@ class BaseAvatar:
             _last_silent_frame = None  # 静音帧缓存
             _last_speaking_frame = None  # 说话帧缓存
 
+        gestures = getattr(self, 'gestures', None)
         self.output.start()
         
         while not quit_event.is_set():
@@ -496,10 +501,21 @@ class BaseAvatar:
                 else:
                     combine_frame = current_frame
 
+            video_event = None
+            if gestures:
+                action, speech = None, None
+                if current_speaking or audio_frames[0].type not in self.custom_index:
+                    combine_frame, action, speech = gestures.render(combine_frame, audio_frames)
+                if hasattr(self.output, 'push_gesture_frame'):
+                    video_event = {'_video_gesture': action, '_cancel_event': (speech or {}).get('_cancel_event')}
+                else:
+                    self.current_gesture = action
+
             cv2.putText(combine_frame, "LiveTalking", (10, 20), cv2.FONT_HERSHEY_SIMPLEX, 0.3, (128,128,128), 1)
-            
-            # 使用统一输出接口推送视频帧
-            self.output.push_video_frame(combine_frame)
+            if video_event is not None:
+                self.output.push_gesture_frame(combine_frame, video_event)
+            else:
+                self.output.push_video_frame(combine_frame)
             self.record_video_data(combine_frame)
 
             for audio_frame in audio_frames:

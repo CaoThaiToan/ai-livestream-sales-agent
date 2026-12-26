@@ -1,4 +1,4 @@
-"""Bounded, no-replay TikTok capture-to-queue dispatcher; no backend imports."""
+"""Bounded TikTok dispatcher. Only an explicit queue-full refusal can be retried."""
 from __future__ import annotations
 
 import asyncio
@@ -12,6 +12,10 @@ from collectors.contracts import CaptureEvent
 from collectors.normalize import canonicalize, IdentityRegistry, IdentityRegistryFull
 from collectors.dispatch_evidence import EvidenceFailure, EvidenceLedger
 from collectors.dispatch_transport import SubmissionResult, encode_payload
+from collectors.sales_policy import classify
+
+FULL_DELAY = 1.0
+BUFFER_SIZE = 50
 
 
 def utcnow(): return datetime.now(timezone.utc)
@@ -31,6 +35,15 @@ class EnqueueResult:
     reason_code: str
 
 
+@dataclass
+class _Pending:
+    event: CaptureEvent
+    payload: dict[str, str]
+    reservation: int
+    priority: int
+    retry: bool = False
+
+
 @dataclass(frozen=True)
 class RunConfig:
     sessionid: str
@@ -48,7 +61,7 @@ class Dispatcher:
 
     Every admission reserves capture, durable intent and terminal slots. A
     separate stop slot survives cap exhaustion; physical disk errors fail closed.
-    Registry is bounded 2000 without eviction. Run/SID/room cannot be rebound.
+    Registry is bounded without eviction. Run/SID/room cannot be rebound.
     """
     def __init__(self, sessionid, room, armed_at, transport, ledger: EvidenceLedger, *, now=utcnow, max_age=30, future_tolerance=5, target=None, endpoint=None, collector_version=None):
         if (not isinstance(armed_at,datetime) or armed_at.tzinfo is None or armed_at.utcoffset() is None
@@ -60,8 +73,12 @@ class Dispatcher:
         self._config=RunConfig(normalized['sessionid'],room,armed_at,max_age,future_tolerance,target,endpoint,collector_version)
         self.transport,self.ledger,self.now=transport,ledger,now
         self.run_id=ledger.run_id; self._queue=deque(); self._active=None
-        self._registry=IdentityRegistry(); self._counts=Counter(); self._recent=deque(maxlen=20)
+        self._registry=IdentityRegistry(max_entries=20000 if ledger.compact else 2000); self._counts=Counter(); self._recent=deque(maxlen=20)
         self.stopped=False; self.stop_reason=None; self.evidence_failed=False
+        self.rejection_http_status=None
+        self._retry_after = None
+        self._refusals = 0
+        self._conflicted = False
         self._wake=asyncio.Event()
         self._stop_reservation=ledger.reserve(ledger.row_limit)
         self._write('run_started', policy={'max_age_seconds':max_age,'future_tolerance_seconds':future_tolerance,
@@ -95,13 +112,34 @@ class Dispatcher:
     def _record_result(self,event,canonical,result,reservation,attempt_id=None):
         self._write('terminal',event=event,canonical=canonical,reservation=reservation,attempt_id=attempt_id,
             outcome=result.delivery,reason_code=result.reason_code,http_status=result.http_status,
-            request_id=result.request_id,record_status=result.record_status)
+            request_id=result.request_id,record_status=result.record_status,grouped_into=result.grouped_into)
         self.ledger.release(reservation)
         self._counts[result.delivery]+=1
         self._recent.append({'capture_id':event.capture_id,'outcome':result.delivery,'reason_code':result.reason_code,'request_id':result.request_id})
 
+    def _buffer(self, event, canonical, reservation):
+        decision = classify(canonical['text'])
+        pending = _Pending(event, canonical, reservation, -1 if decision.skip_reason else decision.priority)
+        full = len(self._queue) + (self._active is not None) >= BUFFER_SIZE
+        if not full and self._retry_after is None:
+            self._queue.append(pending)
+            return True
+
+        # Keep the refused POST first. Stable sort preserves arrival order for
+        # equal priorities. The active POST never participates in eviction.
+        ordered = sorted((*self._queue, pending), key=lambda row: (row.retry, row.priority), reverse=True)
+        if full:
+            skipped = ordered.pop()
+            if skipped is pending:
+                return False
+            self._record_result(skipped.event, skipped.payload,
+                                SubmissionResult('not_sent', 'displaced_by_priority'), skipped.reservation)
+        self._queue = deque(ordered)
+        return True
+
     def try_enqueue(self,event: CaptureEvent) -> EnqueueResult:
         if self.stopped: return EnqueueResult(event.capture_id,'stopped',self.stop_reason)
+        self._counts['received'] += 1
         reservation=None; canonical=None
         try:
             # Reserve before recording/admitting any event, including rejects.
@@ -120,21 +158,25 @@ class Dispatcher:
                 observation=self._registry.observe(event)
                 if observation in {'duplicate','conflict'}: reason=observation
                 if observation == 'conflict':
+                    if (self._active is not None and self._active.native_comment_id == event.native_comment_id
+                            and self._active.native_live_id == event.native_live_id):
+                        self._conflicted = True
                     # A pending original is now ambiguous too. Never post that
                     # identity after learning of conflicting captured content.
                     retained=deque()
                     while self._queue:
-                        pending,payload,pending_reservation=self._queue.popleft()
-                        if all(payload[k] == canonical[k] for k in ('source','live_id','comment_id')):
-                            self._record_result(pending,payload,SubmissionResult('not_sent','conflict'),pending_reservation)
-                        else: retained.append((pending,payload,pending_reservation))
+                        pending = self._queue.popleft()
+                        if all(pending.payload[k] == canonical[k] for k in ('source','live_id','comment_id')):
+                            self._record_result(pending.event, pending.payload, SubmissionResult('not_sent','conflict'), pending.reservation)
+                        else: retained.append(pending)
                     self._queue=retained
-            if reason is None and len(self._queue)+(self._active is not None) >= 50: reason='buffer_full'
+            if reason is None and not self._buffer(event, canonical, reservation):
+                reason = 'buffer_full'
             if reason:
                 self._record_result(event,canonical,SubmissionResult('not_sent',reason),reservation)
                 if reason=='room_changed': self.stop(reason)
                 return EnqueueResult(event.capture_id,reason if reason in {'buffer_full','duplicate','conflict'} else 'invalid',reason)
-            self._queue.append((event,canonical,reservation)); self._counts['admitted']+=1
+            self._counts['admitted']+=1
             self._wake.set()
             return EnqueueResult(event.capture_id,'admitted','buffered')
         except IdentityRegistryFull:
@@ -157,16 +199,25 @@ class Dispatcher:
 
     async def dispatch_one(self):
         if self.stopped or self._active is not None or not self._queue: return
-        event,canonical,reservation=self._queue.popleft()
+        if self._retry_after is not None:
+            await asyncio.sleep(max(0, self._retry_after - asyncio.get_running_loop().time()))
+            if self.stopped or self._active is not None or not self._queue: return
+        pending = self._queue.popleft()
+        event,canonical,reservation = pending.event, pending.payload, pending.reservation
+        self._conflicted = False
         self._active=event; attempt_id=None
+        result = None
         try:
             reason=self._freshness(event)
             if reason:
                 result=SubmissionResult('not_sent',reason)
             else:
                 attempt_id=uuid4().hex
-                self._write('submission_started',event=event,canonical=canonical,attempt_id=attempt_id,reservation=reservation,
-                    outcome='intent',reason_code='single_post')  # fsync completes before invoke
+                # Keep the reserved final row even through repeated queue refusals.
+                retry = pending.retry
+                self._write('submission_started',event=event,canonical=canonical,attempt_id=attempt_id,
+                    reservation=None if retry else reservation, outcome='intent',
+                    reason_code='retry_queue_full' if retry else 'single_post')
                 # Intent persistence can itself outlast the freshness window.
                 # Keep its durable record, but do not invoke POST after expiry.
                 reason=self._freshness(event)
@@ -181,10 +232,41 @@ class Dispatcher:
                         # Invocation already started; even an unexpected client
                         # failure cannot safely be classified as not_sent.
                         result=SubmissionResult('unknown_delivery','transport_incomplete',stop_dispatch=True)
+            if (result.delivery, result.reason_code, result.http_status) == ('rejected', 'http_rejection', 429):
+                self._counts['queue_full'] += 1
+                if not self.stopped and not self._conflicted:
+                    self._write('attempt_rejected', event=event, canonical=canonical, attempt_id=attempt_id,
+                                outcome='rejected', reason_code='queue_full', http_status=429)
+                    if not pending.retry:
+                        self._queue = deque(sorted(self._queue, key=lambda row: row.priority, reverse=True))
+                    pending.retry = True
+                    self._queue.appendleft(pending)
+                    delay = FULL_DELAY * 2 ** min(self._refusals, 2)
+                    self._refusals += 1
+                    self._retry_after = asyncio.get_running_loop().time() + delay
+                    return
+                result = SubmissionResult('rejected', 'conflict' if self._conflicted else 'queue_full', 429)
+            self._retry_after = None
+            self._refusals = 0
             self._record_result(event,canonical,result,reservation,attempt_id)
+            # Backlog entries recorded on stop can displace the rejection from recent.
+            if result.delivery == 'rejected': self.rejection_http_status=result.http_status
             if result.stop_dispatch: self.stop(result.reason_code)
-        except EvidenceFailure:
-            self._fatal()
+        except EvidenceFailure as exc:
+            if not self.ledger.failed and str(exc) == 'evidence_cap':
+                try:
+                    if result is None:
+                        self._record_result(event, canonical, SubmissionResult('not_sent', 'evidence_cap'), reservation)
+                    else:
+                        # The server already refused this attempt. Use the reserved
+                        # terminal slot if there is no space for an extra retry row.
+                        self._record_result(event, canonical, result, reservation, attempt_id)
+                        self.rejection_http_status = result.http_status
+                    self.stop('evidence_cap')
+                except EvidenceFailure:
+                    self._fatal()
+            else:
+                self._fatal()
         finally:
             self._active=None
 
@@ -204,13 +286,15 @@ class Dispatcher:
         self.stopped=True; self.stop_reason=reason; self._wake.set()
         try:
             while self._queue:
-                event,canonical,reservation=self._queue.popleft()
-                self._record_result(event,canonical,SubmissionResult('not_sent',reason),reservation)
+                pending = self._queue.popleft()
+                self._record_result(pending.event, pending.payload, SubmissionResult('not_sent',reason), pending.reservation)
             self._write('run_stopped',reservation=self._stop_reservation,outcome='stopped',reason_code=reason)
         except EvidenceFailure: self._fatal()
 
     def status(self):
         return {'run_id':self.run_id,'stopped':self.stopped,'stop_reason':self.stop_reason,
+            'backpressure':not self.stopped and self._retry_after is not None and bool(self._queue or self._active),
+            'rejection_http_status':self.rejection_http_status,
             'buffered':len(self._queue),'in_flight':self._active.capture_id if self._active else None,
             'counters':dict(self._counts),'recent':list(self._recent),'evidence_failed':self.evidence_failed,
             'acceptance':'not_verified'}

@@ -144,6 +144,7 @@ class TikTokProvider:
         self._active = False
 
     async def listen(self, emit):
+        from httpx import NetworkError, TimeoutException
         from TikTokLive.events import CommentEvent, ConnectEvent, DisconnectEvent
         from TikTokLive.client.errors import UserOfflineError, UserNotFoundError
         failure = asyncio.get_running_loop().create_future()
@@ -186,6 +187,8 @@ class TikTokProvider:
             raise ProviderUnavailable("not_live") from None
         except UserNotFoundError:
             raise ProviderUnavailable("target_not_found") from None
+        except (NetworkError, TimeoutException):
+            raise ConnectionError("network_error") from None
         finally:
             self._active = False
             connection.cancel()

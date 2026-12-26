@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>KOL Studio · Phòng livestream</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="wave" viewBox="0 0 24 24"><path stroke-width="2.8" d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect fill="currentColor" x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="source" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M13 2h3.5A6 6 0 0 0 22 7.5v3.6a10 10 0 0 1-5.5-1.8v6.1a6.7 6.7 0 1 1-7-6.7v3.7a3.1 3.1 0 1 0 3.5 3z"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-3-3 2-2a4.24 4.24 0 0 1 6 6l-2 2M7 11l-2 2a4.24 4.24 0 0 0 6 6l2-2"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M7 19H4l-1 2V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3zM8 10h8m-8 4h4"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/></symbol>
+    <symbol id="stats" viewBox="0 0 24 24"><path stroke-width="2.5" d="M5 20v-7m7 7V4m7 16V9"/></symbol>
+    <symbol id="send-icon" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8zM11 13 21 3"/></symbol>
+  </svg>
+  <header>
+    <div class="shell topbar">
+      <h1><span class="mark"><svg aria-hidden="true"><use href="#wave"/></svg></span>KOL Studio</h1>
+      <div id="totals" hidden>
+        <span>Đã nhận <b id="received">0</b></span>
+        <span>Đã trả lời <b id="completed">0</b></span>
+        <span>Chờ <b id="pending">0</b></span>
+      </div>
+      <span id="room-status" class="signal" role="status">Chưa bắt đầu</span>
+      <button type="button" id="session" class="primary" disabled>
+        <svg aria-hidden="true"><use href="#play"/></svg><span>Bắt đầu phiên</span>
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="stage" aria-label="Avatar KOL AI">
+      <div class="portrait">
+        <video id="avatar" playsinline aria-label="Hình ảnh và giọng nói của KOL AI"></video>
+      </div>
+      <div class="stage-top">
+        <span id="stage-status" class="signal">Xem trước</span>
+        <div id="on-air" hidden>
+          <svg aria-hidden="true"><use href="#chat"/></svg><span id="on-air-text"></span>
+        </div>
+        <span id="elapsed" role="timer">00:00:00</span>
+      </div>
+      <div class="stage-bottom">
+        <div class="caption">
+          <strong id="stage-name">KOL AI</strong>
+          <div><svg aria-hidden="true"><use href="#wave"/></svg><span id="gesture">Chờ bắt đầu phiên</span></div>
+        </div>
+        <button type="button" id="framing" aria-label="Khung từ thắt lưng" aria-pressed="false" title="Xem từ thắt lưng">1×</button>
+        <button type="button" id="overlay" aria-pressed="true" aria-label="Hiện câu hỏi trên video" title="Ẩn câu hỏi trên video"><svg aria-hidden="true"><use href="#chat"/></svg></button>
+        <button type="button" id="mute" aria-label="Tắt tiếng" title="Tắt tiếng"><svg aria-hidden="true"><use href="#sound"/></svg></button>
+        <button type="button" id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+    </section>
+    <section class="console" aria-label="Điều phối bình luận">
+      <div class="source-panel">
+        <div id="presenter-bar" hidden>
+          <img id="presenter-photo" alt="">
+          <div><strong id="presenter-name"></strong><small id="presenter-voice"></small></div>
+          <button id="edit-presenter" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#wave"/></svg>MC &amp; giọng nói</button>
+        </div>
+        <div class="source-title">
+          <h2><span class="note"><svg aria-hidden="true"><use href="#source"/></svg></span>TikTok LIVE</h2>
+          <span id="source-status" class="signal" role="status">Chưa kết nối</span>
+        </div>
+        <form id="source-form" autocomplete="off">
+          <input id="target" type="text" maxlength="4096" placeholder="@tài_khoản hoặc link LIVE" aria-label="Tài khoản hoặc liên kết TikTok LIVE" autocapitalize="off" spellcheck="false">
+          <div class="duration" title="Thời gian kết nối TikTok LIVE"><svg aria-hidden="true"><use href="#clock"/></svg><span id="live-elapsed" role="timer" aria-label="Thời gian kết nối TikTok LIVE">00:00:00</span></div>
+          <button id="connect" class="ink" disabled><svg aria-hidden="true"><use href="#link"/></svg><span>Kết nối</span></button>
+        </form>
+        <p id="source-hint" hidden></p>
+        <p id="instructions" hidden>Hãy mở KOL Studio từ trình đơn ứng dụng trên máy chạy avatar.</p>
+        <p id="issue" role="alert" hidden></p>
+        <p id="poll-status" role="status" hidden></p>
+      </div>
+      <h2 id="chat-heading"><svg aria-hidden="true"><use href="#chat"/></svg>Bình luận<span id="chat-signal"></span></h2>
+      <div class="tabs" role="tablist" aria-label="Theo dõi phiên">
+        <button id="tab-chat" role="tab" aria-selected="true" aria-controls="chat-view"><svg aria-hidden="true"><use href="#chat"/></svg>Bình luận</button>
+        <button id="tab-queue" role="tab" aria-selected="false" aria-controls="queue-view" tabindex="-1"><svg aria-hidden="true"><use href="#list"/></svg>Hàng chờ <span id="count" hidden></span></button>
+        <button id="tab-stats" role="tab" aria-selected="false" aria-controls="stats-view" tabindex="-1"><svg aria-hidden="true"><use href="#stats"/></svg>Thống kê</button>
+      </div>
+      <section id="chat-view" role="tabpanel" aria-labelledby="tab-chat">
+        <div id="empty">
+          <span class="outline"><svg aria-hidden="true"><use href="#chat"/></svg><svg aria-hidden="true"><use href="#wave"/></svg></span>
+          <h3 id="empty-title">Phòng đã sẵn sàng</h3>
+          <p id="empty-copy">Nhập kênh TikTok đang LIVE rồi chọn Kết nối, hoặc bắt đầu phiên để thử giọng KOL AI.</p>
+        </div>
+        <div id="thread" role="log" aria-label="Bình luận và câu trả lời gần nhất" tabindex="0" hidden></div>
+        <button id="latest" type="button" hidden>↓ Bình luận mới</button>
+        <form id="composer">
+          <div id="suggestions" aria-label="Câu hỏi gợi ý">
+            <button type="button">M220 giá bao nhiêu?</button>
+            <button type="button">M220 còn hàng không?</button>
+          </div>
+          <div class="compose-line">
+            <input id="comment" type="text" autocomplete="off" placeholder="Nhập bình luận mô phỏng…" aria-label="Bình luận mô phỏng" required maxlength="500">
+            <button id="send" class="primary" aria-label="Gửi bình luận mô phỏng" title="Gửi bình luận mô phỏng" disabled><svg aria-hidden="true"><use href="#send-icon"/></svg></button>
+          </div>
+          <p id="receipt" role="status" hidden></p>
+        </form>
+      </section>
+      <section id="queue-view" role="tabpanel" aria-labelledby="tab-queue" hidden>
+        <div class="toolbar">
+          <button id="pause-intake" type="button" disabled>Tạm ngừng nhận</button>
+          <button id="pause-processing" type="button" disabled>Tạm ngừng xử lý</button>
+        </div>
+        <p id="queue-status"></p>
+        <h3 id="active-heading">Lượt hiện tại</h3>
+        <div id="active"></div>
+        <h3 id="occupancy">Đang chờ</h3>
+        <div id="waiting"></div>
+      </section>
+      <section id="stats-view" role="tabpanel" aria-labelledby="tab-stats" hidden>
+        <h3>Lần kết nối TikTok gần nhất</h3>
+        <dl id="tiktok-stats"></dl>
+        <h3>Phiên KOL AI</h3>
+        <dl id="room-stats"></dl>
+        <p>Tổng của phiên gồm cả bình luận mô phỏng. Số lượt phát xong được ghi nhận tại máy chủ.</p>
+      </section>
+    </section>
+  </main>
+  <dialog id="presenters" aria-labelledby="presenter-title">
+    <div class="picker-header">
+      <h2 id="presenter-title">MC và giọng nói</h2>
+      <button id="dismiss-picker" aria-label="Đóng">×</button>
+    </div>
+    <div class="picker-body">
+      <div class="preset-row">
+        <select id="preset-list" aria-label="Cấu hình đã lưu"></select>
+        <button id="remove-preset" hidden>Xóa</button>
+      </div>
+      <fieldset><legend>Người dẫn chương trình</legend><div id="host-list"></div></fieldset>
+      <div class="voice-row">
+        <label>Giọng Viettel<select id="voice"></select></label>
+        <label>Tốc độ<select id="voice-speed"></select></label>
+      </div>
+      <label class="voice-backup"><input id="voice-backup" type="checkbox" checked>
+        Khi Viettel lỗi, gửi câu cần đọc tới Microsoft Edge. Nếu Edge cũng lỗi, dùng giọng máy ngoại tuyến.
+      </label>
+      <label for="sample-text">Nội dung nghe thử</label>
+      <textarea id="sample-text" rows="2" maxlength="180">Xin chào cả nhà! Hôm nay bạn muốn mình tư vấn sản phẩm nào?</textarea>
+      <div class="sample-row">
+        <button id="hear-voice"><svg aria-hidden="true"><use href="#sound"/></svg><span>Nghe thử</span></button>
+        <small id="sample-hint" role="status">Dùng hạn mức Viettel của bạn.</small>
+      </div>
+      <label for="preset-name">Lưu thành cấu hình riêng <small>(tùy chọn)</small></label>
+      <input id="preset-name" placeholder="Ví dụ: Shop công nghệ" maxlength="40" autocomplete="off">
+      <small id="preset-note" role="status"></small>
+    </div>
+    <div class="picker-footer">
+      <button id="reset-presenter">Mặc định</button>
+      <button class="primary" id="apply-presenter">Áp dụng</button>
+    </div>
+  </dialog>
+</body>
+</html>

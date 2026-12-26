@@ -38,6 +38,8 @@ import asyncio
 from av import AudioFrame, VideoFrame
 from avatars.wav2lip.models import Wav2Lip
 from avatars.base_avatar import BaseAvatar
+from avatars.studio_samples import SAMPLE_IDS, load_sample
+from avatars.gestures import blend_mouth, confirms_stock, load_gestures, select_gesture
 
 from tqdm import tqdm
 from utils.logger import logger
@@ -70,6 +72,8 @@ def load_model(path):
     return model.eval()
 
 def load_avatar(avatar_id):
+    if avatar_id in SAMPLE_IDS:
+        return load_sample(avatar_id)
     avatar_path = f"./data/avatars/{avatar_id}"
     full_imgs_path = f"{avatar_path}/full_imgs" 
     face_imgs_path = f"{avatar_path}/face_imgs" 
@@ -81,6 +85,14 @@ def load_avatar(avatar_id):
     input_img_list = glob.glob(os.path.join(full_imgs_path, '*.[jpJP][pnPN]*[gG]'))
     input_img_list = sorted(input_img_list, key=lambda x: int(os.path.splitext(os.path.basename(x))[0]))
     frame_list_cycle = read_imgs(input_img_list)
+    from avatars.gestures import AVATAR, CLIPS
+    if avatar_id == AVATAR and (CLIPS / 'v11').is_dir():
+        from avatars.studio_detail import load_detail, prepare_source
+        detail = load_detail(CLIPS / 'v11')
+        if detail and all(frame.shape == (768, 576, 3) for frame in frame_list_cycle) and all(
+                bottom <= 321 and left >= 187 and right <= 380 for _, bottom, left, right in coord_list_cycle):
+            for frame in frame_list_cycle:
+                prepare_source(frame, detail)
     input_face_list = glob.glob(os.path.join(face_imgs_path, '*.[jpJP][pnPN]*[gG]'))
     input_face_list = sorted(input_face_list, key=lambda x: int(os.path.splitext(os.path.basename(x))[0]))
     face_list_cycle = read_imgs(input_face_list)
@@ -110,9 +122,24 @@ class LipReal(BaseAvatar):
 
         self.frame_list_cycle,self.face_list_cycle,self.coord_list_cycle = avatar
 
+        self.gestures = load_gestures(opt.avatar_id, self.frame_list_cycle[0], self.coord_list_cycle)
+        if opt.avatar_id in SAMPLE_IDS:
+            # Keep speech timing and mouth blending, without applying the
+            # original presenter's head mesh or arms to a different person.
+            from avatars.studio_motion import StudioPlayer
+            self.gestures = StudioPlayer({})
+        self.current_gesture = None
         self.asr = MelASR(opt,self)
         self.asr.warm_up()
     
+    def put_msg_txt(self, msg, datainfo=None):
+        metadata = datainfo or {}
+        if self.gestures and '_gesture' not in metadata:
+            metadata = dict(metadata, _gesture=select_gesture('', msg))
+        if self.gestures and metadata.get('_gesture') == 'stock':
+            metadata = dict(metadata, _stock_confirmed=confirms_stock(msg))
+        super().put_msg_txt(msg, metadata)
+
     def inference_batch(self, index, audiofeat_batch):
         # 这里的 index 是针对当前 avatar 的索引
         # 返回一个 batch 的推理结果，batch 大小由 self.batch_size 决定
@@ -143,6 +170,8 @@ class LipReal(BaseAvatar):
         combine_frame = self.frame_list_cycle[idx].copy()
         y1, y2, x1, x2 = bbox
         res_frame = cv2.resize(pred_frame.astype(np.uint8),(x2-x1,y2-y1))
+        if self.gestures is not None:
+            res_frame = blend_mouth(combine_frame[y1:y2, x1:x2], res_frame)
         combine_frame[y1:y2, x1:x2] = res_frame
         return combine_frame
 

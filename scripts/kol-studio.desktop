@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KOL Studio
+Comment=Phòng livestream với avatar và bình luận TikTok
+Path=@ROOT@
+Exec="@PYTHON@" -m scripts.studio_desktop
+Icon=applications-multimedia
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=false

@@ -25,6 +25,9 @@ import json
 #from geventwebsocket.handler import WebSocketHandler
 import re
 import os
+import secrets
+import signal
+import webbrowser
 import numpy as np
 from threading import Thread,Event
 #import multiprocessing
@@ -39,7 +42,7 @@ from server.webrtc import HumanPlayer
 from avatars.base_avatar import BaseAvatar
 from llm import llm_response
 import registry
-from server.routes import setup_routes
+from server.routes import setup_routes, studio_access_error
 from server.rtc_manager import RTCManager
 from server.session_manager import session_manager
 from server.comment_queue import CommentQueueManager
@@ -64,10 +67,6 @@ model = None
 global_avatars = {} # avatar_id: payload
         
 
-#####webrtc###############################
-# rtc_manager replaces the old pcs set and duplicate offer handlers.
-rtc_manager = None
-
 def randN(N)->int:
     '''生成长度为 N的随机数 '''
     min = pow(10, N - 1)
@@ -80,6 +79,9 @@ def build_avatar_session(sessionid:str, params:dict)->BaseAvatar:
 
     avatar_id = params.get('avatar',opt.avatar_id) 
     opt_this.avatar_id = avatar_id
+    opt_this.voice_speed = params.get('voice_speed', 1.0)
+    if os.getenv('KOL_STUDIO') == '1':
+        opt_this.edge_fallback = params.get('edge_fallback') is True
     ref_audio = params.get('refaudio','') #音色
     ref_text = params.get('reftext','')
     if (avatar_id and avatar_id != opt.avatar_id):
@@ -101,16 +103,26 @@ def build_avatar_session(sessionid:str, params:dict)->BaseAvatar:
     return avatar_session
 
 async def offer(request):
-    return await rtc_manager.handle_offer(request)
+    if request.app.get('studio_origin'):
+        access_error = studio_access_error(request)
+        if access_error is not None:
+            return access_error
+    return await request.app['rtc_manager'].handle_offer(request)
 
 async def whep(request):
-    return await rtc_manager.handle_whep(request)
+    return await request.app['rtc_manager'].handle_whep(request)
 
 async def on_shutdown(app):
+    collector = app.get('studio_collector')
+    if collector is not None:
+        try:
+            await collector.close()
+        except Exception:
+            logger.exception('Studio collector shutdown failed')
     comment_queue_manager = app.get("comment_queue_manager")
     if comment_queue_manager is not None:
         comment_queue_manager.close()
-    await rtc_manager.shutdown()
+    await app['rtc_manager'].shutdown()
 
 async def download_record(request):
     sessionid = request.match_info.get('sessionid')
@@ -126,7 +138,7 @@ async def download_record(request):
 
 
 def main():
-    global rtc_manager, opt, model,load_avatar
+    global opt, model,load_avatar
     # 解析命令行参数
     from config import parse_args
     opt = parse_args()
@@ -161,7 +173,6 @@ def main():
     session_manager.set_max_session(opt.max_session)
     session_manager.init_builder(build_avatar_session)
     rtc_manager = RTCManager(opt)
-    # share avatar_sessions (RTCManager handles it but routes.py expects it)
 
     # 虚拟摄像头或 RTMP 模式：启动后台渲染线程
     if opt.transport == 'virtualcam' or opt.transport == 'rtmp':
@@ -174,11 +185,41 @@ def main():
         if opt.transport == 'virtualcam':
             logger.info("[VirtualCam] Virtual camera output enabled - digital human will be rendered to virtual camera")
 
-    #############################################################################
+    try:
+        run_server(create_app(opt, rtc_manager))
+    finally:
+        if opt.transport in ('virtualcam', 'rtmp'):
+            thread_quit.set()
+            rendthrd.join()
+
+
+async def studio_video_quality(app):
+    # Studio has a dedicated loopback-only process. aiortc reads this setting
+    # when creating an encoder. Leave bandwidth feedback and limits untouched.
+    from aiortc.codecs import h264
+
+    previous = h264.DEFAULT_BITRATE
+    h264.DEFAULT_BITRATE = min(3_000_000, h264.MAX_BITRATE)
+    try:
+        yield
+    finally:
+        h264.DEFAULT_BITRATE = previous
+
+
+def create_app(opt, rtc_manager):
     appasync = web.Application(client_max_size=1024**2*100)
     appasync["llm_response"] = llm_response
     appasync["comment_queue_manager"] = CommentQueueManager()
-    appasync["comment_api_token"] = os.getenv("COMMENT_API_TOKEN", "").strip()
+    token = os.getenv('COMMENT_API_TOKEN', '').strip()
+    if os.getenv('KOL_STUDIO') == '1':
+        from server.studio_collector import StudioCollector
+
+        token = token or secrets.token_urlsafe(32)
+        appasync['studio_origin'] = f'http://127.0.0.1:{opt.listenport}'
+        appasync['studio_collector'] = StudioCollector(opt.listenport, token, session_manager.has_session)
+        if opt.transport == 'webrtc':
+            appasync.cleanup_ctx.append(studio_video_quality)
+    appasync['comment_api_token'] = token
     appasync["opt"] = opt
     appasync["rtc_manager"] = rtc_manager
 
@@ -189,47 +230,56 @@ def main():
     # 注册 server/routes.py 中的通用 API 路由
     setup_routes(appasync)
 
-    # Configure default CORS settings.
-    cors = aiohttp_cors.setup(appasync, defaults={
+    # Only the standard launcher serves cross-origin clients.
+    if not appasync.get('studio_origin'):
+        cors = aiohttp_cors.setup(appasync, defaults={
             "*": aiohttp_cors.ResourceOptions(
                 allow_credentials=True,
                 expose_headers="*",
                 allow_headers="*",
             )
         })
-    # Configure CORS on all routes.
-    for route in list(appasync.router.routes()):
-        cors.add(route)
+        for route in list(appasync.router.routes()):
+            cors.add(route)
 
-    # /whep 注册在 CORS 之后：自行管理 OPTIONS，避免与 aiohttp_cors 冲突
-    whep_resource = appasync.router.add_resource('/whep')
-    whep_resource.add_route('POST', whep)
-    whep_resource.add_route('OPTIONS', lambda _: web.Response(status=200))
+        # /whep 注册在 CORS 之后：自行管理 OPTIONS，避免与 aiohttp_cors 冲突
+        whep_resource = appasync.router.add_resource('/whep')
+        whep_resource.add_route('POST', whep)
+        whep_resource.add_route('OPTIONS', lambda _: web.Response(status=200))
+    return appasync
 
-    logger.info('start http server; http://<serverip>:'+str(opt.listenport))
-    # logger.info('如果使用webrtc，推荐访问webrtc集成前端: http://<serverip>:'+str(opt.listenport)+'/dashboard.html')
-    def run_server(runner):
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        loop.run_until_complete(runner.setup())
-        site = web.TCPSite(runner, '0.0.0.0', opt.listenport)
-        loop.run_until_complete(site.start())
-        if opt.transport=='rtcpush':
+
+def run_server(app):
+    try:
+        asyncio.run(serve(app))
+    except KeyboardInterrupt:
+        pass
+
+
+async def serve(app):
+    opt = app['opt']
+    studio_origin = app.get('studio_origin')
+    host = '127.0.0.1' if studio_origin else '0.0.0.0'
+    loop = asyncio.get_running_loop()
+    stopping = asyncio.Event()
+    if os.name != 'nt':
+        for signum in (signal.SIGINT, signal.SIGTERM):
+            loop.add_signal_handler(signum, stopping.set)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    try:
+        site = web.TCPSite(runner, host, opt.listenport)
+        await site.start()
+        logger.info('HTTP server listening on http://%s:%s', host, opt.listenport)
+        if studio_origin and os.getenv('KOL_STUDIO_NO_BROWSER') != '1':
+            loop.run_in_executor(None, webbrowser.open, studio_origin + '/studio.html')
+        if opt.transport == 'rtcpush':
             for k in range(opt.max_session):
-                push_url = opt.push_url
-                if k!=0:
-                    push_url = opt.push_url+str(k)
-                loop.run_until_complete(rtc_manager.handle_rtcpush(push_url, str(k)))
-        loop.run_forever()    
-    #Thread(target=run_server, args=(web.AppRunner(appasync),)).start()
-    run_server(web.AppRunner(appasync))
-
-    #app.on_shutdown.append(on_shutdown)
-    #app.router.add_post("/offer", offer)
-
-    # print('start websocket server')
-    # server = pywsgi.WSGIServer(('0.0.0.0', 8000), app, handler_class=WebSocketHandler)
-    # server.serve_forever()
+                push_url = opt.push_url + (str(k) if k else '')
+                await app['rtc_manager'].handle_rtcpush(push_url, str(k))
+        await stopping.wait()
+    finally:
+        await runner.cleanup()
 
 
 # os.environ['MKL_SERVICE_FORCE_INTEL'] = '1'

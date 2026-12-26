@@ -3,8 +3,11 @@ import asyncio
 import json
 import os
 import re
+import shutil
+import subprocess
 import time
 from io import BytesIO
+from pathlib import Path
 
 import aiohttp
 import numpy as np
@@ -24,6 +27,12 @@ DOWNLOAD_SECONDS = 45
 
 class ViettelTTSError(Exception):
     """A safe message that never includes the token or raw service response."""
+
+
+class VoiceFailure(ViettelTTSError):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(f'Viettel TTS {code}')
 
 
 class ViettelTTSCancelled(ViettelTTSError):
@@ -75,8 +84,8 @@ def decode_wav(data: bytes) -> tuple[np.ndarray, int]:
     return np.clip(mono, -1.0, 1.0).astype(np.float32), rate
 
 
-async def _download(payload: bytes, check_cancelled) -> bytes:
-    timeout = aiohttp.ClientTimeout(total=DOWNLOAD_SECONDS, connect=10, sock_read=10)
+async def _download(payload: bytes, check_cancelled, seconds) -> bytes:
+    timeout = aiohttp.ClientTimeout(total=DOWNLOAD_SECONDS if seconds is None else seconds, connect=10, sock_read=10)
     async with aiohttp.ClientSession(timeout=timeout, trust_env=False, auto_decompress=False) as session:
         # allow_redirects=False also protects credentials from a 307/308 replay.
         async with session.post(ENDPOINT, data=payload, headers={
@@ -84,7 +93,19 @@ async def _download(payload: bytes, check_cancelled) -> bytes:
             'Accept-Encoding': 'identity',
         }, allow_redirects=False) as response:
             if response.status != 200:
-                raise ViettelTTSError(f'Viettel TTS HTTP {response.status}; check token, quota and voice access')
+                # Only emit fixed categories, never the response body or token.
+                code = f'HTTP {response.status}'
+                try:
+                    detail = (await response.content.read(2048)).decode('utf8', 'ignore').lower()
+                    if any(term in detail for term in ('insufficient balance', 'hết hạn mức',
+                                                       'không đủ số dư', 'quota exceeded', 'hết số dư')):
+                        code += ' quota'
+                    elif any(term in detail for term in ('invalid token', 'token không hợp lệ',
+                                                         'token hết hạn', 'expired token')):
+                        code += ' token'
+                except (OSError, aiohttp.ClientError, TimeoutError):
+                    pass
+                raise VoiceFailure(code)
             declared = response.headers.get('Content-Length')
             try:
                 length = int(declared) if declared is not None else None
@@ -107,9 +128,12 @@ async def _download(payload: bytes, check_cancelled) -> bytes:
             return bytes(output)
 
 
-def synthesize_wav(text: str, token: str, voice: str = 'hn-leyen', *, is_cancelled=None) -> bytes:
+def synthesize_wav(text: str, token: str, voice: str = 'hn-leyen', *, speed=1.0,
+                   is_cancelled=None, timeout=None) -> bytes:
     """Make exactly one bounded HTTPS request. No redirect or automatic retry."""
     _validate(text, token, voice)
+    if type(speed) not in (float, int) or speed not in (.8, .9, 1., 1.1, 1.2):
+        raise ViettelTTSError('Invalid Viettel speed')
 
     def check_cancelled():
         if is_cancelled is not None and is_cancelled():
@@ -117,16 +141,100 @@ def synthesize_wav(text: str, token: str, voice: str = 'hn-leyen', *, is_cancell
 
     check_cancelled()
     payload = json.dumps({
-        'text': text, 'token': token, 'voice': voice, 'speed': 1.0,
+        'text': text, 'token': token, 'voice': voice, 'speed': speed,
         'tts_return_option': 2, 'without_filter': False,
     }, ensure_ascii=False).encode('utf-8')
     try:
-        data = asyncio.run(_download(payload, check_cancelled))
+        data = asyncio.run(_download(payload, check_cancelled, timeout))
     except (TimeoutError, aiohttp.ClientError, OSError):
         raise ViettelTTSError('Viettel TTS connection failed or timed out') from None
     check_cancelled()
     decode_wav(data)
     return data
+
+
+EDGE_MALE = {'hn-namkhanh', 'hue-baoquoc', 'hcm-minhquan'}
+
+
+async def _edge_audio(text, male, speed, cancelled):
+    import edge_tts
+    name = 'vi-VN-NamMinhNeural' if male else 'vi-VN-HoaiMyNeural'
+    rate = f'{round((speed - 1) * 100):+d}%'
+    output = bytearray()
+    async for part in edge_tts.Communicate(text, name, rate=rate).stream():
+        if cancelled():
+            raise ViettelTTSCancelled()
+        if part['type'] == 'audio':
+            output.extend(part['data'])
+            if len(output) > MAX_WAV_BYTES:
+                raise ValueError
+    return bytes(output)
+
+
+def edge_wav(text, male, speed, cancelled):
+    async def download():
+        return await asyncio.wait_for(_edge_audio(text, male, speed, cancelled), 7)
+    return _pcm_wav(asyncio.run(download()))
+
+
+def local_wav(text, voice, speed):
+    executable = shutil.which('espeak-ng') or str(Path.home() / '.local/share/kol-studio/bin/espeak-ng')
+    region = {'hcm': 'vi-VN-x-south', 'hue': 'vi-VN-x-central'}.get(voice.split('-')[0], 'vi')
+    variant = '+m3' if voice in EDGE_MALE else '+f3'
+    result = subprocess.run([executable, '--stdin', '--stdout', '-v', region + variant,
+                             '-s', str(round(160 * speed))], input=text.encode('utf8'),
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=5, check=True)
+    return _pcm_wav(result.stdout)
+
+
+def _pcm_wav(data):
+    samples, rate = sf.read(BytesIO(data), dtype='float32')
+    buf = BytesIO()
+    sf.write(buf, samples, rate, format='WAV', subtype='PCM_16')
+    wav = buf.getvalue()
+    decode_wav(wav)
+    return wav
+
+
+def studio_voice(text, token, voice, *, speed, fallback, cancelled=None, notify=None):
+    """Choose once per utterance, before any frames reach the avatar."""
+    options = {'speed': speed}
+    if cancelled is not None:
+        options['is_cancelled'] = cancelled
+    else:
+        def cancelled():
+            return False
+    if cancelled():
+        raise ViettelTTSCancelled()
+    if fallback:
+        options['timeout'] = 8
+    try:
+        return synthesize_wav(text, token, voice, **options)
+    except ViettelTTSCancelled:
+        raise
+    except ViettelTTSError as error:
+        if cancelled():
+            raise ViettelTTSCancelled() from None
+        code = error.code if isinstance(error, VoiceFailure) else 'unavailable'
+        logger.warning('Studio Viettel TTS %s, Edge fallback=%s', code, fallback)
+        if notify:
+            notify(code, 'edge' if fallback else '')
+        if not fallback or not isinstance(text, str) or not 1 <= len(text.strip()) <= 5000:
+            raise
+    try:
+        return edge_wav(text, voice in EDGE_MALE, speed, cancelled)
+    except ViettelTTSCancelled:
+        raise
+    except Exception as error:
+        if cancelled():
+            raise ViettelTTSCancelled() from None
+        logger.warning('Edge TTS failed (%s), using local speech', type(error).__name__)
+    if notify:
+        notify(code, 'local')
+    try:
+        return local_wav(text, voice, speed)
+    except Exception:
+        raise ViettelTTSError('Local speech unavailable') from None
 
 
 @register('tts', 'vietteltts')
@@ -150,7 +258,12 @@ class ViettelTTS(BaseTTS):
             voice = metadata.get('tts', {}).get('ref_file', self.voice)
             log_timing(metadata, 'tts_start')
             started = time.perf_counter()
-            data = synthesize_wav(text, self.token, voice, is_cancelled=is_cancelled)
+            speed = getattr(self.opt, 'voice_speed', 1.0)
+            if hasattr(self.opt, 'edge_fallback'):
+                data = studio_voice(text, self.token, voice, speed=speed, fallback=self.opt.edge_fallback,
+                                    cancelled=is_cancelled, notify=metadata.get('_on_voice_issue'))
+            else:
+                data = synthesize_wav(text, self.token, voice, speed=speed, is_cancelled=is_cancelled)
             if is_cancelled():
                 return
             log_timing(metadata, 'tts_done', time.perf_counter() - started)
@@ -160,10 +273,11 @@ class ViettelTTS(BaseTTS):
             if is_cancelled():
                 return
             log_timing(metadata, 'audio_ready')
+            metadata = self.gesture_metadata(metadata, samples)
             for offset in range(0, len(samples), self.chunk):
                 if is_cancelled():
                     return
-                event = dict(metadata)
+                event = self.chunk_metadata(metadata, offset, len(samples))
                 last = offset + self.chunk >= len(samples)
                 if last:
                     event.update(status='end', text=text)

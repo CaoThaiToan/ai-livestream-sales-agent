@@ -28,6 +28,10 @@ class WebRTCOutput(BaseOutput):
         if self._player:
             self._player.push_video(frame)
 
+    def push_gesture_frame(self, frame, eventpoint) -> None:
+        if self._player:
+            self._player.push_video(frame, eventpoint)
+
     def push_audio_frame(self, frame, eventpoint=None) -> None:
         if self._player:
             self._player.push_audio(frame, eventpoint)

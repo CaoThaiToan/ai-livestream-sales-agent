@@ -58,6 +58,24 @@ class ResponseTests(unittest.TestCase):
         for status in (500, 429, 409, 302):
             self.assertEqual(self.classify(status, {}).delivery, 'unknown_delivery')
 
+    def test_queue_full_with_acknowledgment_fields_is_ambiguous(self):
+        for extra in ({'request_id':'request'}, {'record_status':'waiting'}, {'comment_id':'one'}):
+            body = {'code':429, 'msg':'full', 'data':{'status':'full', **extra}}
+            self.assertEqual(self.classify(429, body).delivery, 'unknown_delivery')
+
+    def test_group_and_filter_are_distinct_from_speech_and_require_evidence(self):
+        for state, details in [('grouped', {'grouped_into':'leader'}), ('filtered', {'skip_reason':'spam'})]:
+            body = ack(state)
+            body['data']['record_status'] = state
+            self.assertEqual(self.classify(200, body).delivery, 'unknown_delivery')
+            body['data'].update(details)
+            result = self.classify(200, body)
+            self.assertEqual(result.delivery, state)
+            self.assertFalse(result.stop_dispatch)
+            self.assertEqual(self.classify(202, body).delivery, 'unknown_delivery')
+            body['data']['status'] = 'duplicate'
+            self.assertEqual(self.classify(200, body).delivery, 'duplicate')
+
     def test_strict_bounded_json(self):
         for raw, media in [(b'[]','application/json'), (b'{"code":0,"code":0}', 'application/json'),
             (b'{"x":NaN}', 'application/json'), (b'\xff', 'application/json'),
@@ -74,6 +92,27 @@ class ResponseTests(unittest.TestCase):
             with self.subTest(url=url), self.assertRaises(ValueError): validate_base_url(url)
 
 class LedgerTests(unittest.TestCase):
+    def test_studio_compact_segments_preserve_reservations_and_file_limits(self):
+        with tempfile.TemporaryDirectory() as root:
+            ledger = EvidenceLedger(Path(root)/'events', max_files=3, max_bytes=4096,
+                                    row_limit=1024, compact=True)
+            self.addCleanup(ledger.close)
+            last = ledger.reserve(1024)
+            for i in range(100):
+                try:
+                    ledger.append({'phase': 'capture', 'n': i})
+                except EvidenceFailure as exc:
+                    self.assertEqual(str(exc), 'evidence_cap')
+                    break
+            self.assertGreater(i, 12)
+            ledger.append({'phase': 'run_stopped'}, reservation=last)
+            files = sorted(ledger.directory.glob('*.jsonl'))
+            self.assertLessEqual(len(files), 3)
+            self.assertTrue(all(f.stat().st_size <= 4096 for f in files))
+            rows = [json.loads(line) for f in files for line in f.read_text().splitlines()]
+            self.assertEqual([r['n'] for r in rows[:-1]], list(range(i)))
+            self.assertEqual(rows[-1]['phase'], 'run_stopped')
+
     def test_private_append_only_reservations_and_cap(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root)/'run'
@@ -180,6 +219,81 @@ class DispatcherTests(_DispatcherFixture):
         self.assertEqual(self.d.try_enqueue(event('other',native_live_id='elsewhere')).reason_code,'room_changed')
         await self.d.dispatch_one(); self.assertEqual(self.transport.calls,[])
 
+    async def test_full_retries_same_identity_and_resumes_backlog_once(self):
+        full = classify_response(429, 'application/json', b'{"code":429,"msg":"full","data":{"status":"full"}}', 'one')
+        results = iter([full, full, self.transport.result, self.transport.result])
+        async def deliver(data):
+            self.transport.calls.append(data)
+            return next(results)
+        self.transport.submit_once = deliver
+        self.d.try_enqueue(event()); self.d.try_enqueue(event('two'))
+        with patch.object(dispatcher, 'FULL_DELAY', .01):
+            await self.d.dispatch_one()
+            self.assertFalse(self.d.stopped)
+            self.assertTrue(self.d.status()['backpressure'])
+            self.assertEqual(self.d.status()['buffered'], 2)
+            for _ in range(3): await self.d.dispatch_one()
+        self.assertFalse(self.d.status()['backpressure'])
+        self.assertEqual(self.transport.calls, [payload(), payload(), payload(), payload('two')])
+        rows = self.rows()
+        self.assertEqual([r['outcome'] for r in rows if r['phase']=='terminal'], ['accepted', 'accepted'])
+        self.assertEqual([r['http_status'] for r in rows if r['phase']=='attempt_rejected'], [429, 429])
+        self.assertEqual(len({r['attempt_id'] for r in rows if r['phase']=='submission_started'}), 4)
+        self.assertEqual(self.d.status()['counters']['queue_full'], 2)
+
+    async def test_full_then_expired_or_conflict_cannot_resubmit(self):
+        self.transport.result = dispatcher.SubmissionResult('rejected', 'http_rejection', 429, stop_dispatch=True)
+        with patch.object(dispatcher, 'FULL_DELAY', .01):
+            self.d.try_enqueue(event()); await self.d.dispatch_one()
+            self.assertFalse(self.d.stopped)
+            self.d.try_enqueue(event(raw_text='conflicting'))
+            self.d.try_enqueue(event('next')); await self.d.dispatch_one()
+            self.clock += timedelta(seconds=40)
+            await self.d.dispatch_one()
+        self.assertEqual(self.transport.calls, [payload(), payload('next')])
+        self.assertEqual(self.rows()[-1]['reason_code'], 'stale')
+        self.assertEqual(self.d.status()['buffered'], 0)
+
+    async def test_burst_preserves_retry_and_gives_orders_precedence_over_chat(self):
+        accepted = self.transport.result
+        self.transport.result = dispatcher.SubmissionResult('rejected', 'http_rejection', 429, stop_dispatch=True)
+        self.d.try_enqueue(event('first', raw_text='Chào shop'))
+        with patch.object(dispatcher, 'FULL_DELAY', .01):
+            await self.d.dispatch_one()
+        self.transport.result = accepted
+        for index in range(49):
+            self.d.try_enqueue(event(str(index), raw_text='Chào shop'))
+        for cid, question in [('stock', 'M220 còn hàng?'), ('order', 'Chốt M220'), ('order2', 'Chốt M220')]:
+            self.assertEqual(self.d.try_enqueue(event(cid, raw_text=question)).outcome, 'admitted')
+            self.assertEqual(self.d.status()['buffered'], 50)
+        for _ in range(50):
+            await self.d.dispatch_one()
+        ids = [call['comment_id'] for call in self.transport.calls]
+        self.assertEqual(ids, ['first', 'first', 'order', 'order2', 'stock'] + list(map(str, range(46))))
+        terminal = [r for r in self.rows() if r['phase']=='terminal']
+        self.assertEqual(len(set(r['capture_id'] for r in terminal)), 53)
+        self.assertEqual([r['capture_id'] for r in terminal if r['reason_code']=='displaced_by_priority'],
+                         ['48', '47', '46'])
+        self.assertEqual(self.d.status()['counters']['not_sent'], 3)
+
+    async def test_backpressure_prioritizes_new_orders_even_without_overflow(self):
+        accepted = self.transport.result
+        self.transport.result = dispatcher.SubmissionResult('rejected', 'http_rejection', 429, stop_dispatch=True)
+        self.d.try_enqueue(event('first'))
+        with patch.object(dispatcher, 'FULL_DELAY', .01):
+            await self.d.dispatch_one()
+        self.transport.result = accepted
+        self.d.try_enqueue(event('normal', raw_text='Chào shop'))
+        self.d.try_enqueue(event('order', raw_text='Chốt SP001'))
+        for _ in range(3): await self.d.dispatch_one()
+        self.assertEqual([c['comment_id'] for c in self.transport.calls], ['first', 'first', 'order', 'normal'])
+
+    async def test_invalid_429_never_retries_and_stops(self):
+        self.transport.result = classify_response(429, 'application/json', b'{}', 'one')
+        self.d.try_enqueue(event()); await self.d.dispatch_one()
+        self.assertTrue(self.d.stopped)
+        self.assertEqual(self.d.status()['counters']['unknown_delivery'], 1)
+
     async def test_rejection_unknown_never_retry_or_drain(self):
         for name in ('rejected','unknown_delivery'):
             with self.subTest(name=name):
@@ -258,6 +372,94 @@ class SocketTests(_SocketFixture):
             self.assertEqual(result.delivery,'unknown_delivery'); self.assertLess(asyncio.get_running_loop().time()-start,.4)
 
 class RuntimeTests(unittest.IsolatedAsyncioTestCase):
+    async def test_studio_retries_only_before_connect_and_only_network_failures(self):
+        from scripts import run_tiktok_collector as cli
+        from collectors.tiktok import ProviderEvent, ProviderUnavailable
+
+        for failure, after_connect, attempts, reason in (
+            (TimeoutError(), False, 2, 'provider_ended'),
+            (TimeoutError(), True, 1, 'provider_error'),
+            (ProviderUnavailable('not_live'), False, 1, 'not_live'),
+            (ProviderUnavailable('target_not_found'), False, 1, 'target_not_found'),
+        ):
+            closed = []
+
+            class Fake:
+                version = 'simulation'
+
+                def __init__(self, handle):
+                    self.number = len(closed)
+
+                async def listen(self, emit):
+                    if after_connect or self.number:
+                        emit(ProviderEvent('connected', 'room'))
+                    if not self.number:
+                        raise failure
+
+                async def close(self):
+                    closed.append(self.number)
+
+            with tempfile.TemporaryDirectory() as root, patch.object(cli, 'TikTokProvider', Fake), \
+                    patch.object(cli, 'CONNECT_DELAY', 0, create=True):
+                report = await cli.run_collector('test', 'http://127.0.0.1', 'sid', Path(root)/'run',
+                                                 'TEST_TOKEN', duration=2, connect_attempts=2,
+                                                 environ={'TEST_TOKEN': 'nonsecret'})
+            self.assertEqual(closed, list(range(attempts)))
+            self.assertEqual(report['stop_reason'], reason)
+
+    async def test_status_outage_does_not_interrupt_comments_or_lose_early_counts(self):
+        from scripts.run_tiktok_collector import run_collector
+        from collectors.tiktok import ProviderEvent
+        delivered = asyncio.Event()
+
+        class Transport(FakeTransport):
+            async def send_status(self, data):
+                raise OSError('unavailable')
+
+            async def submit_once(self, data):
+                delivered.set()
+                return await super().submit_once(data)
+
+        class Provider:
+            version = 'local-test'
+
+            async def listen(self, emit):
+                emit(ProviderEvent('comment', 'room', 'early', 'M220', None))
+                emit(ProviderEvent('connected', 'room'))
+                emit(ProviderEvent('comment', 'room', 'valid', 'M220', datetime.now(timezone.utc).isoformat()))
+                await delivered.wait()
+
+            async def close(self): pass
+
+        with tempfile.TemporaryDirectory() as temp:
+            report = await run_collector('test', 'http://127.0.0.1', 'sid', Path(temp)/'run',
+                'TEST_TOKEN', duration=1, provider=Provider(), transport=Transport(),
+                environ={'TEST_TOKEN': 'nonsecret'})
+        self.assertEqual(report['stop_reason'], 'provider_ended')
+        self.assertEqual(report['counters']['received'], 2)
+        self.assertEqual(report['counters']['not_sent'], 1)
+        self.assertEqual(report['counters']['accepted'], 1)
+
+    async def test_provider_timeout_before_deadline_is_not_a_normal_expiry(self):
+        from scripts.run_tiktok_collector import run_collector
+        from collectors.tiktok import ProviderEvent
+
+        class Provider:
+            version = 'local-test'
+
+            async def listen(self, emit):
+                emit(ProviderEvent('connected', 'room'))
+                raise TimeoutError('upstream timeout')
+
+            async def close(self):
+                pass
+
+        with tempfile.TemporaryDirectory() as root:
+            report = await run_collector('test', 'http://127.0.0.1', 'sid', Path(root)/'run',
+                                         'TEST_TOKEN', duration=600, provider=Provider(),
+                                         environ={'TEST_TOKEN': 'nonsecret'})
+        self.assertEqual(report['stop_reason'], 'provider_error')
+
     async def test_run_reuses_provider_maps_real_ids_and_stops_on_reconnect(self):
         from scripts.run_tiktok_collector import run_collector
         from collectors.tiktok import ProviderEvent
@@ -335,8 +537,18 @@ class RealQueueBoundaryTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual((await transport.submit_once(payload())).delivery,'duplicate')
                 self.assertEqual((await transport.submit_once(payload('pause'))).http_status,409)
                 manager.apply_control('sid','resume_intake'); manager.apply_control('sid','pause_processing')
-                for i in range(10): self.assertEqual((await transport.submit_once(payload(str(i)))).delivery,'accepted')
-                full=await transport.submit_once(payload('full')); self.assertEqual(full.delivery,'rejected'); self.assertEqual(full.http_status,429)
+                grouped = await transport.submit_once(payload('group') | {'text': 'Giá SP001?'})
+                self.assertEqual(grouped.delivery, 'grouped')
+                self.assertEqual(grouped.grouped_into, first.request_id)
+                for i in range(10):
+                    order = payload(str(i)) | {'text': f'Chốt {i + 1} M220'}
+                    self.assertEqual((await transport.submit_once(order)).delivery,'accepted')
+                full=await transport.submit_once(payload('full') | {'text': 'Chốt M220'})
+                self.assertEqual(full.delivery,'rejected'); self.assertEqual(full.http_status,429)
+                filtered = await transport.submit_once(payload('skip') | {'text': '🔥🔥🔥'})
+                self.assertEqual(filtered.delivery, 'filtered')
+                self.assertEqual(filtered.reason_code, 'spam')
+                self.assertEqual(manager.snapshot('sid')['stats']['received'], 13)
                 missing=await transport.submit_once(payload('missing')|{'sessionid':'missing'}); self.assertEqual(missing.http_status,404)
                 app['opt'].transport='bad'
                 self.assertEqual((await transport.submit_once(payload('unsupported'))).http_status,409)
@@ -422,6 +634,20 @@ class MoreSocketTests(_SocketFixture):
         self.assertLess(asyncio.get_running_loop().time()-start,.4); self.assertEqual(len(self.calls),1)
 
 class EvidenceCapTests(unittest.IsolatedAsyncioTestCase):
+    async def test_last_reserved_row_keeps_actual_429_when_no_space_to_retry(self):
+        with tempfile.TemporaryDirectory() as root:
+            ledger = EvidenceLedger(Path(root)/'run', max_files=1, max_bytes=5*4096, row_limit=4096)
+            self.addCleanup(ledger.close)
+            transport = FakeTransport(dispatcher.SubmissionResult('rejected','http_rejection',429,stop_dispatch=True))
+            d = dispatcher.Dispatcher('sid','room',NOW,transport,ledger,now=lambda: NOW+timedelta(seconds=2))
+            d.try_enqueue(event())
+            await d.dispatch_one()
+            self.assertEqual(d.stop_reason, 'evidence_cap')
+            rows = [json.loads(line) for line in (ledger.directory/'evidence-001.jsonl').read_text().splitlines()]
+            terminal = next(row for row in rows if row['phase'] == 'terminal')
+            self.assertEqual((terminal['outcome'],terminal['http_status']), ('rejected',429))
+            self.assertEqual(terminal['attempt_id'], rows[2]['attempt_id'])
+
     async def test_fifth_segment_cap_reserves_terminal_and_stop_preserves_old_hashes(self):
         with tempfile.TemporaryDirectory() as root:
             ledger=EvidenceLedger(Path(root)/'run',max_files=5,max_bytes=4096,row_limit=2048)
@@ -436,6 +662,56 @@ class EvidenceCapTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(all(p.stat().st_size<=4096 for p in ledger.directory.glob('*.jsonl'))); ledger.close()
 
 class CLIValidationTests(unittest.TestCase):
+    def run_live_cli(self, result):
+        import contextlib
+        import io
+        from collectors.tiktok import ProviderEvent
+        from scripts import run_tiktok_collector as cli
+
+        class Provider:
+            version = 'local-test'
+
+            async def listen(self, emit):
+                emit(ProviderEvent('connected', 'private-room'))
+                old = datetime.now(timezone.utc) - timedelta(minutes=5)
+                emit(ProviderEvent('comment', 'private-room', 'old', 'private-text', old.isoformat()))
+                emit(ProviderEvent('comment', 'private-room', 'new', 'private-text',
+                                   datetime.now(timezone.utc).isoformat()))
+                await asyncio.Event().wait()
+
+            async def close(self):
+                pass
+
+        out, err = io.StringIO(), io.StringIO()
+        with (tempfile.TemporaryDirectory() as root,
+              patch.dict(os.environ, {'TEST_TOKEN': 'private-token'}),
+              patch.object(cli, 'TikTokProvider', return_value=Provider()),
+              patch.object(PostTransport, 'submit_once', return_value=result),
+              patch.object(PostTransport, 'send_status', return_value=True),
+              patch.object(cli, 'PROGRESS_INTERVAL', .01),
+              contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
+            code = cli.main(['--target', 'test', '--base-url', 'http://127.0.0.1',
+                             '--session-id', 'private-sid', '--output-dir', str(Path(root)/'run'),
+                             '--token-env', 'TEST_TOKEN', '--duration', '.2'])
+        self.assertNotIn('private-', err.getvalue() + out.getvalue())
+        return code, json.loads(out.getvalue()), err.getvalue().splitlines()
+
+    def test_live_progress_counts_before_timeout_and_keeps_stdout_json(self):
+        code, report, lines = self.run_live_cli(dispatcher.SubmissionResult('accepted', 'ack', 202, 'req', 'waiting'))
+        self.assertEqual(code, 0)
+        self.assertEqual(report['stop_reason'], 'duration')
+        self.assertTrue(any('Đã kết nối' in s for s in lines))
+        self.assertTrue(any('còn' in s and 'máy chủ nhận 1' in s and 'không gửi 1' in s for s in lines))
+        self.assertIn('hết thời gian', lines[-1])
+
+    def test_live_progress_reports_backpressure_until_timeout(self):
+        code, report, lines = self.run_live_cli(dispatcher.SubmissionResult('rejected', 'http_rejection', 429, stop_dispatch=True))
+        self.assertEqual(code, 0)
+        self.assertEqual(report['stop_reason'], 'duration')
+        self.assertTrue(any('429' in s and 'hàng đợi' in s for s in lines))
+        self.assertEqual(report['counters']['not_sent'], 2)
+        self.assertEqual(report['counters'].get('unknown_delivery', 0), 0)
+
     def test_cli_redacts_invalid_arguments_and_token_errors(self):
         import contextlib
         import io

@@ -4,7 +4,12 @@
   const labels = {
     waiting: 'Đang chờ', processing: 'Đang xử lý', enqueued: 'Đang chuẩn bị phát audio · chưa quan sát âm thanh',
     completed: 'Server đã kết thúc audio · chưa quan sát âm thanh',
-    cancelled: 'Đã hủy', error: 'Xử lý lỗi', failed: 'Xử lý lỗi', stopping: 'Đang dừng và dọn âm thanh'
+    cancelled: 'Đã hủy', error: 'Xử lý lỗi', failed: 'Xử lý lỗi', stopping: 'Đang dừng và dọn âm thanh',
+    grouped: 'Đã gộp', filtered: 'Đã lọc'
+  };
+  const collectorStates = {
+    connected: 'Đã kết nối', backpressure: 'Hàng đợi đầy',
+    stale: 'Mất tín hiệu cập nhật', stopped: 'Đã dừng'
   };
   // getRandomValues also works on the trusted HTTP LAN used by the phone.
   const uniqueId = () => Array.from(crypto.getRandomValues(new Uint32Array(4)),
@@ -27,21 +32,59 @@
     $('pause-processing').disabled = !session || busy || !snapshot;
     $('disconnect').disabled = !session;
   }
+  function renderDashboard(stats, collector) {
+    // Session totals and per-run counts have different lifetimes. Missing values aren't zero.
+    function count(id, value) {
+      text(id, Number.isSafeInteger(value) && value >= 0 ? String(value) : '—');
+    }
+    for (const key of ['received', 'accepted', 'completed', 'filtered', 'grouped', 'failed', 'cancelled', 'spam', 'off_topic']) {
+      count('stats-' + key, stats?.[key]);
+    }
+    count('collector-received', collector?.received);
+    count('collector-not-sent', collector?.not_sent);
+    count('collector-buffered', collector?.buffered);
+    count('collector-unknown', collector?.unknown_delivery);
+    const state = collector?.state;
+    const expired = state === 'stopped' && collector.stop_reason === 'duration';
+    const running = state === 'connected' || state === 'backpressure';
+    const seconds = collector?.remaining_seconds;
+    const pad = value => String(Math.floor(value)).padStart(2, '0');
+    text('collector-clock', running && Number.isFinite(seconds) && seconds >= 0
+      ? pad(seconds / 60) + ':' + pad(seconds % 60) : '—');
+    text('collector-state', expired ? 'Đã hết giờ' : collectorStates[state] || 'Chưa có tín hiệu');
+    $('collector-state').className = state === 'connected' ? 'online' : state ? 'warning' : '';
+    const hints = {
+      connected: 'Số liệu của lần thu gần nhất.',
+      backpressure: 'Bộ thu tự thử lại khi hàng đợi có chỗ. Bình luận quá hạn sẽ bị bỏ qua.',
+      stopped: expired ? 'Chạy lại bộ thu TikTok để tiếp tục.' : 'Kiểm tra lý do dừng ở terminal chạy bộ thu TikTok.',
+      stale: 'Số liệu từ lần cập nhật cuối. Kiểm tra bộ thu TikTok.'
+    };
+    text('collector-hint', hints[state] || 'Kiểm tra bộ thu TikTok của phiên này.');
+  }
+  function clearQueue() {
+    snapshot = null;
+    for (const id of ['active', 'waiting', 'recent']) $(id).replaceChildren();
+    $('dashboard').hidden = true;
+    renderDashboard(null, null);
+    $('occupancy').hidden = true;
+    text('pause-intake', 'Tạm ngừng nhận');
+    text('pause-processing', 'Tạm ngừng xử lý');
+    updateButtons();
+  }
   function disconnect(clearToken = false) {
     generation += 1;
     session = null;
-    snapshot = null;
+    $('connection-settings').open = true;
     lastPayload = null;
     busy = false;
     clearTimer();
     for (const controller of controllers) controller.abort();
     controllers.clear();
     if (clearToken) $('token').value = '';
-    for (const id of ['active', 'waiting', 'recent']) $(id).replaceChildren();
+    clearQueue();
     text('queue-status', 'Kết nối SID để xem hàng đợi.');
     text('send-status', '');
     text('connection-status', 'Chưa kết nối. Nhập SID đang hoạt động và token nếu server yêu cầu.');
-    updateButtons();
   }
   function failureMessage(status, data) {
     if (status === 401 || status === 403) return 'Không có quyền truy cập. Nhập lại token đúng với COMMENT_API_TOKEN trên server rồi kết nối lại. LAN cần server cấu hình token.';
@@ -96,11 +139,17 @@
   function record(item, action) {
     const node = document.createElement('article');
     node.className = 'record';
-    paragraph(node, labels[item.status] || 'Trạng thái chưa xác định', 'record-status');
+    const filter = { spam: 'thư rác', off_topic: 'ngoài chủ đề' }[item.skip_reason];
+    const status = labels[item.status] || 'Trạng thái chưa xác định';
+    paragraph(node, filter ? status + ' · ' + filter : status, 'record-status');
+    if (item.priority === 2) paragraph(node, 'Ưu tiên đặt hàng', 'priority order');
+    if (item.priority === 1) paragraph(node, 'Giá hoặc tồn kho', 'priority');
+    if (item.group_size > 1) paragraph(node, 'Trả lời chung cho ' + item.group_size + ' bình luận', 'group');
+    if (item.grouped_into) paragraph(node, 'Gộp vào lượt ' + item.grouped_into, 'group');
+    paragraph(node, item.text || 'Không có nội dung bình luận.', 'comment');
     paragraph(node, `Lượt: ${item.request_id || '—'}`, 'identifier');
     if (item.source) paragraph(node, `Nguồn: ${item.source === 'tiktok' ? 'TikTok' : item.source === 'simulated' ? 'simulated' : item.source}`, 'identifier');
     if (item.comment_id) paragraph(node, `Bình luận: ${item.comment_id}`, 'identifier');
-    paragraph(node, item.text || 'Không có nội dung bình luận.');
     if (typeof item.answer === 'string') paragraph(node, `Trả lời: ${item.answer || 'Chưa có câu trả lời.'}`);
     if (Array.isArray(item.product_ids)) paragraph(node, `Sản phẩm: ${item.product_ids.join(', ') || 'Không có'}`);
     if (item.agent_status) paragraph(node, `Kết quả tư vấn: ${item.agent_status}`);
@@ -119,15 +168,32 @@
     return node;
   }
   function render(data) {
+    const previous = snapshot;
     snapshot = data;
-    text('queue-status', `${data.intake_paused ? 'Tạm ngừng nhận' : 'Đang nhận'} · ${data.processing_paused ? 'Tạm ngừng xử lý' : 'Đang xử lý'} · Chờ ${data.waiting.length}/${data.queue_limit}` +
-      (data.blocked || data.cleanup_error ? '. Hàng đợi bị chặn để dọn âm thanh. Kiểm tra server; chưa chạy lượt tiếp theo.' : ''));
+    renderDashboard(data.stats, data.collector);
+    $('dashboard').hidden = false;
+    $('occupancy').hidden = !data.queue_limit;
+    $('occupancy').max = data.queue_limit;
+    $('occupancy').value = data.waiting.length;
+    const full = data.waiting.length >= data.queue_limit;
+    $('occupancy').className = full ? 'full' : '';
+    const intake = data.intake_paused ? 'Tạm ngừng nhận' : full ? 'Hàng đợi đầy' : 'Đang nhận';
+    const processing = data.processing_paused ? 'Tạm ngừng xử lý' : data.active ? 'Đang xử lý' : 'Sẵn sàng';
+    const blocked = data.blocked || data.cleanup_error;
+    text('queue-status', (blocked ? 'Đang dọn âm thanh' : intake + ' · ' + processing) +
+      ' · Chờ ' + data.waiting.length + '/' + data.queue_limit +
+      (data.cleanup_error ? '. Kiểm tra lỗi âm thanh trên máy chủ.' : ''));
     text('pause-intake', data.intake_paused ? 'Tiếp tục nhận' : 'Tạm ngừng nhận');
     text('pause-processing', data.processing_paused ? 'Tiếp tục xử lý' : 'Tạm ngừng xử lý');
-    $('active').replaceChildren();
-    if (data.active) $('active').append(record(data.active, 'stop_speaking'));
-    else paragraph($('active'), 'Chưa có lượt đang chạy.');
+    // A collector heartbeat must not replace focused controls or interrupt text selection.
+    const changed = id => !previous || JSON.stringify(previous[id]) !== JSON.stringify(data[id]);
+    if (changed('active')) {
+      $('active').replaceChildren();
+      if (data.active) $('active').append(record(data.active, 'stop_speaking'));
+      else paragraph($('active'), 'Chưa có lượt đang chạy.');
+    }
     for (const [id, records, action] of [['waiting', data.waiting, 'cancel_waiting'], ['recent', data.recent, null]]) {
+      if (!changed(id)) continue;
       $(id).replaceChildren(...records.map(item => record(item, action)));
       if (!records.length) paragraph($(id), id === 'waiting' ? 'Không có bình luận đang chờ.' : 'Chưa có lượt gần đây.');
     }
@@ -143,12 +209,20 @@
     pollGeneration = epoch;
     try {
       const data = await api(`/api/comment-queue?sessionid=${encodeURIComponent(session.sid)}`, null, epoch);
-      if (data && current(epoch)) {
-        render(data);
-        text('connection-status', `Đã kết nối SID ${session.sid}. Tự cập nhật khi trang đang hiển thị.`);
+      if (!current(epoch)) return;
+      if (!data) throw new Error('missing_queue');
+      render(data);
+      if (!session.connected) {
+        $('connection-settings').open = false;
+        session.connected = true;
       }
+      text('connection-status', 'Đã kết nối phiên avatar. Trang cập nhật mỗi 2 giây khi đang hiển thị.');
     } catch (error) {
-      if (current(epoch)) text('queue-status', error.publicMessage || 'Mất kết nối hàng đợi. Trang sẽ kiểm tra lại sau 2 giây; bình luận không tự gửi lại.');
+      if (current(epoch)) {
+        clearQueue();
+        text('connection-status', 'Chưa cập nhật được phiên. Trang sẽ thử lại sau 2 giây.');
+        text('queue-status', error.publicMessage || 'Mất kết nối hàng đợi. Hãy kiểm tra mạng.');
+      }
     } finally {
       if (pollGeneration === epoch) pollGeneration = null;
       if (current(epoch)) schedule(epoch);

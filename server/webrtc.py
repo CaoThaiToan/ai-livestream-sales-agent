@@ -200,10 +200,10 @@ class HumanPlayer:
         if hasattr(self.__container, 'output'):
             self.__container.output._player = self
 
-    def push_video(self, frame):
+    def push_video(self, frame, eventpoint=None):
         from av import VideoFrame
         new_frame = VideoFrame.from_ndarray(frame, format="bgr24")
-        self.__video._queue.put((new_frame, None))
+        self.__video._queue.put((new_frame, eventpoint))
 
     def push_audio(self, frame, eventpoint=None):
         from av import AudioFrame

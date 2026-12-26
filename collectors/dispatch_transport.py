@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 import httpx
 
 MAX_RESPONSE = 65536
-LIFECYCLES = {'waiting', 'processing', 'enqueued', 'completed', 'failed', 'stopping', 'cancelled'}
+LIFECYCLES = {'waiting', 'processing', 'enqueued', 'completed', 'failed', 'stopping', 'cancelled', 'filtered', 'grouped'}
 FIELDS = {'sessionid', 'source', 'live_id', 'comment_id', 'text', 'created_at'}
 
 
@@ -24,6 +24,7 @@ class SubmissionResult:
     request_id: str | None = None
     record_status: str | None = None
     stop_dispatch: bool = False
+    grouped_into: str | None = None
 
 
 def validate_base_url(base_url: str) -> str:
@@ -100,11 +101,22 @@ def classify_response(status: int, media: str, raw: bytes, comment_id: str) -> S
         if not isinstance(body, dict) or type(body.get('code')) is not int or not isinstance(body.get('msg'), str): return unknown
         data = body.get('data')
         if status in (200, 202):
-            desired = 'accepted' if status == 202 else 'duplicate'
-            if body['code'] != 0 or body['msg'] != 'ok' or not isinstance(data, dict) or data.get('status') != desired: return unknown
+            if body['code'] != 0 or body['msg'] != 'ok' or not isinstance(data, dict): return unknown
+            desired = data.get('status')
+            if desired not in (('accepted',) if status == 202 else ('duplicate', 'grouped', 'filtered')): return unknown
             rid, record = data.get('request_id'), data.get('record_status')
             if not isinstance(rid, str) or not 1 <= len(rid) <= 128 or rid != rid.strip() or any(ord(c) < 32 for c in rid): return unknown
             if data.get('comment_id') != comment_id or not isinstance(record, str) or record not in LIFECYCLES or (status == 202 and record != 'waiting'): return unknown
+            if desired in ('grouped', 'filtered') and record != desired: return unknown
+            if record == 'grouped':
+                leader = data.get('grouped_into')
+                if (not isinstance(leader, str) or not 1 <= len(leader) <= 128 or leader == rid
+                        or leader != leader.strip() or any(ord(c) < 32 for c in leader)):
+                    return unknown
+                return SubmissionResult(desired, 'ack', status, rid, record, grouped_into=leader)
+            if record == 'filtered':
+                if data.get('skip_reason') not in ('spam', 'off_topic'): return unknown
+                return SubmissionResult(desired, data['skip_reason'], status, rid, record)
             return SubmissionResult(desired, 'ack', status, rid, record)
         if body['code'] != status or status not in {400,401,403,404,409,413,429,503}: return unknown
         if 'error' in body and not isinstance(body['error'], str): return unknown
@@ -112,6 +124,8 @@ def classify_response(status: int, media: str, raw: bytes, comment_id: str) -> S
         if data is not None:
             if not isinstance(data, dict) or data.get('status') not in states.get(status, set()): return unknown
             if 'error' in data and not isinstance(data['error'], str): return unknown
+            if status == 429 and (body.keys() - {'code', 'msg', 'data', 'error'} or data.keys() - {'status', 'error'}):
+                return unknown
         elif status in {409,429} or 'data' in body: return unknown
         return SubmissionResult('rejected', 'http_rejection', status, stop_dispatch=True)
     except (ValueError, UnicodeError, RecursionError, TypeError):
@@ -129,6 +143,18 @@ class PostTransport:
 
     @property
     def endpoint(self): return self._endpoint
+
+    async def send_status(self, payload: dict) -> bool:
+        """Best-effort heartbeat. Never deliver chat content through this route."""
+        endpoint = self._endpoint.removesuffix('/comments') + '/collector-status'
+        try:
+            async with asyncio.timeout(1):
+                async with httpx.AsyncClient(follow_redirects=False, trust_env=False) as client:
+                    async with client.stream('POST', endpoint, json=payload,
+                                             headers={'Authorization': 'Bearer ' + self._token}) as response:
+                        return response.status_code == 204
+        except (TimeoutError, httpx.HTTPError, OSError):
+            return False
 
     async def submit_once(self, payload: dict) -> SubmissionResult:
         try: encoded = encode_payload(payload)
@@ -153,7 +179,7 @@ class PostTransport:
                             if len(raw) > MAX_RESPONSE:
                                 return SubmissionResult('unknown_delivery','response_too_large',status,stop_dispatch=True)
                         result=classify_response(status,response.headers.get('content-type',''),bytes(raw),payload['comment_id'])
-                        if result.request_id and self._token in result.request_id:
+                        if any(value and self._token in value for value in (result.request_id, result.grouped_into)):
                             return SubmissionResult('unknown_delivery','invalid_response',status,stop_dispatch=True)
                         return result
         except (TimeoutError, httpx.HTTPError, OSError):

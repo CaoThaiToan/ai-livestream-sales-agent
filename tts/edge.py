@@ -75,11 +75,12 @@ class EdgeTTS(BaseTTS):
                 return
             log_timing(textevent, 'audio_ready', time.perf_counter() - decode_start)
             failure_reason = 'tts error'
+            textevent = self.gesture_metadata(textevent, stream)
             for idx in range(0, stream.shape[0], self.chunk):
                 if is_cancelled() or self.state != State.RUNNING:
                     return
                 last = idx + self.chunk >= stream.shape[0]
-                eventpoint = dict(textevent)
+                eventpoint = self.chunk_metadata(textevent, idx, len(stream))
                 if last:
                     eventpoint.update(status='end', text=text)
                     if idx == 0:

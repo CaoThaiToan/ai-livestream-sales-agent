@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
+from itertools import islice
 from dataclasses import dataclass, field
 from datetime import datetime
 import threading
@@ -10,6 +11,7 @@ import time
 import uuid
 from typing import Any, Callable, Optional
 
+from collectors.sales_policy import Decision, classify
 from llm import llm_response
 from utils.logger import logger
 from utils.request_timing import log_timing
@@ -18,6 +20,9 @@ from utils.request_timing import log_timing
 MAX_COMMENT_LENGTH = 500
 MAX_IDENTIFIER_LENGTH = 128
 QUEUE_SIZE = 10
+GROUP_WINDOW_SECONDS = 15
+MAX_OVERTAKES = 5
+TERMINAL_STATUSES = {"completed", "failed", "cancelled", "grouped", "filtered"}
 # TikTok has a tested native adapter; the source label alone proves no live run.
 ALLOWED_SOURCES = {"simulated", "replay", "tiktok"}
 
@@ -31,8 +36,17 @@ class CommentRecord:
     comment_id: str
     text: str
     created_at: str
+    priority: int = 0
+    group_key: Optional[tuple[str, str]] = None
+    grouped_into: Optional[str] = None
+    group_size: int = 1
+    skip_reason: Optional[str] = None
+    overtaken: int = 0
+    received_at: float = field(default_factory=lambda: time.monotonic(), repr=False)
     status: str = "waiting"
     error: str = ""
+    voice_issue: str = ""
+    voice_backup: str = ""
     answer: Optional[str] = None
     product_ids: list[str] = field(default_factory=list)
     agent_status: Optional[str] = None
@@ -44,18 +58,22 @@ class CommentRecord:
     def key(self) -> tuple[str, str, str]:
         return self.source, self.live_id, self.comment_id
 
-    def to_dict(self) -> dict[str, Any]:
+    def public_record(self) -> dict[str, Any]:
         item = {
             "request_id": self.request_id,
-            "sessionid": self.sessionid,
             "source": self.source,
             "live_id": self.live_id,
             "comment_id": self.comment_id,
             "text": self.text,
-            "created_at": self.created_at,
             "status": self.status,
+            "priority": self.priority,
+            "group_size": self.group_size,
+            **({"skip_reason": self.skip_reason} if self.skip_reason else {}),
+            **({"grouped_into": self.grouped_into} if self.grouped_into else {}),
             **({"error": self.error} if self.error else {}),
         }
+        if self.voice_issue:
+            item.update(voice_issue=self.voice_issue, voice_backup=self.voice_backup)
         if self.agent_status is not None:
             item.update(
                 answer=self.answer or "",
@@ -63,6 +81,9 @@ class CommentRecord:
                 agent_status=self.agent_status,
             )
         return item
+
+    def to_dict(self) -> dict[str, Any]:
+        return {**self.public_record(), "sessionid": self.sessionid, "created_at": self.created_at}
 
 
 @dataclass
@@ -77,6 +98,40 @@ class _SessionQueue:
     intake_paused: bool = False
     processing_paused: bool = False
     cleanup_error: Optional[str] = None
+    stats: dict[str, int] = field(default_factory=lambda: dict.fromkeys(
+        ("received", "accepted", "completed", "failed", "cancelled", "grouped", "filtered",
+         "spam", "off_topic"), 0
+    ))
+
+    def finish(self, record: CommentRecord, status: str, error: str = "") -> None:
+        """Record each terminal state once, even after the history entry is pruned."""
+        if record.status in TERMINAL_STATUSES:
+            return
+        record.status = status
+        record.error = error
+        self.stats[status] += 1
+        record.done.set()
+
+    def group_leader(self, record: CommentRecord) -> Optional[CommentRecord]:
+        if record.group_key is None:
+            return None
+        for leader in (self.active, *self.items):
+            if (leader is not None and leader.status in {"waiting", "processing", "enqueued"}
+                    and leader.live_id == record.live_id and leader.group_key == record.group_key
+                    and record.received_at - leader.received_at <= GROUP_WINDOW_SECONDS):
+                return leader
+        return None
+
+    def enqueue(self, record: CommentRecord) -> None:
+        # FIFO within a priority. Do not keep delaying an older question in a busy live.
+        index = len(self.items)
+        for pending in reversed(self.items):
+            if pending.priority >= record.priority or pending.overtaken >= MAX_OVERTAKES:
+                break
+            pending.overtaken += 1
+            index -= 1
+        self.items.insert(index, record)
+        self.stats["accepted"] += 1
 
 
 class CommentQueueManager:
@@ -130,6 +185,7 @@ class CommentQueueManager:
             return {"status": "invalid", "error": error}
 
         sessionid = parsed["sessionid"]
+        decision = classify(parsed["text"]) if parsed["source"] == "tiktok" else Decision()
         with self._lock:
             state = self._sessions.get(sessionid)
             if self._closed or state is None:
@@ -145,10 +201,10 @@ class CommentQueueManager:
             if state.intake_paused:
                 return {"status": "paused", "error": "intake is paused"}
             if state.blocked:
-                return {"status": "full", "error": "comment processor is still stopping"}
+                return {"status": "full", "error": "comment processor is still stopping",
+                        "retryable": state.cleanup_error is None}
             if state.stop.is_set():
                 return {"status": "invalid", "error": "session not found"}
-            self._prune_history(state)
             record = CommentRecord(
                 request_id=uuid.uuid4().hex,
                 sessionid=sessionid,
@@ -157,17 +213,32 @@ class CommentQueueManager:
                 comment_id=parsed["comment_id"],
                 text=parsed["text"],
                 created_at=parsed["created_at"],
+                priority=decision.priority,
+                group_key=decision.group_key,
+                skip_reason=decision.skip_reason,
             )
+            leader = state.group_leader(record)
+            if record.skip_reason:
+                state.stats[record.skip_reason] += 1
+                state.finish(record, "filtered")
+            elif leader is not None:
+                leader.group_size += 1
+                record.grouped_into = leader.request_id
+                state.finish(record, "grouped")
+            elif len(state.items) >= self.queue_size:
+                return {"status": "full", "error": "comment queue is full"}
+            else:
+                state.enqueue(record)
+                self._condition.notify_all()
+            state.stats["received"] += 1
+            state.records[record.key] = record
+            self._prune_history(state)
             log_timing(
                 {"_timing": {"request_id": record.request_id, "started_at": record.started_at}},
                 "comment_received",
             )
-            if len(state.items) >= self.queue_size:
-                return {"status": "full", "error": "comment queue is full"}
-            state.items.append(record)
-            state.records[record.key] = record
-            self._condition.notify_all()
-            return {"status": "accepted", "request_id": record.request_id, "record": record.to_dict()}
+            status = "accepted" if record.status == "waiting" else record.status
+            return {"status": status, "request_id": record.request_id, "record": record.to_dict()}
 
     def apply_control(
         self, sessionid: str, action: str, request_id: Optional[str] = None
@@ -233,9 +304,7 @@ class CommentQueueManager:
                 except ValueError:
                     return {"status": "error", "error": "request_not_waiting"}
                 record.cancel_event.set()
-                record.status = "cancelled"
-                record.error = "cancelled by operator"
-                record.done.set()
+                state.finish(record, "cancelled", "cancelled by operator")
                 self._prune_history(state)
                 self._condition.notify_all()
                 return {"status": "cancelled", "request_id": request_id}
@@ -264,42 +333,22 @@ class CommentQueueManager:
         except (TypeError, ValueError):
             recent_limit = 0
 
-        def public_record(record: CommentRecord) -> dict[str, Any]:
-            item = {
-                "request_id": record.request_id,
-                "comment_id": record.comment_id,
-                "source": record.source,
-                "live_id": record.live_id,
-                "text": record.text,
-                "status": record.status,
-            }
-            if record.error:
-                item["error"] = record.error
-            if record.agent_status is not None:
-                item.update(
-                    answer=record.answer or "",
-                    product_ids=list(record.product_ids),
-                    agent_status=record.agent_status,
-                )
-            return item
-
         with self._condition:
             state = self._sessions.get(sessionid)
             if state is None:
                 return None
-            records = list(state.records.values())
-            recent = (
-                [public_record(record) for record in records[-recent_limit:]]
-                if recent_limit else []
-            )
+            # Snapshot only the visible tail, even during a long broadcast.
+            records = list(islice(reversed(state.records.values()), recent_limit))
+            recent = [record.public_record() for record in reversed(records)]
             return {
                 "sessionid": sessionid,
                 "intake_paused": state.intake_paused,
                 "processing_paused": state.processing_paused,
                 "blocked": state.blocked,
                 "cleanup_error": state.cleanup_error,
-                "active": public_record(state.active) if state.active is not None else None,
-                "waiting": [public_record(record) for record in state.items],
+                "active": state.active.public_record() if state.active is not None else None,
+                "waiting": [record.public_record() for record in state.items],
+                "stats": dict(state.stats),
                 "recent": recent,
                 "queue_limit": self.queue_size,
             }
@@ -324,8 +373,7 @@ class CommentQueueManager:
             if record is None or record.request_id != request_id:
                 return False
             if record.status in {"processing", "enqueued"}:
-                record.status = "completed"
-                record.done.set()
+                state.finish(record, "completed")
                 self._prune_history(state)
                 return True
             return record.status == "completed"
@@ -360,14 +408,8 @@ class CommentQueueManager:
                 if record.status not in {"waiting", "processing", "enqueued"}:
                     continue
                 record.cancel_event.set()
-                if record.status == "waiting":
-                    record.status = "cancelled"
-                    record.error = "server shutting down" if reason == "server shutting down" else "avatar session closed"
-                    record.done.set()
-                elif record.status in {"processing", "enqueued"}:
-                    record.status = "failed"
-                    record.error = "server shutting down" if reason == "server shutting down" else "avatar session closed"
-                    record.done.set()
+                state.finish(record, "cancelled" if record.status == "waiting" else "failed",
+                             "server shutting down" if reason == "server shutting down" else "avatar session closed")
             state.items.clear()
             if getattr(state.avatar, "_comment_queue_manager", None) is self:
                 try:
@@ -411,14 +453,18 @@ class CommentQueueManager:
             # wakes the worker and before any old audio is flushed.
             record.cancel_event.set()
             state.blocked = True
-            record.status = "failed"
-            record.error = error
-            record.done.set()
+            state.finish(record, "failed", error)
             self._prune_history(state)
 
     def _process_record(self, sessionid: str, state: _SessionQueue, record: CommentRecord) -> None:
         deadline = time.monotonic() + self.audio_timeout
         processor_done = threading.Event()
+
+        def voice_issue(code, fallback):
+            with self._condition:
+                if state.active is record and not record.cancel_event.is_set():
+                    record.voice_issue = code
+                    record.voice_backup = fallback
 
         def speech_failed(reason: str) -> None:
             # Provider exception text is never exposed through status records.
@@ -454,6 +500,7 @@ class CommentQueueManager:
             "_on_agent_response": capture_agent_response,
             "_cancel_event": record.cancel_event,
             "_on_speech_error": speech_failed,
+            "_on_voice_issue": voice_issue,
         }
 
         def process() -> None:
@@ -487,9 +534,8 @@ class CommentQueueManager:
                 if not self._flush(state):
                     with self._condition:
                         if record.status in {"processing", "enqueued", "stopping"}:
-                            record.status = "failed"
-                            record.error = "audio cleanup failed"
-                            record.done.set()
+                            state.finish(record, "failed", "audio cleanup failed")
+                            self._prune_history(state)
                     return
                 flushed = True
             if state.stop.is_set():
@@ -497,9 +543,8 @@ class CommentQueueManager:
             if processor_done.is_set():
                 with self._condition:
                     if record.status == "stopping":
-                        record.status = "cancelled"
-                        record.error = "stopped by operator"
-                        record.done.set()
+                        state.finish(record, "cancelled", "stopped by operator")
+                        self._prune_history(state)
                     state.blocked = False
                     state.cleanup_error = None
                 return
@@ -525,9 +570,7 @@ class CommentQueueManager:
                     for record in state.records.values():
                         if record.status == "waiting":
                             record.cancel_event.set()
-                            record.status = "cancelled"
-                            record.error = "audio cleanup failed"
-                            record.done.set()
+                            state.finish(record, "cancelled", "audio cleanup failed")
                     state.items.clear()
                     self._prune_history(state)
                 return False
@@ -536,7 +579,7 @@ class CommentQueueManager:
     def _prune_history(self, state: _SessionQueue) -> None:
         terminal = [
             key for key, record in state.records.items()
-            if record.status in {"completed", "failed", "cancelled"}
+            if record.status in TERMINAL_STATUSES
         ]
         for key in terminal[:max(0, len(terminal) - self.history_size)]:
             del state.records[key]

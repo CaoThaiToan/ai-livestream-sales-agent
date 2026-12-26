@@ -78,8 +78,14 @@ class RTCManager:
 
     async def handle_offer(self, request):
         """处理 WebRTC offer 信令"""
-        params = await request.json()
-        offer = RTCSessionDescription(sdp=params["sdp"], type=params["type"])
+        try:
+            params = await request.json()
+            offer = RTCSessionDescription(sdp=params["sdp"], type=params["type"])
+            if request.app.get('studio_origin'):
+                from server.studio_hosts import offer_settings
+                params = offer_settings(self.opt, params)
+        except (ValueError, KeyError, TypeError):
+            return web.json_response({'code': 400, 'msg': 'invalid_offer'}, status=400)
 
         try:
             sessionid = await session_manager.create_session(params)
